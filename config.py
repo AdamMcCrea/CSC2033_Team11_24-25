@@ -39,9 +39,6 @@ class User(db.Model):
     email = db.Column(db.String(100), nullable=False, unique=True)
     password_hash = db.Column(db.String(128), nullable=False)
 
-    # User information
-    firstname = db.Column(db.String(100), nullable=False)
-    lastname = db.Column(db.String(100), nullable=False)
     phone = db.Column(db.String(100), nullable=False)
 
     # MFA
@@ -49,11 +46,10 @@ class User(db.Model):
     mfa_enabled = db.Column(db.Boolean, nullable=False, default=False)
 
     role = db.Column(db.String(50), nullable=False, default='end_user')
+    uri = db.Column(db.String(255), nullable=False)
 
-    def __init__(self, email, firstname, lastname, phone, role):
+    def __init__(self, email, phone, role):
         self.email = email
-        self.firstname = firstname
-        self.lastname = lastname
         self.phone = phone
         self.role = role
 
@@ -70,4 +66,4 @@ class User(db.Model):
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password', 'firstname', 'lastname', 'phone', 'role', 'mfa_key', 'mfa_enabled')
+    column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
