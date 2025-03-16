@@ -5,6 +5,7 @@ itsdangerous
 Jinja2
 MarkupSafe
 Werkzeug
+pyotp
 
 # Flask Functionality Packages
 Flask-Login
@@ -13,6 +14,7 @@ Flask-Script
 Flask-SQLAlchemy
 Flask-WTF
 Flask-Admin
+Flask-Bcrypt
 WTForms
 
 # Testing Packages
