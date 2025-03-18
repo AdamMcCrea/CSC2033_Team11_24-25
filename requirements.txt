@@ -16,6 +16,7 @@ Flask-WTF
 Flask-Admin
 Flask-Bcrypt
 WTForms
+Flask-Limiter
 
 # Testing Packages
 pytest

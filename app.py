@@ -1,3 +1,5 @@
+
+
 from config import app
 from flask import render_template
 
@@ -8,5 +10,4 @@ def index():
 if __name__ == '__main__':
     app.run()
 
-    #test
 
