@@ -13,6 +13,10 @@ app = Flask(__name__)
 
 app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
 
+# enables CAPTCHA
+#app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
+#app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
+
 # Database setup
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
 app.config['SQLALCHEMY_ECHO'] = True
@@ -61,13 +65,14 @@ class User(db.Model, UserMixin):
     mfa_key = db.Column(db.String(32), nullable=False, default=pyotp.random_base32)
     mfa_enabled = db.Column(db.Boolean, nullable=False, default=False)
 
-    role = db.Column(db.String(50), nullable=False, default='end_user')
+    role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    def __init__(self, email, phone, role):
+    def __init__(self, email, phone, password):
         self.email = email
         self.phone = phone
-        self.role = role
+        self.role = "end_user"
+        self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
@@ -75,6 +80,9 @@ class User(db.Model, UserMixin):
     # Method to verify password
     def verify_password(self, password):
         return bcrypt.check_password_hash(self.password_hash, password)
+
+    def verify_mfa(self, pin):
+        return pyotp.TOTP(self.mfa_key).verify(pin)
 
     def get_id(self):
         return str(self.id)
@@ -94,3 +102,4 @@ from accounts.views import accounts_bp
 
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
+

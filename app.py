@@ -7,6 +7,7 @@ from flask import render_template
 def index():
     return render_template('start.html')
 
+
 if __name__ == '__main__':
     app.run()
 

@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm, RecaptchaField
 from wtforms import StringField, PasswordField, SubmitField
-from wtforms.validators import DataRequired, EqualTo, Length, Regexp, Email
+from wtforms.validators import DataRequired, Email
 
 class LoginForm(FlaskForm):
     # validators to ensure value entered

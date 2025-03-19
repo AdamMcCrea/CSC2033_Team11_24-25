@@ -1,8 +1,6 @@
-from datetime import datetime
-
 import pyotp
-from flask import Blueprint, flash, redirect, url_for, session, render_template, request
-from flask_login import current_user, login_user
+from flask import Blueprint, flash, redirect, url_for, session, render_template
+from flask_login import current_user, login_user, login_required, logout_user
 from markupsafe import Markup
 
 from accounts.forms import LoginForm
@@ -16,7 +14,7 @@ def login():
     # checks if user is already authenticated, redirects if so
     if current_user.is_authenticated:
         flash("You are already logged in, you do not need to access this page", category="info")
-        return redirect(url_for("posts.posts"))
+        # return redirect(url_for("posts.posts"))
 
     # initialising key value pair to keep track of authentication attempts so they can be limited
     if not session.get("auth"):
@@ -28,13 +26,14 @@ def login():
 
 
 
+
     if form.validate_on_submit():
         # redirecting users to MFA setup page if mfa not enabled
-        if user and user.verify_password(form.password.data) and not user.verify_mfa_pin(form.pin.data) and not user.mfa:
+        if user and user.verify_password(form.password.data) and not user.verify_mfa(form.pin.data) and not user.mfa_enabled:
             flash("You have not enabled Multi-Factor Authentication. Please enable before logging in", category="success")
 
             # Updating user's uri attribute as it will be null when user is queried from db
-            user.uri = str(pyotp.totp.TOTP(user.mfa_key).provisioning_uri(user.email, "CSC2031Blog"))
+            user.uri = str(pyotp.totp.TOTP(user.mfa_key).provisioning_uri(user.email, "Meal prep app"))
             return render_template("accounts/setup_mfa.html", secret = user.mfa_key, uri=user.uri)
 
 
@@ -48,7 +47,7 @@ def login():
 
         # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as user does not exist
         # If the user does exist, checks if submitted / stored passwords and MFA pins match, authentication failed if not
-        if not user or not user.verify_password(form.password.data) or not user.verify_mfa_pin(form.pin.data):
+        if not user or not user.verify_password(form.password.data) or not user.verify_mfa(form.pin.data):
             # if authentication attempts failed, value which keeps track of n.o. attempts incremented, if n.o. possible
             # attempts exceeded, lock out user account and redirect to login page and hide form with link to reset
             session["auth"] += 1
@@ -77,8 +76,8 @@ def login():
         session["auth"] = 0
 
         #setting MFA to true if successfully logged in
-        if not user.mfa:
-            user.mfa = True
+        if not user.mfa_enabled:
+            user.mfa_enabled = True
             db.session.commit()
 
         flash("Login Successful", category="success")
@@ -89,6 +88,14 @@ def login():
         elif current_user.role == "sec_admin":
             return redirect(url_for("security.security"))
         else:
-            return redirect(url_for("posts.posts"))
+            # CHANGE THIS:
+            return redirect(url_for("accounts.login"))
 
     return render_template("accounts/login.html", form=form)
+
+@accounts_bp.route("/logout")
+@login_required
+# logs out user when logout pressed and returns user to home page
+def logout():
+    logout_user()
+    return render_template("home/index.html")

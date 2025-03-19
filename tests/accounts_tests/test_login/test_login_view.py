@@ -1,0 +1,83 @@
+import pyotp
+import pytest
+from flask import Flask, render_template
+from flask_login import current_user, LoginManager, logout_user
+
+from config import db, User
+
+""" creates test instance of app """
+@pytest.fixture
+def app():
+    app = Flask(__name__)
+    app.config["TESTING"] = True
+    app.config["SECRET_KEY"] = "Test"
+    app.config["WTF_CSRF_ENABLED"] = False  # Disable CSRF for testing
+    app.config["RECAPTCHA_PUBLIC_KEY"] = "test"  # enable CAPTCHA for test
+    app.config["RECAPTCHA_PRIVATE_KEY"] = "test"
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+
+    # registering blueprints
+    from accounts.views import accounts_bp
+    app.register_blueprint(accounts_bp)
+
+    # Initializing LoginManager
+    login_manager = LoginManager()
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return User.query.get(int(user_id))
+
+
+    with app.app_context():
+        db.init_app(app)
+        yield app
+
+"""Create a test client from the Flask app"""
+@pytest.fixture
+def client(app):
+    return app.test_client()
+
+""" creates test database """
+@pytest.fixture
+def init_database(app):
+    with app.app_context():
+        db.create_all()
+
+        # creating test users
+        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password")
+        valid_user.mfa_enabled = True
+        valid_user.uri = "not_null"
+        db.session.add(valid_user)
+        db.session.commit()
+
+        yield db
+        db.drop_all()
+
+
+
+"""Test login is successful with correct credentials"""
+def test_successful_login(app, client, init_database):
+
+    with app.app_context():
+
+        with client:
+            # logging out users prior to test
+            logout_user()
+
+            # creating valid response
+            valid_user = User.query.filter_by(email="valid@email.com").first()
+            response = client.post("/login", data={"email": valid_user.email, "password":"secure password",
+                                                     "pin": pyotp.TOTP(valid_user.mfa_key).now()}, follow_redirects=True)
+
+            print("\n" + str(response.data))
+            print(app.url_map)
+            print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+            assert response.status_code == 200
+            assert b"Login Successful" in response.data
+            assert current_user.is_authenticated
+
+
+
+
+
