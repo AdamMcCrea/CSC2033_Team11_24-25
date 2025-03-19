@@ -14,6 +14,7 @@ def login():
     # checks if user is already authenticated, redirects if so
     if current_user.is_authenticated:
         flash("You are already logged in, you do not need to access this page", category="info")
+        # REPLACE WITH URL FOR HOME PAGE
         # return redirect(url_for("posts.posts"))
 
     # initialising key value pair to keep track of authentication attempts so they can be limited
@@ -29,7 +30,7 @@ def login():
 
     if form.validate_on_submit():
         # redirecting users to MFA setup page if mfa not enabled
-        if user and user.verify_password(form.password.data) and not user.verify_mfa(form.pin.data) and not user.mfa_enabled:
+        if user and user.verify_password(form.password.data) and not user.mfa_enabled:
             flash("You have not enabled Multi-Factor Authentication. Please enable before logging in", category="success")
 
             # Updating user's uri attribute as it will be null when user is queried from db
@@ -64,7 +65,7 @@ def login():
 
                 return render_template("accounts/login.html", form=0)
 
-            flash("Login Failed: Incorrect login credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
+            flash("Login Failed: Incorrect Login Credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
 
         #Logging in user to login manager
         user.active = True
