@@ -89,7 +89,7 @@ def login():
             return redirect(url_for("security.security"))
         else:
             # CHANGE THIS:
-            return redirect(url_for("accounts.login"))
+            return render_template("start.html")
 
     return render_template("accounts/login.html", form=form)
 

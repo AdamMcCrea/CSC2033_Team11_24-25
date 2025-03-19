@@ -1,14 +1,16 @@
+import os
+
 import pyotp
 import pytest
-from flask import Flask, render_template
-from flask_login import current_user, LoginManager, logout_user
+from flask import Flask
+from flask_login import current_user, LoginManager
 
 from config import db, User
 
 """ creates test instance of app """
 @pytest.fixture
 def app():
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder="../../../templates")
     app.config["TESTING"] = True
     app.config["SECRET_KEY"] = "Test"
     app.config["WTF_CSRF_ENABLED"] = False  # Disable CSRF for testing
@@ -62,17 +64,16 @@ def test_successful_login(app, client, init_database):
     with app.app_context():
 
         with client:
-            # logging out users prior to test
-            logout_user()
+            # ensures logging out users works
+            if current_user:
+                response = client.get("/logout")
+                assert response.status_code == 302
 
             # creating valid response
             valid_user = User.query.filter_by(email="valid@email.com").first()
             response = client.post("/login", data={"email": valid_user.email, "password":"secure password",
                                                      "pin": pyotp.TOTP(valid_user.mfa_key).now()}, follow_redirects=True)
 
-            print("\n" + str(response.data))
-            print(app.url_map)
-            print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
             assert response.status_code == 200
             assert b"Login Successful" in response.data
             assert current_user.is_authenticated
