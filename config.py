@@ -4,9 +4,15 @@ from flask_migrate import Migrate
 from sqlalchemy import MetaData
 from flask_bcrypt import Bcrypt
 from flask_admin.contrib.sqla import ModelView
+from flask_mail import Mail, Message
 import pyotp
+import secrets
+import os
 
 app = Flask(__name__)
+
+#Secret key for MFA setup
+app.config['SECRET_KEY'] = secrets.token_hex(16)
 
 # Database setup
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
@@ -67,3 +73,16 @@ class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
     column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+
+# Flask mail configuration
+MAIL_SERVER = 'smtp.gmail.com'
+MAIL_PORT = 587
+MAIL_USE_SSL = True
+MAIL_USERNAME = os.getenv('MAIL_USERNAME', 'your-email@gmail.com')
+MAIL_PASSWORD = os.getenv('MAIL_PASSWORD', 'your-email-password')
+MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER', 'default_email@example.com')
+
+# Twilio configuration for SMS
+TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID', 'your-account-sid')
+TWILIO_AUTH_TOKEN = os.getenv('TWILIO_AUTH_TOKEN', 'your-auth-token')
+TWILIO_PHONE_NUMBER = os.getenv('TWILIO_PHONE_NUMBER', 'your-phone-number')
