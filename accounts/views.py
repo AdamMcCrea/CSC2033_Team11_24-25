@@ -1,7 +1,7 @@
 import pyotp
 from flask import Blueprint, flash
 from flask_login import current_user
-from Accounts.forms import RegistrationForm
+from accounts.forms import RegistrationForm
 from config import User, db
 
 
