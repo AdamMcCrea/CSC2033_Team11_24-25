@@ -7,24 +7,11 @@ import pywhatkit
 from flask_wtf import form
 
 from config import mail, User
+from accounts.helpers import generate_otp
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
 
-
-
-
-
-def generate_otp():
-    """generates random 6 number code"""
-    otp = random.randint(100000, 999999)
-    session['otp'] = otp
-    return otp
-
-def verify_mfa():
-    """verifies MFA pin"""
-    otp_entered = request.form.get('pin')
-    return otp_entered == session.get('otp')
 
 
 def registration():

@@ -1,25 +1,16 @@
 from datetime import datetime
 from unittest.mock import patch
 
-from flask import Flask, session
 import pytest
+from flask import session
 
-
-from config import app, mail, db, User
+from accounts.helpers import generate_otp, verify_mfa
+from config import app, db, User, mail
 
 
 @pytest.fixture
 def client():
     """setting up test client and test mail / SMS mode"""
-    app.config.update({
-        "TESTING": True,
-        "MAIL_SUPPRESS_SEND": True,
-
-    })
-
-    from accounts.views import accounts_bp
-    app.register_blueprint(accounts_bp)
-
     with app.app_context():
         with app.test_client() as client:
             yield client
@@ -39,6 +30,7 @@ def init_database():
     db.session.commit()
 
     yield db
+    db.session.remove()
     db.drop_all()
 
 def test_send_email(client):
@@ -80,6 +72,12 @@ def test_send_sms(client, init_database):
                                                   f"Your MFA code is {session.get("otp")}",
                                                   datetime.now().hour,
                                                   datetime.now().minute)
+
+def test_verify_mfa(client):
+    """tests that verify_mfa() returns true when valid otp given"""
+    with app.test_request_context():
+        generate_otp()
+        assert verify_mfa(session.get("otp"))
 
 
 

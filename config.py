@@ -1,4 +1,6 @@
-from flask import Flask
+import random
+
+from flask import Flask, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from sqlalchemy import MetaData
@@ -89,4 +91,11 @@ class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
     column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+
+
+from accounts.views import accounts_bp
+
+app.register_blueprint(accounts_bp)
+
+
 
