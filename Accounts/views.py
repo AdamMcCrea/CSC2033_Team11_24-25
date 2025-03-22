@@ -1,10 +1,12 @@
 import random
+from datetime import datetime
 
-from flask import request, session, flash, Blueprint, render_template
+from flask import request, session, flash, Blueprint, render_template, jsonify
 from flask_mail import Message
-from twilio.rest import Client
+import pywhatkit
+from flask_wtf import form
 
-from config import mail
+from config import mail, User
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
@@ -15,7 +17,9 @@ accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
 def generate_otp():
     """generates random 6 number code"""
-    return random.randint(100000, 999999)
+    otp = random.randint(100000, 999999)
+    session['otp'] = otp
+    return otp
 
 def verify_mfa():
     """verifies MFA pin"""
@@ -33,39 +37,30 @@ def login():
 def send_email_mfa():
     """sends an email pin"""
     try:
-        email=request.form.get('email')
+        email = request.form["email"]
         otp = generate_otp()
-        session['otp'] = otp
 
         # Email sending
-        msg = Message("Your MFA Code ", recipients=[email])
+        msg = Message("Your MFA Code", recipients=[email])
         msg.body = f"Your one-time password is : {otp}"
         mail.send(msg)
 
-        flash("MFA email sent successfully.", category="info")
+        return jsonify({"message": "MFA email sent successfully."}), 200
+
     except Exception as e:
         return f"Error: {e}"
 
 
 @accounts_bp.route('/send_sms_mfa', methods=['POST'])
-def send_sms_mfa():
-    """sends an SMS pin"""
-    phone_number = request.form.get('phone_number')
+def send_sms_mfa(email):
+    """sends an SMS pin via whatsapp web"""
     otp = generate_otp()
-    session['otp'] = otp
+    phone = User.query.filter_by(email=email).first().phone
 
-    #Send SMS with Twilio
-    send_sms(otp, phone_number)
+    try:
+        pywhatkit.sendwhatmsg(phone, f"Your MFA code is {otp}", datetime.now().hour, datetime.now().minute)
+        return jsonify({"message": "MFA SMS sent successfully."}), 200
+    except Exception as e:
+        return f"Error: {e}"
 
-    flash("SMS sent successfully", category="info")
-
-#Verify SMS route
-@app.route('/verify_sms_mfa', methods=['POST'])
-def verify_sms_mfa():
-    otp_entered = request.form.get('otp')
-
-    if otp_entered == session.get('otp'):
-        return jsonify({"message", "MFA successful"}), 200
-    else:
-        return jsonify({"message", "Invalid OTP"}), 400
 

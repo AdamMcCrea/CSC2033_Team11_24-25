@@ -1,9 +1,7 @@
-
 from flask import Flask, session
 import pytest
 
 
-from app import send_email_mfa
 from config import app, mail
 
 @pytest.fixture
@@ -15,8 +13,11 @@ def client():
 
     })
 
-    with app.test_client() as client:
-        with app.app_context():
+    from accounts.views import accounts_bp
+    app.register_blueprint(accounts_bp)
+
+    with app.app_context():
+        with app.test_client() as client:
             yield client
 
 def test_send_email(client):
@@ -35,7 +36,7 @@ def test_send_email(client):
             assert len(outbox) == 1
             msg = outbox[0]
 
-            assert msg.subject == "Your MFA code"
+            assert msg.subject == "Your MFA Code"
             assert msg.recipients == ["example@email.com"]
             assert msg.body == f"Your one-time password is : {session.get("otp")}"
 

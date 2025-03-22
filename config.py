@@ -29,7 +29,6 @@ app.config['MAIL_PASSWORD'] = 'nsrj haim vneb onqs'
 app.config['MAIL_DEFAULT_SENDER'] = 'mealplanner.eatwellproject@gmail.com'
 app.config['MAIL_MAX_EMAILS'] = None
 
-# Twilio SMS setup
 
 
 # setting up mail instance for emails
@@ -90,7 +89,3 @@ class UserView(ModelView):
     column_hide_backrefs = False
     column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
 
-# Twilio configuration for SMS
-TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID', 'your-account-sid')
-TWILIO_AUTH_TOKEN = os.getenv('TWILIO_AUTH_TOKEN', 'your-auth-token')
-TWILIO_PHONE_NUMBER = os.getenv('TWILIO_PHONE_NUMBER', 'your-phone-number')
