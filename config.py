@@ -19,6 +19,22 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
 app.config['SQLALCHEMY_ECHO'] = True
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+# Flask mail setup
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USE_SSL'] = False
+app.config['MAIL_USERNAME'] = 'mealplanner.eatwellproject@gmail.com'
+app.config['MAIL_PASSWORD'] = 'nsrj haim vneb onqs'
+app.config['MAIL_DEFAULT_SENDER'] = 'mealplanner.eatwellproject@gmail.com'
+app.config['MAIL_MAX_EMAILS'] = None
+
+# Twilio SMS setup
+
+
+# setting up mail instance for emails
+mail = Mail(app)
+
 # Defines naming convention
 metadata = MetaData(
     naming_convention={
@@ -73,14 +89,6 @@ class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
     column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
-
-# Flask mail configuration
-MAIL_SERVER = 'smtp.gmail.com'
-MAIL_PORT = 587
-MAIL_USE_SSL = True
-MAIL_USERNAME = os.getenv('MAIL_USERNAME', 'your-email@gmail.com')
-MAIL_PASSWORD = os.getenv('MAIL_PASSWORD', 'your-email-password')
-MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER', 'default_email@example.com')
 
 # Twilio configuration for SMS
 TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID', 'your-account-sid')

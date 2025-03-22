@@ -21,3 +21,7 @@ WTForms
 
 # Testing Packages
 pytest
+
+# external messaging packages
+pywhatkit
+
