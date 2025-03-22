@@ -69,10 +69,11 @@ class User(db.Model):
     role = db.Column(db.String(50), nullable=False, default='end_user')
     uri = db.Column(db.String(255), nullable=False)
 
-    def __init__(self, email, phone, role):
+    def __init__(self, email, phone, role, password):
         self.email = email
         self.phone = phone
         self.role = role
+        self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')

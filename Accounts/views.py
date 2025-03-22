@@ -52,8 +52,9 @@ def send_email_mfa():
 
 
 @accounts_bp.route('/send_sms_mfa', methods=['POST'])
-def send_sms_mfa(email):
+def send_sms_mfa():
     """sends an SMS pin via whatsapp web"""
+    email = request.form["email"]
     otp = generate_otp()
     phone = User.query.filter_by(email=email).first().phone
 
