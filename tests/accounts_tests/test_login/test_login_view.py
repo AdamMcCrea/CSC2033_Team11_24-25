@@ -1,5 +1,3 @@
-import os
-
 import pyotp
 import pytest
 from flask import Flask
@@ -77,6 +75,7 @@ def test_successful_login(app, client, init_database):
 
             assert response.status_code == 200
             assert b"Login Successful" in response.data
+            assert b"Home" in response.data
             assert current_user.is_authenticated
 
 """Test login is not successful with incorrect password"""
@@ -163,6 +162,7 @@ def test_successful_login_no_mfa(app, client, init_database):
             assert b"Setup MFA" in response.data
             assert not current_user.is_authenticated
 
+"""ensures test hides form when login attempts exceeded"""
 def test_login_attempts_exceeded(app, client, init_database):
     with client:
         # ensures logging out users works
@@ -184,7 +184,10 @@ def test_login_attempts_exceeded(app, client, init_database):
 
         assert response.status_code == 200
         assert b"Authentication attempts exceeded" in response.data
+        assert not b"<form" not in response.data
         assert not current_user.is_authenticated
+
+# Also test user is redirected to places depending on roles and
 
 
 
