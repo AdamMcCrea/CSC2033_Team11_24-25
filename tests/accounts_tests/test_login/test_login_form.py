@@ -5,9 +5,10 @@ from flask import Flask
 
 from accounts.forms import LoginForm
 
-# creates test instance of app
+
 @pytest.fixture
 def testapp():
+    """creates test instance of app"""
     app = Flask(__name__)
     app.config["TESTING"] = True
     app.config["WTF_CSRF_ENABLED"] = False  # Disable CSRF for testing
@@ -17,8 +18,9 @@ def testapp():
         yield app
 
 
-# tests form validates for valid data
+
 def test_login_form_valid(testapp):
+    """tests form validates for valid data"""
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
 
@@ -31,8 +33,8 @@ def test_login_form_valid(testapp):
 
             assert form.validate()
 
-# tests form fails to validate with invalid email
 def test_login_form_invalid_email(testapp):
+    """tests form fails to validate with invalid email"""
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
             form = LoginForm(data={
@@ -44,8 +46,8 @@ def test_login_form_invalid_email(testapp):
 
             assert not form.validate()
 
-# tests form fails to validate incomplete captcha
 def test_login_form_invalid_captcha(testapp):
+    """tests form fails to validate incomplete captcha"""
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=False):
             form = LoginForm(data={
@@ -57,8 +59,8 @@ def test_login_form_invalid_captcha(testapp):
 
             assert not form.validate()
 
-# tests form fails to validate when fields are empty
 def test_login_form_empty(testapp):
+    """tests form fails to validate when fields are empty"""
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
             form = LoginForm(data={
@@ -70,8 +72,9 @@ def test_login_form_empty(testapp):
 
             assert not form.validate()
 
-# tests form fails to validate when email is empty
+
 def test_login_form_no_email(testapp):
+    """tests form fails to validate when email is empty"""
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
             form = LoginForm(data={
@@ -83,8 +86,9 @@ def test_login_form_no_email(testapp):
 
             assert not form.validate()
 
-# tests form fails to validate when password is empty
+
 def test_login_form_no_pass(testapp):
+    """tests form fails to validate when password is empty"""
     with patch("flask_wtf.RecaptchaField.validate", return_value=True):
         with testapp.app_context():
             form = LoginForm(data={
@@ -97,8 +101,9 @@ def test_login_form_no_pass(testapp):
 
             assert not form.validate()
 
-# tests form fails to validate when pin is empty
+
 def test_login_form_no_pin(testapp):
+    """tests form fails to validate when pin is empty"""
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
             form = LoginForm(data={
@@ -110,8 +115,9 @@ def test_login_form_no_pin(testapp):
             })
             assert not form.validate()
 
-# tests submit button is present in form
+
 def test_login_form_submit_btn(testapp):
+    """tests submit button is present in form"""
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
             form = LoginForm(data={
