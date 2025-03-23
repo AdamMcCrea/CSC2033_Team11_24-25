@@ -1,17 +1,37 @@
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from flask_migrate import Migrate
-from sqlalchemy import MetaData
-from flask_bcrypt import Bcrypt
-from flask_admin.contrib.sqla import ModelView
 import pyotp
+from flask import Flask
+from flask_admin.contrib.sqla import ModelView
+from flask_bcrypt import Bcrypt
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from flask_login import UserMixin, LoginManager
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import MetaData
 
 app = Flask(__name__)
+
+app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
+
+# enables CAPTCHA
+#app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
+#app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
 
 # Database setup
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
 app.config['SQLALCHEMY_ECHO'] = True
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+
+# attaching login manager
+login_manager = LoginManager()
+login_manager.init_app(app)
+
+
+# Sets up user loader to load users into memory
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
 
 # Defines naming convention
 metadata = MetaData(
@@ -30,7 +50,7 @@ migrate = Migrate(app, db)
 bcrypt = Bcrypt()
 
 # Database tables
-class User(db.Model):
+class User(db.Model, UserMixin):
     __tablename__ = 'users'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -45,13 +65,14 @@ class User(db.Model):
     mfa_key = db.Column(db.String(32), nullable=False, default=pyotp.random_base32)
     mfa_enabled = db.Column(db.Boolean, nullable=False, default=False)
 
-    role = db.Column(db.String(50), nullable=False, default='end_user')
+    role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    def __init__(self, email, phone, role):
+    def __init__(self, email, phone, password):
         self.email = email
         self.phone = phone
-        self.role = role
+        self.role = "end_user"
+        self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
@@ -60,6 +81,9 @@ class User(db.Model):
     def verify_password(self, password):
         return bcrypt.check_password_hash(self.password_hash, password)
 
+    def verify_mfa(self, pin):
+        return pyotp.TOTP(self.mfa_key).verify(pin)
+
     def get_id(self):
         return str(self.id)
 
@@ -67,3 +91,15 @@ class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
     column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+
+# Setting rate limiter
+limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"])
+limiter.init_app(app)
+
+# IMPORT BLUEPRINTS
+from accounts.views import accounts_bp
+
+
+# REGISTER BLUEPRINTS
+app.register_blueprint(accounts_bp)
+
