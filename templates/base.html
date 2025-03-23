@@ -462,7 +462,7 @@
     <nav class="sidebar">
       <ul>
         <li>
-          <a>
+          <a href="home/index.html">
             <span class="icon">🏠</span>
             <span class="text">Home Page</span>
           </a>
@@ -500,7 +500,7 @@
         </li>
         {% else %}
         <li>
-          <a>
+          <a href="{{ url_for('accounts.login') }}">
             <span class="icon">🚪</span>
             <span class="text">Login</span>
           </a>

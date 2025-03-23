@@ -3,7 +3,7 @@ from flask import Blueprint, flash, redirect, url_for, session, render_template
 from flask_login import current_user, login_user, login_required, logout_user
 from markupsafe import Markup
 
-from accounts.forms import LoginForm
+from Accounts.forms import LoginForm
 from config import limiter, User, db
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
@@ -100,3 +100,15 @@ def login():
 def logout():
     logout_user()
     return render_template("home/index.html")
+
+@accounts_bp.route("/terms")
+def terms():
+    return render_template("accounts/terms.html")
+
+@accounts_bp.route("/registration")
+def registration():
+    return render_template("accounts/registration.html")
+
+@accounts_bp.route('/setup_mfa')
+def setup_mfa():
+    return render_template('accounts/setup_mfa.html')
