@@ -52,6 +52,18 @@ def test_registration_form_different_passwords(testapp):
         assert not form.validate()
 
 
+def test_registration_form_weak_password(testapp):
+    with testapp.app_context():
+        form = RegistrationForm(data={
+            "email": "example email",
+            "password": "password123",
+            "confirm_password": "p",
+            "phone": "p"
+        })
+
+        assert not form.validate()
+
+
 def test_registration_form_empty(testapp):
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
