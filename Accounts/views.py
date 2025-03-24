@@ -9,7 +9,7 @@ accounts_bp = Blueprint('Accounts', __name__, template_folder='templates')
 
 
 
-@accounts_bp.route("/login", methods=['GET', 'POST'])
+@accounts_bp.route("/registration", methods=['GET', 'POST'])
 def registration():
     if current_user.is_authenticated: # If user has account
         flash("You already have an account!")
