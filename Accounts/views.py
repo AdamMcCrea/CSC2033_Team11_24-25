@@ -1,11 +1,11 @@
 import pyotp
 from flask import Blueprint, flash
 from flask_login import current_user
-from accounts.forms import RegistrationForm
+from Accounts.forms import RegistrationForm
 from config import User, db
 
 
-accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
+accounts_bp = Blueprint('Accounts', __name__, template_folder='templates')
 
 
 
