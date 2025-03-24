@@ -93,24 +93,18 @@
       {{ form.hidden_tag() }}
 
       <div class="form-group">
-        <label for="email">
-          {{ form.email.label.text }}<span class="text-danger">*</span>
-        </label>
-        {{ form.email(class="form-control", id="email", placeholder="Please enter your email") }}
+        {{ form.email.label }}
+        {{ form.email(class="form-control", placeholder="Please enter your email") }}
       </div>
 
       <div class="form-group">
-        <label for="password">
-          {{ form.password.label.text }}<span class="text-danger">*</span>
-        </label>
-        {{ form.password(class="form-control", id="password", placeholder="Please enter your password") }}
+        {{ form.password.label }}
+        {{ form.password(class="form-control", placeholder="Please enter your password") }}
       </div>
 
       <div class="form-group">
-        <label for="pin">
-          {{ form.pin.label.text }}<span class="text-danger">*</span>
-        </label>
-        {{ form.pin(class="form-control", id="pin", placeholder="Please enter your PIN code") }}
+        {{ form.pin.label }}
+        {{ form.pin(class="form-control", placeholder="Please enter your PIN code") }}
       </div>
 
       <div class="form-check mt-3">

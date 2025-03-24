@@ -4,7 +4,7 @@ from wtforms.validators import DataRequired, Email
 
 class LoginForm(FlaskForm):
     # validators to ensure value entered
-    email = StringField(validators=[DataRequired(), Email(message="Please enter a valid email address")])
+    email = StringField(validators=[DataRequired()])
     password = PasswordField(validators=[DataRequired()])
     pin = StringField(validators=[DataRequired()])
 

@@ -14,8 +14,8 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
 
 # enables CAPTCHA
-#app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
-#app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
+# app.config["RECAPTCHA_PUBLIC_KEY"] = "6Le3oowqAAAAANban2O7tB3N2hFrioTcD7LTQflz"
+# app.config["RECAPTCHA_PRIVATE_KEY"] = "6Le3oowqAAAAAHQr_jANukYMiXVYeWNJVule6er0"
 
 # Database setup
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'

@@ -17,6 +17,7 @@ Flask-Admin
 Flask-Bcrypt
 WTForms
 Flask-Limiter
+email-validator
 
 # Testing Packages
 pytest
