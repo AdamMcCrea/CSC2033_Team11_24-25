@@ -9,7 +9,7 @@ class LoginForm(FlaskForm):
     pin = StringField(validators=[DataRequired()])
 
     # recaptcha for captcha test
-    recaptcha = RecaptchaField()
+    # recaptcha = RecaptchaField()
 
     # submit button
     submit = SubmitField()

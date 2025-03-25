@@ -85,12 +85,50 @@
     .form-check input[type="checkbox"] {
       margin-right: 10px;
     }
+    .alert {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+    }
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+    }
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .alert-info {
+      background: #cce5ff;
+      color: #0c5460;
+    }
+    .btn-close {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      float: right;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div class="login-container">
-    <form action="{{ url_for('accounts.login') }}" method="POST">
-      {{ form.hidden_tag() }}
+    <form method="POST">
+      {% if form %}
+      {{ form.csrf_token() }}
+
+<div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+
+            <div style="text-align: left" class="alert alert-{{ category }} mt-3 alert-dismissible" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
+            </div>
+
+        {% endfor %}
+    {% endwith %}
+</div>
 
       <div class="form-group">
         {{ form.email.label }}
@@ -114,8 +152,19 @@
         </label>
       </div>
 
-      <button type="submit" class="btn btn-success mt-4" id="loginBtn" disabled>Login</button>
-    </form>
+      <div>
+        {{ form.submit(class="btn btn-success mt-4", id="loginBtn") }}
+      </div>
+              {% else %}
+          <div class="alert alert-danger mt-3 alert-dismissible" role="alert">
+            Authentication attempts exceeded, please click
+            <a href="{{ url_for('accounts.login') }}">here</a> to unlock account.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" onclick="delete_flash(this)">
+              <span>&times;</span>
+            </button>
+          </div>
+          {% endif %}
+        </form>
 
     <div class="links">
       <p>Don't have an account? Click <a href="{{ url_for('accounts.registration') }}">HERE</a> to register</p>
@@ -129,6 +178,7 @@
     const pinInput = document.getElementById("pin");
     const agreeCheckbox = document.getElementById("agreeTerms");
     const loginBtn = document.getElementById("loginBtn");
+    loginBtn.disabled = true;
 
     emailInput.addEventListener("input", validateForm);
     passwordInput.addEventListener("input", validateForm);
@@ -175,7 +225,6 @@
         return;
       }
 
-      event.preventDefault();
       window.location.href = "{{ url_for('accounts.terms') }}";
     });
 
