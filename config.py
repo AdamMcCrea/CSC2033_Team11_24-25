@@ -1,21 +1,29 @@
-import pyotp
-from flask import Flask
-from flask_admin.contrib.sqla import ModelView
-from flask_bcrypt import Bcrypt
-from flask_limiter import Limiter
-from flask_limiter.util import get_remote_address
-from flask_login import UserMixin, LoginManager
-from flask_migrate import Migrate
+import random
+
+from flask import Flask, session
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
 from sqlalchemy import MetaData
+from flask_bcrypt import Bcrypt
+from flask_admin.contrib.sqla import ModelView
+from flask_mail import Mail, Message
+import pyotp
+import secrets
+import os
 
 app = Flask(__name__)
 
 app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
 
 # enables CAPTCHA
-#app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
-#app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
+app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
+app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
+
+
+app = Flask(__name__)
+
+#Secret key for MFA setup
+app.config['SECRET_KEY'] = secrets.token_hex(16)
 
 # Database setup
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
@@ -32,6 +40,22 @@ login_manager.init_app(app)
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))
+
+# Flask mail setup
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USE_SSL'] = False
+app.config['MAIL_USERNAME'] = 'mealplanner.eatwellproject@gmail.com'
+app.config['MAIL_PASSWORD'] = 'nsrj haim vneb onqs'
+app.config['MAIL_DEFAULT_SENDER'] = 'mealplanner.eatwellproject@gmail.com'
+app.config['MAIL_MAX_EMAILS'] = None
+
+
+
+# setting up mail instance for emails
+mail = Mail(app)
+
 
 # Defines naming convention
 metadata = MetaData(
@@ -68,10 +92,10 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    def __init__(self, email, phone, password):
+    def __init__(self, email, phone, role, password):
         self.email = email
         self.phone = phone
-        self.role = "end_user"
+        self.role = role
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):
@@ -102,4 +126,13 @@ from accounts.views import accounts_bp
 
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
+
+
+
+from accounts.views import accounts_bp
+
+app.register_blueprint(accounts_bp)
+
+
+
 
