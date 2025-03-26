@@ -2,7 +2,7 @@ import pyotp
 from flask import Blueprint, flash, redirect, url_for, session, render_template
 from flask_login import current_user, login_user, login_required, logout_user
 from markupsafe import Markup
-from Accounts.forms import RegistrationForm, LoginForm
+from accounts.forms import RegistrationForm, LoginForm
 from config import limiter, User, db
 
 
