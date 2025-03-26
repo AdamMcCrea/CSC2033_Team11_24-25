@@ -6,6 +6,7 @@ Jinja2
 MarkupSafe
 Werkzeug
 pyotp
+twilio
 
 # Flask Functionality Packages
 Flask-Login
@@ -15,6 +16,7 @@ Flask-SQLAlchemy
 Flask-WTF
 Flask-Admin
 Flask-Bcrypt
+Flask-Mail
 WTForms
 Flask-Limiter
 email-validator
@@ -22,3 +24,7 @@ email-validator
 # Testing Packages
 pytest
 pytest-mock
+
+# external messaging packages
+pywhatkit
+

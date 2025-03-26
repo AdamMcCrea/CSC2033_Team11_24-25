@@ -3,7 +3,7 @@ from flask import Blueprint, flash, redirect, url_for, session, render_template
 from flask_login import current_user, login_user, login_required, logout_user
 from markupsafe import Markup
 
-from Accounts.forms import LoginForm
+from accounts.forms import LoginForm
 from config import limiter, User, db
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
@@ -23,9 +23,7 @@ def login():
 
     #initialising form and querying user from DB which has the same email as the one entered
     form = LoginForm()
-    user = None
-    if form.email.data:
-        user = User.query.filter_by(email=form.email.data).first()
+    user = User.query.filter_by(email=form.email.data).first()
 
 
 
@@ -45,7 +43,7 @@ def login():
             if not user.is_active:
                 flash(Markup("Login Failed: Account is locked, click <a href={}>here</a> to unlock account".format(
                         url_for("accounts.unlock", userid=user.id))), category="danger")
-                return render_template("accounts/login.html", form=form)
+                return render_template("accounts/login.html", form=0)
 
 
         # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as user does not exist
@@ -65,10 +63,9 @@ def login():
                 else:
                     flash("Login Failed: Authentication attempts exceeded", category="danger")
 
-            else:
-                flash("Login Failed: Incorrect Login Credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
+                return render_template("accounts/login.html", form=0)
 
-            return render_template("accounts/login.html", form=form)
+            flash("Login Failed: Incorrect Login Credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
 
         #Logging in user to login manager
         user.active = True
@@ -93,7 +90,7 @@ def login():
             return redirect(url_for("security.security"))
         else:
             # CHANGE THIS:
-            return render_template("index.html")
+            return render_template("start.html")
 
     return render_template("accounts/login.html", form=form)
 
@@ -103,15 +100,3 @@ def login():
 def logout():
     logout_user()
     return render_template("home/index.html")
-
-@accounts_bp.route("/terms")
-def terms():
-    return render_template("accounts/terms.html")
-
-@accounts_bp.route("/registration")
-def registration():
-    return render_template("accounts/registration.html")
-
-@accounts_bp.route('/setup_mfa')
-def setup_mfa():
-    return render_template('accounts/setup_mfa.html')
