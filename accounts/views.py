@@ -2,7 +2,7 @@ import pyotp
 from flask import Blueprint, flash, redirect, url_for, session, render_template
 from flask_login import current_user, login_user, login_required, logout_user
 from markupsafe import Markup
-from Accounts.forms import RegistrationForm, LoginForm
+from accounts.forms import RegistrationForm, LoginForm
 from config import limiter, User, db
 
 
@@ -114,7 +114,8 @@ def registration():
         # New user is created
         new_user = User(email=form.email.data,
                         phone=form.phone.data,
-                        password=form.password.data
+                        password=form.password.data,
+                        role="end_user"
                         )
         if not strong_password(new_user.password):
             flash("Password must include: between 8 and 15 characters, at least 1 uppercase letter,at least 1 "
