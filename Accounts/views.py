@@ -33,15 +33,15 @@ def login():
 
             # Updating user's uri attribute as it will be null when user is queried from db
             user.uri = str(pyotp.totp.TOTP(user.mfa_key).provisioning_uri(user.email, "Meal prep app"))
-            return render_template("accounts/setup_mfa.html", secret = user.mfa_key, uri=user.uri)
+            return render_template("Accounts/setup_mfa.html", secret = user.mfa_key, uri=user.uri)
 
 
         # Checks if user account is inactive, locks login if so, providing link to unlock account
         if user:
             if not user.is_active:
                 flash(Markup("Login Failed: Account is locked, click <a href={}>here</a> to unlock account".format(
-                        url_for("accounts.unlock", userid=user.id))), category="danger")
-                return render_template("accounts/login.html", form=0)
+                        url_for("Accounts.unlock", userid=user.id))), category="danger")
+                return render_template("Accounts/login.html", form=0)
 
         # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as user does not exist
         # If the user does exist, checks if submitted / stored passwords and MFA pins match, authentication failed if not
@@ -52,7 +52,7 @@ def login():
             if session["auth"] >= 3:
                 if user:
                     flash(Markup("Login Failed: Authentication attempts exceeded, click <a href={}>here</a> to unlock account".format(
-                        url_for("accounts.unlock", userid=user.id))), category="danger")
+                        url_for("Accounts.unlock", userid=user.id))), category="danger")
                     user.active = False
                     db.session.commit()
 
@@ -60,7 +60,7 @@ def login():
                 else:
                     flash("Login Failed: Authentication attempts exceeded", category="danger")
 
-                return render_template("accounts/login.html", form=0)
+                return render_template("Accounts/login.html", form=0)
 
             flash("Login Failed: Incorrect Login Credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
 
@@ -89,7 +89,7 @@ def login():
             # CHANGE THIS:
             return render_template("start.html")
 
-    return render_template("accounts/login.html", form=form)
+    return render_template("Accounts/login.html", form=form)
 
 
 @accounts_bp.route("/logout")
