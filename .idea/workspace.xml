@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2fb61e11-345b-49f0-8f64-2afa9b9c3092" name="Changes" comment="changed format" />
+    <list default="true" id="2fb61e11-345b-49f0-8f64-2afa9b9c3092" name="Changes" comment="merge conflict resolved">
+      <change afterPath="$PROJECT_DIR$/accounts/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/accounts/forms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/accounts/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_form.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_view.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -21,9 +28,9 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="2urHtTEjq5FyfOQvIn0WaRGQ4za" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -34,7 +41,6 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "cameron__registration__backend",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -76,7 +82,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743000691888</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="merge conflict resolved">
+      <option name="closed" value="true" />
+      <created>1743001157202</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1743001157202</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -86,7 +100,8 @@
     <MESSAGE value="added the login functionality to prevent merge errors" />
     <MESSAGE value="config and app" />
     <MESSAGE value="changed format" />
-    <option name="LAST_COMMIT_MESSAGE" value="changed format" />
+    <MESSAGE value="merge conflict resolved" />
+    <option name="LAST_COMMIT_MESSAGE" value="merge conflict resolved" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/CSC2033_Team11_24_25$views.coverage" NAME="views Coverage Results" MODIFIED="1743000725887" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Accounts" />
