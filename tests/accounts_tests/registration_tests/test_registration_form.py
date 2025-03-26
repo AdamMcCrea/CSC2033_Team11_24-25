@@ -3,7 +3,7 @@ from unittest.mock import patch
 import pytest
 from flask import Flask
 
-from accounts.forms import RegistrationForm
+from Accounts.forms import RegistrationForm
 
 
 def testapp():
