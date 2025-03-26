@@ -1,6 +1,9 @@
 import random
 
 from flask import Flask, session
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from flask_login import UserMixin, LoginManager
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from sqlalchemy import MetaData
@@ -127,11 +130,6 @@ from accounts.views import accounts_bp
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
 
-
-
-from accounts.views import accounts_bp
-
-app.register_blueprint(accounts_bp)
 
 
 

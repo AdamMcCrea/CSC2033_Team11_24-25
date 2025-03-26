@@ -18,7 +18,7 @@ def app():
 
     # registering blueprints
     from accounts.views import accounts_bp
-    app.register_blueprint(accounts_bp)
+    app.register_blueprint(accounts_bp, name="test")
 
     # Initializing LoginManager
     login_manager = LoginManager()
