@@ -7,7 +7,7 @@ import pywhatkit
 from flask_wtf import form
 
 from config import mail, User
-from accounts.helpers import generate_otp
+from Accounts.helpers import generate_otp
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
