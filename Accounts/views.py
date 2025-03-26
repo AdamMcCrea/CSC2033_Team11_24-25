@@ -64,10 +64,11 @@ def login():
 
                 else:
                     flash("Login Failed: Authentication attempts exceeded", category="danger")
-                    return render_template("accounts/login.html", form=form)
+
             else:
                 flash("Login Failed: Incorrect Login Credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
-                return render_template("accounts/login.html", form=form)
+
+            return render_template("accounts/login.html", form=form)
 
         #Logging in user to login manager
         user.active = True

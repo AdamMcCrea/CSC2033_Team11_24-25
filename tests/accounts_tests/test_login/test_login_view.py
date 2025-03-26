@@ -17,7 +17,7 @@ def app():
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
 
     # registering blueprints
-    from accounts.views import accounts_bp
+    from Accounts.views import accounts_bp
     app.register_blueprint(accounts_bp)
 
     # Initializing LoginManager
