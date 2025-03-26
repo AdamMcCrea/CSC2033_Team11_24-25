@@ -2,14 +2,15 @@ import random
 import pyotp
 from datetime import datetime
 
-from flask import request, session, flash, Blueprint, render_template, jsonify
+from flask import request, session, flash, Blueprint, render_template, jsonify, redirect, url_for
 from flask_mail import Message
-from flask_login import current_user
+from flask_login import current_user, login_user, login_required, logout_user
 from Accounts.forms import RegistrationForm, LoginForm
 import pywhatkit
 from flask_wtf import form
+from markupsafe import Markup
 
-from config import mail, User, db
+from config import mail, User, db, limiter
 from Accounts.helpers import generate_otp
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
