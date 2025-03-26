@@ -22,12 +22,9 @@ def login():
     if not session.get("auth"):
         session["auth"] = 0
 
-    #initialising form and querying user from DB which has the same email as the one entered
+    # initialising form and querying user from DB which has the same email as the one entered
     form = LoginForm()
     user = User.query.filter_by(email=form.email.data).first()
-
-
-
 
     if form.validate_on_submit():
         # redirecting users to MFA setup page if mfa not enabled
@@ -45,7 +42,6 @@ def login():
                 flash(Markup("Login Failed: Account is locked, click <a href={}>here</a> to unlock account".format(
                         url_for("accounts.unlock", userid=user.id))), category="danger")
                 return render_template("accounts/login.html", form=0)
-
 
         # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as user does not exist
         # If the user does exist, checks if submitted / stored passwords and MFA pins match, authentication failed if not
@@ -95,12 +91,14 @@ def login():
 
     return render_template("accounts/login.html", form=form)
 
+
 @accounts_bp.route("/logout")
 @login_required
 # logs out user when logout pressed and returns user to home page
 def logout():
     logout_user()
     return render_template("home/index.html")
+
 
 @accounts_bp.route("/registration", methods=['GET', 'POST'])
 def registration():

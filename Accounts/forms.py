@@ -11,6 +11,7 @@ class RegistrationForm(FlaskForm):
     phone = StringField(validators=[DataRequired()])
     submit = SubmitField
 
+
 class LoginForm(FlaskForm):
     # validators to ensure value entered
     email = StringField(validators=[DataRequired(), Email(message="Please enter a valid email address")])
