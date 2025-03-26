@@ -4,7 +4,7 @@ from wtforms.validators import DataRequired, EqualTo, Email
 
 
 class RegistrationForm(FlaskForm):
-    email = StringField(validators=[Email(message="Email must be valid")])
+    email = StringField(validators=[DataRequired(), Email(message="Email must be valid")])
     password = PasswordField(validators=[DataRequired()])
     confirm_password = PasswordField(validators=[DataRequired(),
                                                  EqualTo('password', message='Both passwords must be equal!')])
