@@ -1,13 +1,15 @@
-import pyotp
-from flask import Blueprint, flash, redirect, url_for, session, render_template
-from flask_login import current_user, login_user, login_required, logout_user
-from markupsafe import Markup
-from accounts.forms import RegistrationForm, LoginForm
-from config import limiter, User, db
+import random
+from datetime import datetime
 
+from flask import request, session, flash, Blueprint, render_template, jsonify
+from flask_mail import Message
+import pywhatkit
+from flask_wtf import form
 
-accounts_bp = Blueprint('Accounts', __name__, template_folder='templates')
+from config import mail, User
+from accounts.helpers import generate_otp
 
+accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
 @accounts_bp.route("/login", methods=['GET', 'POST'])
 @limiter.limit("20 per minute", error_message="Too many requests")
@@ -22,9 +24,10 @@ def login():
     if not session.get("auth"):
         session["auth"] = 0
 
-    # initialising form and querying user from DB which has the same email as the one entered
+    #initialising form and querying user from DB which has the same email as the one entered
     form = LoginForm()
     user = User.query.filter_by(email=form.email.data).first()
+
 
     if form.validate_on_submit():
         # redirecting users to MFA setup page if mfa not enabled
@@ -42,6 +45,7 @@ def login():
                 flash(Markup("Login Failed: Account is locked, click <a href={}>here</a> to unlock account".format(
                         url_for("accounts.unlock", userid=user.id))), category="danger")
                 return render_template("accounts/login.html", form=0)
+
 
         # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as user does not exist
         # If the user does exist, checks if submitted / stored passwords and MFA pins match, authentication failed if not
@@ -91,7 +95,6 @@ def login():
 
     return render_template("accounts/login.html", form=form)
 
-
 @accounts_bp.route("/logout")
 @login_required
 # logs out user when logout pressed and returns user to home page
@@ -99,49 +102,35 @@ def logout():
     logout_user()
     return render_template("home/index.html")
 
+@accounts_bp.route('/send_email_mfa', methods=['POST'])
+def send_email_mfa():
+    """sends an email pin"""
+    try:
+        email = request.form["email"]
+        otp = generate_otp()
 
-@accounts_bp.route("/registration", methods=['GET', 'POST'])
-def registration():
-    if current_user.is_authenticated: # If user has account
-        flash("You already have an account!")
-        # Return to main page
-    form = RegistrationForm()
-    if form.validate_on_submit():
-        if User.query.filter_by(email=form.email.data).first(): # If email already linked to account
-            flash('Email is already in use', category="danger")
-            # return to registration page
+        # Email sending
+        msg = Message("Your MFA Code", recipients=[email])
+        msg.body = f"Your one-time password is : {otp}"
+        mail.send(msg)
 
-        # New user is created
-        new_user = User(email=form.email.data,
-                        phone=form.phone.data,
-                        password=form.password.data,
-                        role="end_user"
-                        )
-        if not strong_password(new_user.password):
-            flash("Password must include: between 8 and 15 characters, at least 1 uppercase letter,at least 1 "
-                  "lowercase letter, at least 1 digit and at least 1 special (non-word) character")
-        # QR code is made for user
-        new_user.uri = str(pyotp.totp.TOTP(new_user.mfa_key).provisioning_uri(form.email.data, 'Meal Planner'))
-        new_user.set_password(new_user.password)  # Hashes password
-        db.session.add(new_user)
-        db.session.commit()  # Commits to database
-        flash('Account Created, but you need to set up MFA before logging in to the meal planner',
-              category='success')
-        # Return to MFA page
-    # Return to registration page
+        return jsonify({"message": "MFA email sent successfully."}), 200
+
+    except Exception as e:
+        return f"Error: {e}"
 
 
-def strong_password(password):
-    if len(password) < 8 or len(password) > 15:  # Length check
-        return False
-    if not any(x.isupper() for x in password):  # Checks for a capital letter
-        return False
-    if not any(x.islower() for x in password):  # Checks for a lowercase letter
-        return False
-    if not any(x.isdigit() for x in password):  # Number check
-        return False
-    if not any(not x.isdigit() and not x.isalpha() for x in password):  # Checks for a special character
-        return False
-    return True
+@accounts_bp.route('/send_sms_mfa', methods=['POST'])
+def send_sms_mfa():
+    """sends an SMS pin via whatsapp web"""
+    email = request.form["email"]
+    otp = generate_otp()
+    phone = User.query.filter_by(email=email).first().phone
+
+    try:
+        pywhatkit.sendwhatmsg(phone, f"Your MFA code is {otp}", datetime.now().hour, datetime.now().minute)
+        return jsonify({"message": "MFA SMS sent successfully."}), 200
+    except Exception as e:
+        return f"Error: {e}"
 
 
