@@ -3,7 +3,7 @@ import pytest
 from flask import Flask
 from flask_login import current_user
 from config import User, db
-from Accounts.views import accounts_bp
+from accounts.views import accounts_bp
 
 
 @pytest.fixture
