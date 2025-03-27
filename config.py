@@ -1,6 +1,7 @@
-import random
-
-from flask import Flask, session
+from flask import Flask, session, url_for
+from flask_admin import Admin
+from flask_admin.menu import MenuLink
+from flask_admin.theme import Bootstrap4Theme
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_login import UserMixin, LoginManager
@@ -19,8 +20,8 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
 
 # enables CAPTCHA
-app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
-app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
+# app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
+# app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
 
 
 app = Flask(__name__)
@@ -76,6 +77,10 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+class MainIndexLink(MenuLink):
+    def get_url(self):
+        return url_for('index')
+
 # Database tables
 class User(db.Model, UserMixin):
     __tablename__ = 'users'
@@ -117,7 +122,12 @@ class User(db.Model, UserMixin):
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+
+admin = Admin(app, name='DB Admin', theme=Bootstrap4Theme(fluid=True))
+admin._menu = admin._menu[1:]
+admin.add_link(MainIndexLink(name='Home Page'))
+admin.add_view(UserView(User, db.session))
 
 # Setting rate limiter
 limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"])
