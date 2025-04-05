@@ -23,10 +23,6 @@ app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
 app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
 
 
-app = Flask(__name__)
-
-#Secret key for MFA setup
-app.config['SECRET_KEY'] = secrets.token_hex(16)
 
 # Database setup
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
