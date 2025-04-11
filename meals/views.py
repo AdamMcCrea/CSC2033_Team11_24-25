@@ -9,6 +9,8 @@ meals_bp = Blueprint('meals', __name__, template_folder='templates')
 def remove_meal(meal_id):
     """removes a meal from the user's row of DB if it exists and is in the user's meal list"""
     meal = Meal.query.filter_by(id=meal_id).first()
+
+
     if meal and meal in current_user.meals:
         current_user.meals.remove(meal)
         db.session.commit()

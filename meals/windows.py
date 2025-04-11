@@ -16,14 +16,15 @@ class unexpanded_meal_window:
         self.deleteable = deleteable
 
     def render(self):
-        """returns the code to render the unexpanded window"""
+        """returns the code to render the unexpanded window, if the window is deleteable,
+        i.e. on a page where a user can remove it from their meal list, shows a delete link"""
         return render_template_string('''
             <div class="window">
                 <h2>{{ self.meal_name }}</h2>
                 <img src="{{ url_for('static', filename=self.image) }}" alt="meal image">
                 <p>{{ self.desc }}</p>
                 {{if self.deleteable }}
-                    <a href = ""> DELETE </a>
+                    <a href = "url_for(meals.remove_meal(self.id))"> DELETE </a>
                 {{endif}}
             </div>
         ''', self=self) # Pass self to the template
