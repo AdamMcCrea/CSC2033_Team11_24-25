@@ -22,6 +22,7 @@ class unexpanded_meal_window:
             <div class="window">
                 <h2>{{ self.meal_name }}</h2>
                 <img src="{{ url_for('static', filename=self.image) }}" alt="meal image">
+                <h3> calories: {{ self.calories }} | {{ meal.type }}
                 <p>{{ self.desc }}</p>
                 {{if self.deleteable }}
                     <a href = "url_for(meals.remove_meal(self.id))"> DELETE </a>
