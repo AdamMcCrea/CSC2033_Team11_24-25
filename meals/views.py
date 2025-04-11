@@ -1,4 +1,5 @@
-from flask import Blueprint
+from flask import Blueprint, jsonify
+from flask_login import current_user
 
 from config import app, db, Meal
 
@@ -6,5 +7,15 @@ meals_bp = Blueprint('meals', __name__, template_folder='templates')
 
 @app.route('/meals/<int:meal_id>', methods=['DELETE'])
 def remove_meal(meal_id):
-    """removes a meal from the user's row of DB"""
-    meal = db.Q
+    """removes a meal from the user's row of DB if it exists and is in the user's meal list"""
+    meal = Meal.query.filter_by(id=meal_id).first()
+    if meal and meal in current_user.meals:
+        current_user.meals.remove(meal)
+        db.session.commit()
+        return jsonify({"message": "Meal Successfully Removed"}), 200
+
+    elif meal in current_user.meals:
+        return jsonify({"message": "Meal Not Selected"}), 500
+
+    else:
+        return jsonify({"message": "Meal Not Found"}), 404

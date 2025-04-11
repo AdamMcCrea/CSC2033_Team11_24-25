@@ -1,7 +1,6 @@
 from flask import render_template_string
 from flask_sqlalchemy import SQLAlchemy
 
-from config import Meal
 
 
 class unexpanded_meal_window:
