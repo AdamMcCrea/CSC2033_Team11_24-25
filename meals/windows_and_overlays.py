@@ -50,7 +50,7 @@ class unexpanded_meal_window:
         """returns the HTML code to add unexpanded windows for all user selected meals to the page"""
         all_windows = ""
         for meal in current_user.meals:
-            all_windows = all_windows + "\n\n" + unexpanded_meal_window.render(self, meal, deleteable=True)
+            all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=True)
 
         return all_windows, 200
 
@@ -58,7 +58,7 @@ class unexpanded_meal_window:
         """returns the HTML code to add unexpanded windows for all meals to the page"""
         all_windows = ""
         for meal in Meals.query.all:
-            all_windows = all_windows + "\n\n" + unexpanded_meal_window.render(self, meal, deleteable=True)
+            all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=True)
 
         return all_windows, 200
 
@@ -127,7 +127,7 @@ class meal_overlay:
 
         add_link = ""
         if self.addable:
-            add_link = f"<a href = {url_for(meals.add_meal(meal_id=self.id))}"
+            add_link = f"<a href = {url_for("meals.add_meal", meal_id=self.id)}> Add Meal </a>"
 
         return f'''
                     <div id="meal-overlay" class="overlay">

@@ -3,7 +3,7 @@ from flask_login import current_user
 
 from config import app, db, Meal
 
-meals_bp = Blueprint('meals', __name__, template_folder='templates')
+meals_bp = Blueprint('meals', __name__, url_prefix="/meals", template_folder='templates')
 
 @app.route('/meals/<int:meal_id>', methods=['DELETE'])
 def remove_meal(meal_id):
