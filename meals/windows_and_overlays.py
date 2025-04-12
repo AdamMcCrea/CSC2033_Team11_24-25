@@ -2,6 +2,8 @@ from flask import render_template_string, url_for
 from flask_login import current_user
 from flask_sqlalchemy import SQLAlchemy
 
+import meals
+
 
 class unexpanded_meal_window:
     """
@@ -60,10 +62,12 @@ class unexpanded_meal_window:
 
         return all_windows, 200
 
-class meal_page_meal_overlay:
-    """represents a meal overlay that is shown when clicked, returns the meal page template"""
+class meal_overlay:
+    """
+    represents a meal overlay that is shown when clicked, returns the meal page template
+    """
 
-    def __init__(self, meal):
+    def __init__(self, meal, addable):
         self.id = meal.id
         self.meal_name = meal.name
         self.image = meal.image
@@ -75,6 +79,9 @@ class meal_page_meal_overlay:
         self.fat = meal.fat
         self.carbs = meal.carbs
         self.protein = meal.protein
+
+        # represents if a meal can be added to a meal list
+        self.addable = addable
 
     def render_css(self):
         """Generates the css for the overlay"""
@@ -117,6 +124,11 @@ class meal_page_meal_overlay:
 
     def render_overlay(self):
         """returns HTML code to overlay the meal"""
+
+        add_link = ""
+        if self.addable:
+            add_link = f"<a href = {url_for(meals.add_meal(meal_id=self.id))}"
+
         return f'''
                     <div id="meal-overlay" class="overlay">
                         <div class="overlay-content">
@@ -153,7 +165,7 @@ class meal_page_meal_overlay:
                                 <p>Ingredients: <br> {self.ingredients}</p>
                                 <br>
                                 <br>
-                                <a href={url_for()}
+                                {add_link}
                                 
                             </div>
                         </div>
