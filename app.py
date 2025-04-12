@@ -5,9 +5,9 @@ from flask import render_template
 from config import app
 
 
-@app.route('/')
+@app.route("/")
 def index():
-    return render_template('start.html')
+    return render_template('home/index.html')
 
 
 if __name__ == '__main__':
