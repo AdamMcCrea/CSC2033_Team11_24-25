@@ -19,8 +19,8 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
 
 # enables CAPTCHA
-app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
-app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
+app.config["RECAPTCHA_PUBLIC_KEY"] = "6Lc7ZBUrAAAAAGKBDJRS12YVW5QGnydlJc0np95l"
+app.config["RECAPTCHA_PRIVATE_KEY"] = "6Lc7ZBUrAAAAADCNloMBvs7EJ2w9yFJsXf6cGJ1j"
 
 
 
