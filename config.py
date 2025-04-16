@@ -96,6 +96,8 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
+    meals = db.relationship('Meal', back_populates='user')
+
     def __init__(self, email, phone, role, password):
         self.email = email
         self.phone = phone
@@ -115,15 +117,46 @@ class User(db.Model, UserMixin):
     def get_id(self):
         return str(self.id)
 
+# Meal table
+class Meal(db.Model):
+    __tablename__ = 'meals'
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    image = db.Column(db.String(255), nullable=True)  # Path or URL to the image
+    pdf = db.Column(db.String(255), nullable=True)  # Path or URL to the PDF
+    video = db.Column(db.String(255), nullable=True)  # Path or URL to video (can be null)
+    ingredients = db.Column(db.JSON, nullable=False)  # List of ingredient strings
+
+    kcal = db.Column(db.Float, nullable=False)
+    kJ = db.Column(db.Float, nullable=False)
+    fat = db.Column(db.Float, nullable=False)
+    carbohydrates = db.Column(db.Float, nullable=False)
+    protein = db.Column(db.Float, nullable=False)
+
+    # Foreign key to User
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+
+    # Relationship back to User
+    user = db.relationship('User', back_populates='meals')
+
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
     column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
 
+class MealView(ModelView):
+    column_display_pk = True
+    column_hide_backrefs = False
+    column_list = ('id', 'name', 'description', 'image', 'pdf', 'video', 'ingredients', 'kcal', 'kJ', 'fat', 'carbohydrates', 'protein', 'user_id')
+
+
 admin = Admin(app, name='DB Admin', theme=Bootstrap4Theme(fluid=True))
 admin._menu = admin._menu[1:]
 admin.add_link(MainIndexLink(name='Home Page'))
 admin.add_view(UserView(User, db.session))
+admin.add_view(MealView(Meal, db.session))
 
 # Setting rate limiter
 limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"])
