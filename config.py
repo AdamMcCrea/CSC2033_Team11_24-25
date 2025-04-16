@@ -107,6 +107,13 @@ class User(db.Model, UserMixin):
     def get_id(self):
         return str(self.id)
 
+
+class MealView(ModelView):
+    column_display_pk = True
+    column_hide_backrefs = False
+    column_list = ('id', 'userid', 'name', 'description', 'ingredients', 'cooking_steps')
+
+
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
