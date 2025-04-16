@@ -4,8 +4,8 @@ from wtforms.validators import DataRequired
 
 
 class MealForm(FlaskForm):
-    meal_name = StringField(validators=[DataRequired()])
-    meal_description = TextAreaField(validators=[DataRequired()])
-    meal_ingredients = TextAreaField(validators=[DataRequired()])
-    meal_steps = TextAreaField(validators=[DataRequired()])
+    name = StringField(validators=[DataRequired()])
+    description = TextAreaField(validators=[DataRequired()])
+    ingredients = TextAreaField(validators=[DataRequired()])
+    steps = TextAreaField(validators=[DataRequired()])
     submit = SubmitField()

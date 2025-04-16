@@ -54,12 +54,14 @@ class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
 
     id = db.Column(db.Integer, primary_key=True)
+    userid = db.Column(db.Integer, db.ForeignKey('users.id'))
     name = db.Column(db.String(100), nullable=False, unique=True)
     description = db.Column(db.String(100), nullable=False, unique=True)
     ingredients = db.Column(db.String(100), nullable=False)
     cook_steps = db.Column(db.String(100), nullable=False, unique=True)
 
-    def __init__(self, name, description, ingredients, cook_steps):
+    def __init__(self, userid, name, description, ingredients, cook_steps):
+        self.userid = userid
         self.name = name
         self.description = description
         self.ingredients = ingredients
