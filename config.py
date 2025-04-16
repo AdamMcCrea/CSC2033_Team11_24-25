@@ -49,6 +49,24 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+
+class Meals(db.Model, UserMixin):
+    __tablename__ = 'meals'
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False, unique=True)
+    description = db.Column(db.String(100), nullable=False, unique=True)
+    ingredients = db.Column(db.String(100), nullable=False)
+    cook_steps = db.Column(db.String(100), nullable=False, unique=True)
+
+    def __init__(self, name, description, ingredients, cook_steps):
+        self.name = name
+        self.description = description
+        self.ingredients = ingredients
+        self.cook_steps = cook_steps
+
+
+
 # Database tables
 class User(db.Model, UserMixin):
     __tablename__ = 'users'
@@ -98,7 +116,9 @@ limiter.init_app(app)
 
 # IMPORT BLUEPRINTS
 from Accounts.views import accounts_bp
+from meals.views import meals_bp
 
 
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
+app.register_blueprint(meals_bp)
