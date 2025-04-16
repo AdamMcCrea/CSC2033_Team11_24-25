@@ -50,7 +50,7 @@ migrate = Migrate(app, db)
 bcrypt = Bcrypt()
 
 
-class Meals(db.Model, UserMixin):
+class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
 
     id = db.Column(db.Integer, primary_key=True)
