@@ -7,6 +7,11 @@ import pyotp
 from flask import request, session, flash, Blueprint, render_template, jsonify, url_for, redirect
 from flask_login import current_user, login_user, login_required, logout_user
 
+from markupsafe import Markup
+from accounts.forms import RegistrationForm, LoginForm
+from config import limiter, User, db
+
+
 from flask import request, session, flash, Blueprint, render_template, jsonify, redirect, url_for
 
 from flask_mail import Message
@@ -16,11 +21,15 @@ import pywhatkit
 from flask_wtf import form
 from markupsafe import Markup
 
+
+accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
+
 from accounts.forms import LoginForm, RegistrationForm
 from config import mail, User, limiter, db
 from accounts.helpers import generate_otp
 from config import mail, User, db, limiter
 from accounts.helpers import generate_otp
+
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 

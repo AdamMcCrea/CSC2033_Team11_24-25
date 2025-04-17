@@ -73,6 +73,44 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+
+
+class Meal(db.Model, UserMixin):
+    __tablename__ = 'meals'
+
+    id = db.Column(db.Integer, primary_key=True)
+    userid = db.Column(db.Integer, db.ForeignKey('users.id'))
+    name = db.Column(db.String(100), nullable=False, unique=True)
+    description = db.Column(db.String(100), nullable=False, unique=True)
+    ingredients = db.Column(db.String(100), nullable=False)
+    cook_steps = db.Column(db.String(100), nullable=False, unique=True)
+    image = db.Column(db.String(255), nullable=True)  # Path or URL to the image
+    pdf = db.Column(db.String(255), nullable=True)  # Path or URL to the PDF
+    video = db.Column(db.String(255), nullable=True)
+
+    kcal = db.Column(db.Float, nullable=False)
+    kJ = db.Column(db.Float, nullable=False)
+    fat = db.Column(db.Float, nullable=False)
+    carbohydrates = db.Column(db.Float, nullable=False)
+    protein = db.Column(db.Float, nullable=False)
+    user = db.relationship('User', back_populates='meals')
+
+    def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
+                 carbohydrates, protein):
+        self.userid = userid
+        self.name = name
+        self.description = description
+        self.ingredients = ingredients
+        self.cook_steps = cook_steps
+        self.kcal = kcal
+        self.kJ = kJ
+        self.fat = fat
+        self.carbohydrates = carbohydrates
+        self.protein = protein
+
+
+
+=======
 class MainIndexLink(MenuLink):
     def get_url(self):
         return url_for('index')
@@ -117,39 +155,21 @@ class User(db.Model, UserMixin):
     def get_id(self):
         return str(self.id)
 
-# Meal table
-class Meal(db.Model):
-    __tablename__ = 'meals'
 
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    description = db.Column(db.Text, nullable=True)
-    image = db.Column(db.String(255), nullable=True)  # Path or URL to the image
-    pdf = db.Column(db.String(255), nullable=True)  # Path or URL to the PDF
-    video = db.Column(db.String(255), nullable=True)  # Path or URL to video (can be null)
-    ingredients = db.Column(db.JSON, nullable=False)  # List of ingredient strings
 
-    kcal = db.Column(db.Float, nullable=False)
-    kJ = db.Column(db.Float, nullable=False)
-    fat = db.Column(db.Float, nullable=False)
-    carbohydrates = db.Column(db.Float, nullable=False)
-    protein = db.Column(db.Float, nullable=False)
+class MealView(ModelView):
+    column_display_pk = True
+    column_hide_backrefs = False
+    column_list = ('id', 'userid', 'name', 'description', 'ingredients', 'cooking_steps', 'kcal','kJ','fat','carbs',
+                   'protein')
 
-    # Foreign key to User
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
 
-    # Relationship back to User
-    user = db.relationship('User', back_populates='meals')
 
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
     column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
 
-class MealView(ModelView):
-    column_display_pk = True
-    column_hide_backrefs = False
-    column_list = ('id', 'name', 'description', 'image', 'pdf', 'video', 'ingredients', 'kcal', 'kJ', 'fat', 'carbohydrates', 'protein', 'user_id')
 
 
 admin = Admin(app, name='DB Admin', theme=Bootstrap4Theme(fluid=True))
@@ -165,11 +185,12 @@ limiter.init_app(app)
 # IMPORT BLUEPRINTS
 from accounts.views import accounts_bp
 
+from meals.views import meals_bp
+
+
 
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
 
-
-
-
+app.register_blueprint(meals_bp)
 
