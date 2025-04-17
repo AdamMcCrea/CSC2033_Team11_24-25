@@ -2,9 +2,537 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+  <title>TITLE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: sans-serif;
+      background: #F0FFF0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header.top-bar {
+      background: #2ECC71;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+    }
+    .left-group {
+      display: flex;
+      align-items: center;
+    }
+    .logo-img {
+      height: 36px;
+      margin-right: 0.5rem;
+    }
+    .right-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-left: auto;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .user-text {
+      margin: 0;
+    }
+    .cart-button {
+      background: #E67E22;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .cart-button i {
+      margin-right: 5px;
+    }
+    .cart-button:hover {
+      background: #d35400;
+    }
+    .container {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    nav.sidebar {
+      background: #2ECC71;
+      width: 60px;
+      transition: width 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    nav.sidebar:hover {
+      width: 220px;
+    }
+    nav.sidebar ul {
+      list-style: none;
+      padding: 1rem 0;
+      flex: 1;
+    }
+    nav.sidebar li {
+      display: flex;
+      align-items: center;
+      padding: 12px 1.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    nav.sidebar li:hover {
+      background: #27AE60;
+    }
+    nav.sidebar li .icon {
+      display: inline-block;
+      width: 24px;
+      text-align: center;
+    }
+    nav.sidebar li .text {
+      display: none;
+      margin-left: 8px;
+    }
+    nav.sidebar:hover li .text {
+      display: inline-block;
+    }
+    nav.sidebar li a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      width: 100%;
+    }
+    nav.sidebar li a:hover {
+      color: #fff;
+      text-decoration: none;
+    }
+    nav.sidebar:hover .sidebar-footer {
+      display: block;
+    }
+    .sidebar-footer {
+      display: none;
+      margin-top: auto;
+      background: #ffcc00;
+      color: #333;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      border-top: 1px solid #ccc;
+    }
+    main.content {
+      flex: 1;
+      background: #FFFFFF;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    .card {
+      background: #fff;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: none;
+    }
+    .card h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      color: #27AE60;
+      text-align: center;
+    }
+
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+    }
+    .hero-banner img {
+      max-height: 400px;
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    }
+    .hero-text h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+    }
+
+    .trending-slider {
+      text-align: center;
+    }
+
+    .trending-container {
+      display: flex;
+      width: 820px;
+      margin: 1rem auto;
+      gap: 20px;
+    }
+
+    .tm-left {
+      width: 400px;
+      height: 400px;
+    }
+
+    .big-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: none;
+    }
+
+    .big-card .big-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .big-card .big-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.3);
+      padding: 10px;
+    }
+    .big-card .tag {
+      display: inline-block;
+      background: #333;
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    .big-card h3 {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      color: #333;
+    }
+    .big-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .big-card .time {
+      margin-top: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .tm-right {
+      width: 400px;
+      height: 400px;
+      display: grid;
+      grid-template-columns: 200px 200px;
+      grid-template-rows: 200px 200px;
+      gap: 20px;
+      background: #fff;
+    }
+
+    .small-card {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .small-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .small-card .info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.3);
+      padding: 8px;
+    }
+
+    .small-card .tag {
+      display: inline-block;
+      background: #333;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 3px 6px;
+      border-radius: 4px;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    .small-card h4 {
+      font-size: 0.9rem;
+      margin: 0.3rem 0;
+      color: #333;
+    }
+    .small-card p {
+      font-size: 0.8rem;
+      color: #555;
+    }
+    .small-card .time {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e67e22;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .best-recipe {
+      background: #e67e22;
+      color: white;
+    }
+    .premium {
+      background: #8E44AD;
+      color: white;
+    }
+    .bestseller {
+      background: #e74c3c;
+      color: white;
+    }
+    .popular {
+      background: #d35400;
+      color: white;
+    }
+    .exclusive {
+      background: #FFD700;
+      color: white;
+    }
+
+    .new-recipes-slider {
+      position: relative;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .slider-container {
+      width: 950px;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.3s ease;
+    }
+
+    .slide {
+      width: 180px;
+      margin-right: 10px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.5);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .left-arrow {
+      left: 0;
+    }
+    .right-arrow {
+      right: 0;
+    }
+
+    .arrow:hover {
+      background: rgba(255,255,255,1);
+      transition: background 0.2s;
+      color: #333;
+    }
+
+    footer {
+      background: #2ECC71;
+      color: #333;
+      padding: 2rem 1rem;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin: 2rem 0;
+    }
+    .footer-container.bottom {
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-container.bottom ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-container.bottom li a {
+      color: #666;
+      text-decoration: none;
+    }
+    .footer-container.bottom li a:hover {
+      text-decoration: underline;
+    }
+    .footer-container.bottom p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
 </head>
 <body>
-$END$
+  <header class="top-bar">
+    <div class="left-group">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="LOGO" class="logo-img">
+    </div>
+    <div class="right-group">
+        {% if current_user.is_authenticated %}
+      <p class="user-text">Hello, {{ current_user.username }}</p>
+      <button class="cart-button">
+        <i class="fa-solid fa-shopping-cart"></i> Shopping List
+      </button>
+        {% endif %}
+    </div>
+  </header>
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        <li>
+          <a href="home/index.html">
+            <span class="icon">🏠</span>
+            <span class="text">Home Page</span>
+          </a>
+        </li>
+        {% if current_user.is_authenticated %}
+        <li>
+          <a>
+            <span class="icon">📖</span>
+            <span class="text">Past Selected Recipes</span>
+          </a>
+        </li>
+        <li>
+          <a>
+            <span class="icon">🗺️</span>
+            <span class="text">Map</span>
+          </a>
+        </li>
+        <li>
+          <a>
+            <span class="icon">🥕</span>
+            <span class="text">Select Your Meals</span>
+          </a>
+        </li>
+        <li>
+          <a>
+            <span class="icon">⚙</span>
+            <span class="text">Setting</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item nav-link" href="{{ url_for('accounts.logout') }}">Logout
+            <span class="icon">🚪</span>
+            <span class="text">Logout</span>
+          </a>
+        </li>
+        {% else %}
+        <li>
+          <a href="{{ url_for('accounts.login') }}">
+            <span class="icon">🚪</span>
+            <span class="text">Login</span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+      {% if current_user.is_authenticated %}
+      <div class="sidebar-footer">
+        <p>Time until next meal:</p>
+        <p>6 days 23 hours left</p>
+      </div>
+      {% endif %}
+    </nav>
+    <main class="content">
+        {% block content %}
+            <!-- The content of any template extending the base template will be embedded in this block -->
+        {% endblock %}
+    </main>
+  </div>
+  <footer>
+    <div class="footer-container bottom">
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy and Cookies</a></li>
+      </ul>
+      <p>© Team 11, Newcastle University.</p>
+    </div>
+  </footer>
+
 </body>
 </html>

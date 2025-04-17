@@ -1,21 +1,29 @@
-import pyotp
-from flask import Flask
-from flask_admin.contrib.sqla import ModelView
-from flask_bcrypt import Bcrypt
+from flask import Flask, session, url_for
+from flask_admin import Admin
+from flask_admin.menu import MenuLink
+from flask_admin.theme import Bootstrap4Theme
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_login import UserMixin, LoginManager
-from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
 from sqlalchemy import MetaData
+from flask_bcrypt import Bcrypt
+from flask_admin.contrib.sqla import ModelView
+from flask_mail import Mail, Message
+import pyotp
+import secrets
+import os
 
 app = Flask(__name__)
 
 app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
 
 # enables CAPTCHA
-#app.config["RECAPTCHA_PUBLIC_KEY"] = "add new key"
-#app.config["RECAPTCHA_PRIVATE_KEY"] = "add new key"
+app.config["RECAPTCHA_PUBLIC_KEY"] = "6Lc7ZBUrAAAAAGKBDJRS12YVW5QGnydlJc0np95l"
+app.config["RECAPTCHA_PRIVATE_KEY"] = "6Lc7ZBUrAAAAADCNloMBvs7EJ2w9yFJsXf6cGJ1j"
+
+
 
 # Database setup
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
@@ -33,6 +41,22 @@ login_manager.init_app(app)
 def load_user(user_id):
     return User.query.get(int(user_id))
 
+# Flask mail setup
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USE_SSL'] = False
+app.config['MAIL_USERNAME'] = 'mealplanner.eatwellproject@gmail.com'
+app.config['MAIL_PASSWORD'] = 'nsrj haim vneb onqs'
+app.config['MAIL_DEFAULT_SENDER'] = 'mealplanner.eatwellproject@gmail.com'
+app.config['MAIL_MAX_EMAILS'] = None
+
+
+
+# setting up mail instance for emails
+mail = Mail(app)
+
+
 # Defines naming convention
 metadata = MetaData(
     naming_convention={
@@ -48,6 +72,7 @@ db = SQLAlchemy(app, metadata=metadata)
 migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
+
 
 
 class Meal(db.Model, UserMixin):
@@ -85,6 +110,10 @@ class Meal(db.Model, UserMixin):
 
 
 
+=======
+class MainIndexLink(MenuLink):
+    def get_url(self):
+        return url_for('index')
 
 # Database tables
 class User(db.Model, UserMixin):
@@ -105,10 +134,12 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    def __init__(self, email, phone, password):
+    meals = db.relationship('Meal', back_populates='user')
+
+    def __init__(self, email, phone, role, password):
         self.email = email
         self.phone = phone
-        self.role = "end_user"
+        self.role = role
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):
@@ -125,6 +156,7 @@ class User(db.Model, UserMixin):
         return str(self.id)
 
 
+
 class MealView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
@@ -132,10 +164,19 @@ class MealView(ModelView):
                    'protein')
 
 
+
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+
+
+
+admin = Admin(app, name='DB Admin', theme=Bootstrap4Theme(fluid=True))
+admin._menu = admin._menu[1:]
+admin.add_link(MainIndexLink(name='Home Page'))
+admin.add_view(UserView(User, db.session))
+admin.add_view(MealView(Meal, db.session))
 
 # Setting rate limiter
 limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"])
@@ -143,9 +184,13 @@ limiter.init_app(app)
 
 # IMPORT BLUEPRINTS
 from accounts.views import accounts_bp
+
 from meals.views import meals_bp
+
 
 
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
+
 app.register_blueprint(meals_bp)
+

@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2fb61e11-345b-49f0-8f64-2afa9b9c3092" name="Changes" comment="merged cameron_registration backend branch" />
+
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,13 +13,28 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="cameron_registration_backend" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;AdamMcCrea&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/newcastleuniversity-computing/CSC2033_Team11_24-25.git&quot;,
+    &quot;accountId&quot;: &quot;11ddf220-6f71-48b2-94a1-93c3f61b690d&quot;
+  }
+}</component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -29,19 +44,7 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
-  }
-}</component>
-  <component name="RunManager">
+
     <configuration name="CSC2033_Team11_24-25" type="Python.FlaskServer">
       <module name="CSC2033_Team11_24-25" />
       <option name="target" value="$PROJECT_DIR$/config.py" />
@@ -67,6 +70,8 @@
       <option name="presentableId" value="Default" />
       <updated>1742999991794</updated>
       <workItem from="1742999993045" duration="740000" />
+      <workItem from="1743001831435" duration="82000" />
+      <workItem from="1743001916675" duration="71000" />
     </task>
     <task id="LOCAL-00001" summary="added the login functionality to prevent merge errors">
       <option name="closed" value="true" />
@@ -100,18 +105,39 @@
       <option name="project" value="LOCAL" />
       <updated>1743001157202</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="merged cameron_registration backend branch">
+      <option name="closed" value="true" />
+      <created>1743001743507</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1743001743507</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="added the login functionality to prevent merge errors" />
     <MESSAGE value="config and app" />
     <MESSAGE value="changed format" />
     <MESSAGE value="merge conflict resolved" />
-    <option name="LAST_COMMIT_MESSAGE" value="merge conflict resolved" />
+    <MESSAGE value="merged cameron_registration backend branch" />
+    <MESSAGE value="# Title: imperative language, start upper case, don't end with a period&#10;# No more than 50 chars. #### 50 chars below:  #&#10;&#10;# Remember blank line between title and body.&#10;&#10;# Body: Explain *what* and *why* (not *how*). Include requirement ID if possible.&#10;# No more than 72 chars. ################################## 72 chars below:  #&#10;&#10;# Remember blank line between body and co-authors&#10;&#10;# At the end include Co-authors.&#10;# Format below:&#10;# Co-authored-by: name &lt;name@newcastle.ac.uk&gt; (include below)&#10;&#10;# To insert text from normal mode: press 'i'&#10;# To abort: leave commit blank, press 'esc' to enter normal mode and enter ':q!', then press enter&#10;# To save and commit: press 'esc' to enter normal mode and enter ':wq', then press enter.&#10;&#10;#--------------------------------------------------------------------------------------------------" />
+    <option name="LAST_COMMIT_MESSAGE" value="# Title: imperative language, start upper case, don't end with a period&#10;# No more than 50 chars. #### 50 chars below:  #&#10;&#10;# Remember blank line between title and body.&#10;&#10;# Body: Explain *what* and *why* (not *how*). Include requirement ID if possible.&#10;# No more than 72 chars. ################################## 72 chars below:  #&#10;&#10;# Remember blank line between body and co-authors&#10;&#10;# At the end include Co-authors.&#10;# Format below:&#10;# Co-authored-by: name &lt;name@newcastle.ac.uk&gt; (include below)&#10;&#10;# To insert text from normal mode: press 'i'&#10;# To abort: leave commit blank, press 'esc' to enter normal mode and enter ':q!', then press enter&#10;# To save and commit: press 'esc' to enter normal mode and enter ':wq', then press enter.&#10;&#10;#--------------------------------------------------------------------------------------------------" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/CSC2033_Team11_24_25$views.coverage" NAME="views Coverage Results" MODIFIED="1743000725887" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Accounts" />
