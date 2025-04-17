@@ -12,7 +12,8 @@ def create():
     form = MealForm()
     if form.validate_on_submit():
         new_meal = Meal(userid=current_user.get_id(), name=form.name.data, description=form.description.data,
-                        ingredients=form.ingredients.data, cook_steps=form.steps.data)
+                        ingredients=form.ingredients.data, cook_steps=form.steps.data, kcal=form.kcal.data, kJ=form.kJ.data,
+                        fat=form.fat.data, carbohydrates=form.carbohydrates.data, protein=form.protein.data)
 
         db.add(new_meal)
         db.commit()

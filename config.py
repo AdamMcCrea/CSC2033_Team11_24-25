@@ -59,13 +59,30 @@ class Meal(db.Model, UserMixin):
     description = db.Column(db.String(100), nullable=False, unique=True)
     ingredients = db.Column(db.String(100), nullable=False)
     cook_steps = db.Column(db.String(100), nullable=False, unique=True)
+    image = db.Column(db.String(255), nullable=True)  # Path or URL to the image
+    pdf = db.Column(db.String(255), nullable=True)  # Path or URL to the PDF
+    video = db.Column(db.String(255), nullable=True)
 
-    def __init__(self, userid, name, description, ingredients, cook_steps):
+    kcal = db.Column(db.Float, nullable=False)
+    kJ = db.Column(db.Float, nullable=False)
+    fat = db.Column(db.Float, nullable=False)
+    carbohydrates = db.Column(db.Float, nullable=False)
+    protein = db.Column(db.Float, nullable=False)
+    user = db.relationship('User', back_populates='meals')
+
+    def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
+                 carbohydrates, protein):
         self.userid = userid
         self.name = name
         self.description = description
         self.ingredients = ingredients
         self.cook_steps = cook_steps
+        self.kcal = kcal
+        self.kJ = kJ
+        self.fat = fat
+        self.carbohydrates = carbohydrates
+        self.protein = protein
+
 
 
 
@@ -111,7 +128,8 @@ class User(db.Model, UserMixin):
 class MealView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'userid', 'name', 'description', 'ingredients', 'cooking_steps')
+    column_list = ('id', 'userid', 'name', 'description', 'ingredients', 'cooking_steps', 'kcal','kJ','fat','carbs',
+                   'protein')
 
 
 class UserView(ModelView):
