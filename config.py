@@ -142,7 +142,7 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"]
 limiter.init_app(app)
 
 # IMPORT BLUEPRINTS
-from Accounts.views import accounts_bp
+from accounts.views import accounts_bp
 from meals.views import meals_bp
 
 
