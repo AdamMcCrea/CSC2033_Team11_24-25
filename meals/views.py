@@ -11,10 +11,10 @@ meals_bp = Blueprint('meals', __name__, template_folder='templates')
 def create():
     form = MealForm()
     if form.validate_on_submit():
-        new_post = Meal(userid=current_user.get_id(), name=form.name.data, description=form.description.data,
+        new_meal = Meal(userid=current_user.get_id(), name=form.name.data, description=form.description.data,
                         ingredients=form.ingredients.data, cook_steps=form.steps.data)
 
-        db.add(new_post)
+        db.add(new_meal)
         db.commit()
         #return redirct all meals
     # return render template meal page
