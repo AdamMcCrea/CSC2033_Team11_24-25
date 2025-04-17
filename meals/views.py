@@ -1,7 +1,8 @@
-from flask import Blueprint
+from flask import Blueprint, flash
 from config import Meal, db
 from flask_login import current_user, login_user, login_required
 from meals.forms import MealForm
+from sqlalchemy import desc
 
 meals_bp = Blueprint('meals', __name__, template_folder='templates')
 
@@ -19,3 +20,10 @@ def create():
         db.commit()
         #return redirct all meals
     # return render template meal page
+
+
+def shopping_list():
+    all_meals = Meal.query.order_by(desc('id')).all()
+    for meal in all_meals:
+        flash("For the meal"+meal.name)
+        flash("You will need:\n" + meal.ingredients)
