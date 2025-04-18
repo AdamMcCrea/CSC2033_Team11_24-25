@@ -1,6 +1,7 @@
-import random
-
-from flask import Flask, session
+from flask import Flask, session, url_for
+from flask_admin import Admin
+from flask_admin.menu import MenuLink
+from flask_admin.theme import Bootstrap4Theme
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_login import UserMixin, LoginManager
@@ -72,6 +73,46 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+
+
+class Meal(db.Model, UserMixin):
+    __tablename__ = 'meals'
+
+    id = db.Column(db.Integer, primary_key=True)
+    userid = db.Column(db.Integer, db.ForeignKey('users.id'))
+    name = db.Column(db.String(100), nullable=False, unique=True)
+    description = db.Column(db.String(100), nullable=False, unique=True)
+    ingredients = db.Column(db.String(100), nullable=False)
+    cook_steps = db.Column(db.String(100), nullable=False, unique=True)
+    image = db.Column(db.String(255), nullable=True)  # Path or URL to the image
+    pdf = db.Column(db.String(255), nullable=True)  # Path or URL to the PDF
+    video = db.Column(db.String(255), nullable=True)
+
+    kcal = db.Column(db.Float, nullable=False)
+    kJ = db.Column(db.Float, nullable=False)
+    fat = db.Column(db.Float, nullable=False)
+    carbohydrates = db.Column(db.Float, nullable=False)
+    protein = db.Column(db.Float, nullable=False)
+    user = db.relationship('User', back_populates='meals')
+
+    def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
+                 carbohydrates, protein):
+        self.userid = userid
+        self.name = name
+        self.description = description
+        self.ingredients = ingredients
+        self.cook_steps = cook_steps
+        self.kcal = kcal
+        self.kJ = kJ
+        self.fat = fat
+        self.carbohydrates = carbohydrates
+        self.protein = protein
+
+
+class MainIndexLink(MenuLink):
+    def get_url(self):
+        return url_for('index')
+
 # Database tables
 class User(db.Model, UserMixin):
     __tablename__ = 'users'
@@ -90,6 +131,8 @@ class User(db.Model, UserMixin):
 
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
+
+    meals = db.relationship('Meal', back_populates='user')
 
     def __init__(self, email, phone, role, password):
         self.email = email
@@ -110,10 +153,28 @@ class User(db.Model, UserMixin):
     def get_id(self):
         return str(self.id)
 
+
+
+class MealView(ModelView):
+    column_display_pk = True
+    column_hide_backrefs = False
+    column_list = ('id', 'userid', 'name', 'description', 'ingredients', 'cooking_steps', 'kcal','kJ','fat','carbs',
+                   'protein')
+
+
+
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri')
+
+
+
+admin = Admin(app, name='DB Admin', theme=Bootstrap4Theme(fluid=True))
+admin._menu = admin._menu[1:]
+admin.add_link(MainIndexLink(name='Home Page'))
+admin.add_view(UserView(User, db.session))
+admin.add_view(MealView(Meal, db.session))
 
 # Setting rate limiter
 limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"])
@@ -122,11 +183,12 @@ limiter.init_app(app)
 # IMPORT BLUEPRINTS
 from accounts.views import accounts_bp
 
+from meals.views import meals_bp
+
+
 
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
 
-
-
-
+app.register_blueprint(meals_bp)
 
