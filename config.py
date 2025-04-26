@@ -1,10 +1,10 @@
-from flask import Flask, session, url_for
+from flask import Flask, session, url_for, request
 from flask_admin import Admin
 from flask_admin.menu import MenuLink
 from flask_admin.theme import Bootstrap4Theme
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-from flask_login import UserMixin, LoginManager
+from flask_login import UserMixin, LoginManager, current_user
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from sqlalchemy import MetaData
@@ -12,6 +12,9 @@ from flask_bcrypt import Bcrypt
 from flask_admin.contrib.sqla import ModelView
 from flask_mail import Mail, Message
 import pyotp
+from functools import wraps
+from werkzeug.exceptions import Forbidden
+from security.security_logger import log_unauthorized_access
 import secrets
 import os
 
@@ -155,6 +158,16 @@ class User(db.Model, UserMixin):
     def get_id(self):
         return str(self.id)
 
+def role_required(*roles):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            if not current_user.is_authenticated or current_user.role not in roles:
+                log_unauthorized_access(current_user, request.url, request.remote_addr)
+                raise Forbidden("You do not have permission to access this page")
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
 
 
 class MealView(ModelView):
