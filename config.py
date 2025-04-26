@@ -110,7 +110,7 @@ class Meal(db.Model, UserMixin):
 
 
 
-=======
+
 class MainIndexLink(MenuLink):
     def get_url(self):
         return url_for('index')
