@@ -24,6 +24,16 @@ from markupsafe import Markup
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
+from accounts.forms import LoginForm, RegistrationForm
+from config import mail, User, limiter, db
+from accounts.helpers import generate_otp
+from config import mail, User, db, limiter
+from accounts.helpers import generate_otp
+from security.security_logger import log_user_login, log_user_registration, log_invalid_login_attempt, log_unauthorized_access
+
+
+accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
+
 @accounts_bp.route("/login", methods=['GET', 'POST'])
 @limiter.limit("20 per minute", error_message="Too many requests")
 def login():
@@ -68,6 +78,7 @@ def login():
             # if authentication attempts failed, value which keeps track of n.o. attempts incremented, if n.o. possible
             # attempts exceeded, lock out user account and redirect to login page and hide form with link to reset
             session["auth"] += 1
+            log_invalid_login_attempt(form.email.data, session["auth"], request.remote_addr)
             if session["auth"] >= 3:
                 if user:
                     flash(Markup("Login Failed: Authentication attempts exceeded, click <a href={}>here</a> to unlock account".format(
@@ -87,6 +98,7 @@ def login():
         #Logging in user to login manager
         user.active = True
         login_user(user)
+        log_user_login(user, request.remote_addr)
 
 
 
@@ -147,6 +159,7 @@ def registration():
 
         db.session.add(new_user)
         db.session.commit()  # Commits to database
+        log_user_registration(new_user, request.remote_addr)
         flash('Account Created, but you need to set up MFA before logging in to the meal planner',
               category='success')
         # Return to MFA page
