@@ -92,6 +92,18 @@
 </head>
 <body>
   <div class="mfa-container">
+    <div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+
+                <div style="text-align: left" class="alert alert-{{ category }} mt-3 alert-dismissible" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+      </div>
     <h1>Multi-Factor Authentication Setup</h1>
 
     <div class="instructions">

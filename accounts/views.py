@@ -119,7 +119,7 @@ def logout():
 def registration():
     if current_user.is_authenticated: # If user has account
         flash("You already have an account!")
-        return redirect(url_for('home.index'))
+        return render_template("home/index.html")
     form = RegistrationForm()
     if form.validate_on_submit():
         if User.query.filter_by(email=form.email.data).first(): # If email already linked to account
@@ -128,7 +128,7 @@ def registration():
             return render_template('accounts/registration.html', form=form)
 
         if not strong_password(form.password.data):
-            flash("Password must include: between 8 and 15 characters, at least 1 uppercase letter,at least 1 "
+            flash("Password must include: between 8 and 15 characters, at least 1 uppercase letter, at least 1 "
                   "lowercase letter, at least 1 digit and at least 1 special (non-word) character", category="danger")
             return render_template('accounts/registration.html', form=form)
 
@@ -143,13 +143,13 @@ def registration():
         new_user.uri = str(pyotp.totp.TOTP(new_user.mfa_key).provisioning_uri(form.email.data, 'Meal Planner'))
 
         db.session.add(new_user)
-        db.session.commit()  # Commits to database
+        db.session.commit()
         log_user_registration(new_user, request.remote_addr)
         flash('Account Created, but you need to set up MFA before logging in to the meal planner',
               category='success')
         # Return to MFA page
         return render_template('accounts/setup_mfa.html', secret=new_user.mfa_key, uri=new_user.uri)
-    # Return to registration page
+
     return render_template('accounts/registration.html', form=form)
 
 

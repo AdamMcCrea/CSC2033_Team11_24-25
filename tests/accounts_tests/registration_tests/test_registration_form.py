@@ -6,7 +6,9 @@ from flask import Flask
 from accounts.forms import RegistrationForm
 
 
+@pytest.fixture
 def testapp():
+    """creates test instance of app"""
     app = Flask(__name__)
     app.config["TESTING"] = True
     app.config["WTF_CSRF_ENABLED"] = False  # Disable CSRF for testing
