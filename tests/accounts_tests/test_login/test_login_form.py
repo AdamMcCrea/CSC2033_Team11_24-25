@@ -38,7 +38,7 @@ def test_login_form_invalid_email(testapp):
     with testapp.app_context():
         with patch("flask_wtf.RecaptchaField.validate", return_value=True):
             form = LoginForm(data={
-                "email": "example email",
+                "email": "wrong",
                 "password": "password123",
                 "pin": "1234",
 

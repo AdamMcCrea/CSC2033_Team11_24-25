@@ -5,12 +5,12 @@ from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp
 
 class LoginForm(FlaskForm):
     # validators to ensure value entered
-    email = StringField(validators=[DataRequired()])
+    email = StringField(validators=[DataRequired(), Email()])
     password = PasswordField(validators=[DataRequired()])
     pin = StringField(validators=[DataRequired()])
 
-    # recaptcha for captcha test
-    # recaptcha = RecaptchaField()
+    # recaptcha field
+    recaptcha = RecaptchaField()
 
     # submit button
     submit = SubmitField()

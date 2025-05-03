@@ -1,6 +1,20 @@
 {% extends "base.html" %}
 
 {% block content %}
+
+<!-- To Display Flashed Messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<!-- For Home Page -->
+
 <div class="hero-banner">
   <img src="{{ url_for('static', filename='images/title_background.png') }}" alt="Hero Banner">
   <div class="hero-text">

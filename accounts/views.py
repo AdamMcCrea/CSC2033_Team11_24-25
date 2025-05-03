@@ -40,8 +40,7 @@ def login():
     # checks if user is already authenticated, redirects if so
     if current_user.is_authenticated:
         flash("You are already logged in, you do not need to access this page", category="info")
-        # REPLACE WITH URL FOR HOME PAGE
-        # return redirect(url_for("posts.posts"))
+        return render_template("home/index.html")
 
     # initialising key value pair to keep track of authentication attempts so they can be limited
     if not session.get("auth"):
@@ -62,12 +61,6 @@ def login():
             user.uri = str(pyotp.totp.TOTP(user.mfa_key).provisioning_uri(user.email, "Meal Planner"))
             return render_template("accounts/setup_mfa.html", secret = user.mfa_key, uri=user.uri)
 
-
-        # Checks if user account is inactive, locks login if so, providing link to unlock account
-        if user:
-            if not user.is_active:
-                flash(Markup("Login Failed: Account is locked, click here to unlock account"), category="danger")
-                return render_template("accounts/login.html", form=form)
 
 
         # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as user does not exist
@@ -96,7 +89,6 @@ def login():
             return render_template("accounts/login.html", form=form)
 
         #Logging in user to login manager
-        user.active = True
         login_user(user)
         log_user_login(user, request.remote_addr)
 
@@ -118,7 +110,6 @@ def login():
         elif current_user.role == "sec_admin":
             return redirect(url_for("security.security"))
         else:
-            # CHANGE THIS:
             return render_template("home/index.html")
 
     return render_template("accounts/login.html", form=form)

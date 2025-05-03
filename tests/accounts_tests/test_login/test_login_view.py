@@ -1,9 +1,9 @@
 import pyotp
 import pytest
-from flask import Flask
+from flask import Flask, url_for
 from flask_login import current_user, LoginManager
 
-from config import db, User
+from config import User, db
 
 """ creates test instance of app """
 @pytest.fixture
@@ -18,7 +18,7 @@ def app():
 
     # registering blueprints
     from accounts.views import accounts_bp
-    app.register_blueprint(accounts_bp, name="test")
+    app.register_blueprint(accounts_bp)
 
     # Initializing LoginManager
     login_manager = LoginManager()
@@ -63,7 +63,7 @@ def test_successful_login(app, client, init_database):
     with app.app_context():
 
         with client:
-            # ensures logging out users works
+            # logs out user if a user is active
             if current_user:
                 response = client.get("/logout")
                 assert response.status_code == 302
