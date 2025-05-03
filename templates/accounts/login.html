@@ -112,23 +112,25 @@
   </style>
 </head>
 <body>
+
   <div class="login-container">
+
     <form method="POST">
+
+      <div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+
+                <div style="text-align: left" class="alert alert-{{ category }} mt-3 alert-dismissible" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+      </div>
+
       {% if form %}
-
-        <div>
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% for category, message in messages %}
-
-                    <div style="text-align: left" class="alert alert-{{ category }} mt-3 alert-dismissible" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
-                    </div>
-
-                {% endfor %}
-            {% endwith %}
-        </div>
-
       <div class="form-group">
         {{ form.email.label }}
         {{ form.email(class="form-control", placeholder="Please enter your email") }}
@@ -156,20 +158,14 @@
       <div>
         {{ form.submit(class="btn btn-success mt-4", id="loginBtn") }}
       </div>
-              {% else %}
-          <div class="alert alert-danger mt-3 alert-dismissible" role="alert">
-            Authentication attempts exceeded, please click
-            <a href="{{ url_for('accounts.login') }}">here</a> to unlock account.
-            <button type="button" class="btn-close" data-bs-dismiss="alert" onclick="delete_flash(this)">
-              <span>&times;</span>
-            </button>
-          </div>
-          {% endif %}
+        {% else %}
+            <h1>Authentication Attempts Exceeded</h1>
+
+        {% endif %}
         </form>
 
     <div class="links">
       <p>Don't have an account? Click <a href="{{ url_for('accounts.registration') }}">HERE</a> to register</p>
-      <p><a href="{{ url_for('index') }}">Return to home page</a></p>
     </div>
   </div>
 

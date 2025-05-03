@@ -51,6 +51,7 @@ def login():
 
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data).first()
+
         # redirecting users to MFA setup page if mfa not enabled
         if (user and user.verify_password(form.password.data)
                 and not user.verify_mfa(form.pin.data)
@@ -59,32 +60,25 @@ def login():
 
             # Updating user's uri attribute as it will be null when user is queried from db
             user.uri = str(pyotp.totp.TOTP(user.mfa_key).provisioning_uri(user.email, "Meal Planner"))
-            return render_template("accounts/setup_mfa.html", secret = user.mfa_key, uri=user.uri)
+            return render_template("accounts/setup_mfa.html", secret = user.mfa_key, uri=user.uri), 200
 
 
 
         # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as user does not exist
         # If the user does exist, checks if submitted / stored passwords and MFA pins match, authentication failed if not
-        if (not user
-                or not user.verify_password(form.password.data)
-                or not user.verify_mfa(form.pin.data)):
+        if user is None or not user.verify_password(form.password.data) or not user.verify_mfa(form.pin.data):
             # if authentication attempts failed, value which keeps track of n.o. attempts incremented, if n.o. possible
             # attempts exceeded, lock out user account and redirect to login page and hide form with link to reset
             session["auth"] += 1
+
+            # log failure
             log_invalid_login_attempt(form.email.data, session["auth"], request.remote_addr)
             if session["auth"] >= 3:
-                if user:
-                    flash(Markup("Login Failed: Authentication attempts exceeded, click <a href={}>here</a> to unlock account".format(
-                        url_for("accounts.unlock", userid=user.id))), category="danger")
-                    user.active = False
-                    db.session.commit()
-
-
-                else:
-                    flash("Login Failed: Authentication attempts exceeded", category="danger")
+                flash("Login Failed: Authentication attempts exceeded", category="danger")
+                return render_template("accounts/login.html", form=None)
 
             else:
-                flash("Login Failed: Incorrect Login Credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
+                flash("Login Failed: Invalid Login Credentials, Attempts remaining: {}".format(3 - session["auth"]), category="danger")
 
             return render_template("accounts/login.html", form=form)
 
@@ -211,3 +205,5 @@ def terms():
 @accounts_bp.route('/setup_mfa')
 def setup_mfa():
     return render_template('accounts/setup_mfa.html')
+
+

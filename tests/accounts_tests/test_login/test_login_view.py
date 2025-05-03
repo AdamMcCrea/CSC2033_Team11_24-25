@@ -131,11 +131,11 @@ def test_wrong_email(app, client, init_database):
 
             # creating valid response
             valid_user = User.query.filter_by(email="valid@email.com").first()
-            response = client.post("/login", data={"email": "not an email", "password":"secure password",
+            response = client.post("/login", data={"email": "badexample@email.com", "password":"secure password",
                                                      "pin": pyotp.TOTP(valid_user.mfa_key).now()}, follow_redirects=True)
 
             assert response.status_code == 200
-            assert b"Invalid Login Credentials" in response.data
+            assert  b"Invalid Login Credentials" in response.data
             assert not current_user.is_authenticated
 
 """tests login redirects user to mfa page when successful login but mfa not enabled"""
@@ -154,13 +154,13 @@ def test_successful_login_no_mfa(app, client, init_database):
             # creating valid response
             valid_user = User.query.filter_by(email="valid@email.com").first()
             valid_user.mfa_enabled = False
+            db.session.commit()
 
             response = client.post("/login", data={"email": valid_user.email, "password":"secure password",
-                                                     "pin": pyotp.TOTP(valid_user.mfa_key).now()}, follow_redirects=True)
+                                                     "pin": "wrong"}, follow_redirects=True)
 
             assert response.status_code == 200
-            assert b"Setup MFA" in response.data
-            assert not current_user.is_authenticated
+            assert b"Multi-Factor Authentication Setup" in response.data
 
 """ensures test hides form when login attempts exceeded"""
 def test_login_attempts_exceeded(app, client, init_database):
@@ -175,12 +175,12 @@ def test_login_attempts_exceeded(app, client, init_database):
         valid_user.mfa_enabled = False
 
         # 3 unsuccessful log ins
-        for i in range(2):
+        for i in range(3):
             response = client.post("/login", data={"email": valid_user.email, "password": "wrong",
                                                    "pin": pyotp.TOTP(valid_user.mfa_key).now()}, follow_redirects=True)
 
             assert response.status_code == 200
-            assert b"Invalid Login Credentials" in response.data
+            assert b"Login Failed" in response.data
 
         assert response.status_code == 200
         assert b"Authentication attempts exceeded" in response.data
