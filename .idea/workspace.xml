@@ -6,10 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="2fb61e11-345b-49f0-8f64-2afa9b9c3092" name="Changes" comment="# Title: imperative language, start upper case, don't end with a period&#10;# No more than 50 chars. #### 50 chars below:  #&#10;&#10;# Remember blank line between title and body.&#10;&#10;# Body: Explain *what* and *why* (not *how*). Include requirement ID if possible.&#10;# No more than 72 chars. ################################## 72 chars below:  #&#10;&#10;# Remember blank line between body and co-authors&#10;&#10;# At the end include Co-authors.&#10;# Format below:&#10;# Co-authored-by: name &lt;name@newcastle.ac.uk&gt; (include below)&#10;&#10;# To insert text from normal mode: press 'i'&#10;# To abort: leave commit blank, press 'esc' to enter normal mode and enter ':q!', then press enter&#10;# To save and commit: press 'esc' to enter normal mode and enter ':wq', then press enter.&#10;&#10;#--------------------------------------------------------------------------------------------------">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/accounts/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/accounts/registration.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/accounts/registration.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_view.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,13 +63,17 @@
     "Python tests.pytest for test_login_view.test_wrong_password.executor": "Run",
     "Python tests.pytest for test_login_view.test_wrong_pin.executor": "Run",
     "Python tests.pytest for test_mfa.test_send_email.executor": "Run",
+    "Python tests.pytest for test_mfa.test_send_sms.executor": "Run",
+    "Python tests.pytest for test_mfa.test_verify_mfa.executor": "Run",
     "Python tests.pytest for test_registration_form.test_registration_form_different_passwords.executor": "Run",
     "Python tests.pytest for test_registration_form.test_registration_form_empty.executor": "Run",
     "Python tests.pytest for test_registration_form.test_registration_form_invalid_email.executor": "Run",
     "Python tests.pytest for test_registration_form.test_registration_form_submit_btn.executor": "Run",
     "Python tests.pytest for test_registration_form.test_registration_form_valid.executor": "Run",
     "Python tests.pytest for test_registration_form.test_registration_form_weak_password.executor": "Run",
+    "Python tests.pytest for test_registration_view.test_same_email.executor": "Run",
     "Python tests.pytest for test_registration_view.test_successful_registration.executor": "Run",
+    "Python tests.pytest for test_registration_view.test_weak_password.executor": "Run",
     "Python.app.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -87,7 +87,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Python tests.pytest for test_registration_view.test_successful_registration">
+  <component name="RunManager" selected="Python tests.pytest for test_registration_view.test_weak_password">
     <configuration name="app" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="CSC2033_Team11_24-25" />
       <option name="ENV_FILES" value="" />
@@ -129,41 +129,41 @@
       <option name="launchJavascriptDebuger" value="false" />
       <method v="2" />
     </configuration>
-    <configuration name="pytest for test_registration_form.test_registration_form_different_passwords" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+    <configuration name="pytest for test_mfa.test_send_sms" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
       <module name="CSC2033_Team11_24-25" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests/accounts_tests/registration_tests" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests/accounts_tests" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_keywords" value="&quot;&quot;" />
       <option name="_new_parameters" value="&quot;&quot;" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;test_registration_form.test_registration_form_different_passwords&quot;" />
+      <option name="_new_target" value="&quot;test_mfa.test_send_sms&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="pytest for test_registration_form.test_registration_form_empty" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+    <configuration name="pytest for test_mfa.test_verify_mfa" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
       <module name="CSC2033_Team11_24-25" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests/accounts_tests/registration_tests" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests/accounts_tests" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_keywords" value="&quot;&quot;" />
       <option name="_new_parameters" value="&quot;&quot;" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;test_registration_form.test_registration_form_empty&quot;" />
+      <option name="_new_target" value="&quot;test_mfa.test_verify_mfa&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="pytest for test_registration_form.test_registration_form_submit_btn" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+    <configuration name="pytest for test_registration_view.test_same_email" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
       <module name="CSC2033_Team11_24-25" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -176,24 +176,7 @@
       <option name="_new_keywords" value="&quot;&quot;" />
       <option name="_new_parameters" value="&quot;&quot;" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;test_registration_form.test_registration_form_submit_btn&quot;" />
-      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
-      <method v="2" />
-    </configuration>
-    <configuration name="pytest for test_registration_form.test_registration_form_weak_password" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
-      <module name="CSC2033_Team11_24-25" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests/accounts_tests/registration_tests" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="_new_keywords" value="&quot;&quot;" />
-      <option name="_new_parameters" value="&quot;&quot;" />
-      <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;test_registration_form.test_registration_form_weak_password&quot;" />
+      <option name="_new_target" value="&quot;test_registration_view.test_same_email&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
@@ -214,21 +197,38 @@
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
+    <configuration name="pytest for test_registration_view.test_weak_password" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="CSC2033_Team11_24-25" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests/accounts_tests/registration_tests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_registration_view.test_weak_password&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
     <list>
       <item itemvalue="Python.app" />
-      <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_different_passwords" />
-      <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_empty" />
-      <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_submit_btn" />
-      <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_weak_password" />
+      <item itemvalue="Python tests.pytest for test_mfa.test_send_sms" />
+      <item itemvalue="Python tests.pytest for test_mfa.test_verify_mfa" />
+      <item itemvalue="Python tests.pytest for test_registration_view.test_same_email" />
       <item itemvalue="Python tests.pytest for test_registration_view.test_successful_registration" />
+      <item itemvalue="Python tests.pytest for test_registration_view.test_weak_password" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Python tests.pytest for test_registration_view.test_weak_password" />
+        <item itemvalue="Python tests.pytest for test_registration_view.test_same_email" />
         <item itemvalue="Python tests.pytest for test_registration_view.test_successful_registration" />
-        <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_submit_btn" />
-        <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_empty" />
-        <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_weak_password" />
-        <item itemvalue="Python tests.pytest for test_registration_form.test_registration_form_different_passwords" />
+        <item itemvalue="Python tests.pytest for test_mfa.test_verify_mfa" />
+        <item itemvalue="Python tests.pytest for test_mfa.test_send_sms" />
       </list>
     </recent_temporary>
   </component>
