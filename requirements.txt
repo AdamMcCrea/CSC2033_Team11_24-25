@@ -24,6 +24,7 @@ email-validator
 # Testing Packages
 pytest
 pytest-mock
+pytest-html
 
 # external messaging packages
 pywhatkit

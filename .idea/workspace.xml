@@ -5,16 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2fb61e11-345b-49f0-8f64-2afa9b9c3092" name="Changes" comment="# Title: imperative language, start upper case, don't end with a period&#10;# No more than 50 chars. #### 50 chars below:  #&#10;&#10;# Remember blank line between title and body.&#10;&#10;# Body: Explain *what* and *why* (not *how*). Include requirement ID if possible.&#10;# No more than 72 chars. ################################## 72 chars below:  #&#10;&#10;# Remember blank line between body and co-authors&#10;&#10;# At the end include Co-authors.&#10;# Format below:&#10;# Co-authored-by: name &lt;name@newcastle.ac.uk&gt; (include below)&#10;&#10;# To insert text from normal mode: press 'i'&#10;# To abort: leave commit blank, press 'esc' to enter normal mode and enter ':q!', then press enter&#10;# To save and commit: press 'esc' to enter normal mode and enter ':wq', then press enter.&#10;&#10;#--------------------------------------------------------------------------------------------------">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/ci.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/ci.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/accounts/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/instance/csc2033.db" beforeDir="false" afterPath="$PROJECT_DIR$/instance/csc2033.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/accounts/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/accounts/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/accounts/registration.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/accounts/registration.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/accounts_tests/registration_tests/test_registration_view.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/accounts_tests/test_login/test_login_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/accounts_tests/test_login/test_login_view.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/accounts_tests/test_mfa.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/accounts_tests/test_mfa.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -4,3 +4,11 @@
 To run tests, use the following, system tries to access other directory otherwise for some reason
 
             $env:PYTHONPATH="."; pytest
+
+To run tests and save report
+
+            $env:PYTHONPATH="."; pytest --html="tests/reports/report_$(Get-Date -Format 'yyyymmdd_hhmm').html"
+
+To view report use
+
+            Start-Process <path/to/report>
