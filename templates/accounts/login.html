@@ -151,9 +151,12 @@
         <label for="agreeTerms" class="form-check-label">
           I agree to the <a href="{{ url_for('accounts.terms') }}">User Agreement</a>
         </label>
+
       </div>
 
+      <div class="form-group">
         {{ form.recaptcha }}
+      </div>
 
       <div>
         {{ form.submit(class="btn btn-success mt-4", id="loginBtn") }}

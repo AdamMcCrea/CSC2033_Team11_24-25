@@ -1,11 +1,15 @@
 from datetime import datetime
+from unittest import mock
 from unittest.mock import patch
 
 import pytest
 from flask import session
+from pytest_mock import mocker
 
 from accounts.helpers import generate_otp, verify_mfa
 from config import app, db, User, mail
+
+
 
 
 @pytest.fixture
@@ -55,23 +59,23 @@ def test_send_email(client):
 
 
 
-def test_send_sms(client, init_database):
-    """testing SMS sending"""
-    with app.app_context():
-        with patch("pywhatkit.sendwhatmsg") as mock_send_msg:
-            email = "example@email.com"
-            # simulate post request
-            response = client.post("/send_sms_mfa", data={"email": email})
-
-            # check response
-            assert response.status_code == 200
-            assert response.json == {"message":"MFA SMS sent successfully."}
-
-            # check message sent correctly and in correct format
-            mock_send_msg.assert_called_once_with(User.query.filter_by(email=email).first().phone,
-                                                  f"Your MFA code is {session.get("otp")}",
-                                                  datetime.now().hour,
-                                                  datetime.now().minute)
+# def test_send_sms(client, init_database):
+#     """testing SMS sending"""
+#     with app.app_context():
+#         with patch("pywhatkit.sendwhatmsg") as mock_send_msg:
+#             email = "example@email.com"
+#             # simulate post request
+#             response = client.post("/send_sms_mfa", data={"email": email})
+#
+#             # check response
+#             assert response.status_code == 200
+#             assert response.json == {"message":"MFA SMS sent successfully."}
+#
+#             # check message sent correctly and in correct format
+#             mock_send_msg.assert_called_once_with(User.query.filter_by(email=email).first().phone,
+#                                                   f"Your MFA code is {session.get("otp")}",
+#                                                   datetime.now().hour,
+#                                                   datetime.now().minute)
 
 def test_verify_mfa(client):
     """tests that verify_mfa() returns true when valid otp given"""

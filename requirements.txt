@@ -14,7 +14,7 @@ Flask-Migrate
 Flask-Script
 Flask-SQLAlchemy
 Flask-WTF
-Flask-Admin
+Flask-Admin==2.0.0a2
 Flask-Bcrypt
 Flask-Mail
 WTForms

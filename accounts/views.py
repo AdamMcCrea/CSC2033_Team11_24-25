@@ -17,7 +17,7 @@ from flask import request, session, flash, Blueprint, render_template, jsonify, 
 from flask_mail import Message
 from flask_login import current_user, login_user, login_required, logout_user
 from accounts.forms import RegistrationForm, LoginForm
-import pywhatkit
+
 from flask_wtf import form
 from markupsafe import Markup
 
@@ -130,6 +130,7 @@ def registration():
         if not strong_password(form.password.data):
             flash("Password must include: between 8 and 15 characters, at least 1 uppercase letter, at least 1 "
                   "lowercase letter, at least 1 digit and at least 1 special (non-word) character", category="danger")
+            print("flashed")
             return render_template('accounts/registration.html', form=form)
 
         # New user is created
@@ -180,20 +181,6 @@ def send_email_mfa():
 
         return jsonify({"message": "MFA email sent successfully."}), 200
 
-    except Exception as e:
-        return f"Error: {e}"
-
-
-@accounts_bp.route('/send_sms_mfa', methods=['POST'])
-def send_sms_mfa():
-    """sends an SMS pin via whatsapp web"""
-    email = request.form["email"]
-    otp = generate_otp()
-    phone = User.query.filter_by(email=email).first().phone
-
-    try:
-        pywhatkit.sendwhatmsg(phone, f"Your MFA code is {otp}", datetime.now().hour, datetime.now().minute)
-        return jsonify({"message": "MFA SMS sent successfully."}), 200
     except Exception as e:
         return f"Error: {e}"
 
