@@ -1,3 +1,5 @@
+import enum
+
 from flask import Flask, session, url_for, request
 from flask_admin import Admin
 from flask_admin.menu import MenuLink
@@ -76,7 +78,15 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+class meal_types(enum.Enum):
+    """represents user preferences for meals, selected upon registration"""
 
+    LOWCOST = "Low Cost"
+    VEGETARIAN = "Vegetarian"
+    EASY = "Easy"
+    FAST = "Fast"
+    LOWCAL = "Low Cal"
+    HIGHPROTEIN = "High Protein"
 
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
@@ -96,6 +106,8 @@ class Meal(db.Model, UserMixin):
     fat = db.Column(db.Float, nullable=False)
     carbohydrates = db.Column(db.Float, nullable=False)
     protein = db.Column(db.Float, nullable=False)
+
+    type = db.Colunm(enum.Enum(meal_types), nullable=False)
     user = db.relationship('User', back_populates='meals')
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
@@ -131,6 +143,8 @@ class User(db.Model, UserMixin):
 
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
+
+    preferences = db.column(enum.Enum(meal_types), nullable = False)
 
     meals = db.relationship('Meal', back_populates='user')
 
