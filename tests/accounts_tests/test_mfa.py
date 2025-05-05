@@ -36,6 +36,7 @@ def init_database():
     yield db
     db.session.remove()
     db.drop_all()
+    db.create_all()
 
 def test_send_email(client):
     """testing email sending"""

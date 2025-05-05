@@ -42,7 +42,7 @@ def init_database(app):
     with app.app_context():
         db.create_all()
 
-        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
+        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user", preference="LOWCAL")
         valid_user.mfa_enabled = True
         valid_user.uri = "not_null"
 
@@ -51,6 +51,7 @@ def init_database(app):
 
         yield db
         db.drop_all()
+        db.create_all()
 
 
 def test_successful_registration(app, client, init_database):
@@ -65,6 +66,7 @@ def test_successful_registration(app, client, init_database):
                 "email": "newuser@email.com",
                 "password": "Password#123",
                 "confirm_password": "Password#123",
+                "preference": "LOWCAL",
                 "phone": "07920945382"
             }, follow_redirects=True)
 
@@ -83,6 +85,7 @@ def test_same_email(app, client, init_database):
                 "email": "valid@email.com",
                 "password": "Password#123",
                 "confirm_password": "Password#123",
+                "preference": "LOWCAL",
                 "phone": "07920945382"
             }, follow_redirects=True)
             assert response.status_code == 200
@@ -100,6 +103,7 @@ def test_weak_password(app, client, init_database):
                 "email": "newuser@email.com",
                 "password": "weak",
                 "confirm_password": "weak",
+                "preference": "LOWCAL",
                 "phone": "07920945382"
             }, follow_redirects=True)
             assert response.status_code == 200

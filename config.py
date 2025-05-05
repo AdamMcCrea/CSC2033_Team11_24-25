@@ -119,7 +119,7 @@ class Meal(db.Model, UserMixin):
     user = db.relationship('User', back_populates='meals')
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
-                 carbohydrates, protein, preferences, type):
+                 carbohydrates, protein, preference, type):
         self.userid = userid
         self.name = name
         self.description = description
@@ -130,7 +130,7 @@ class Meal(db.Model, UserMixin):
         self.fat = fat
         self.carbohydrates = carbohydrates
         self.protein = protein
-        self.preference = preferences
+        self.preference = preference
         self.type = type
 
 

@@ -50,7 +50,7 @@ def init_database(app):
         db.create_all()
 
         # creating test users, uri not needed but must not be null
-        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
+        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user", preference="LOWCAL")
         valid_user.mfa_enabled = True
         valid_user.uri = "not_null"
 
@@ -59,6 +59,7 @@ def init_database(app):
 
         yield db
         db.drop_all()
+        db.create_all()
 
 
 
