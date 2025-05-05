@@ -99,7 +99,7 @@ def login():
         flash("Login Successful", category="success")
 
         # checks if a week has occurred since last login, if it has, remove current meals and send email alert
-        if datetime.now() - current_user.last_choice >= timedelta(weeks=1):
+        if current_user.last_choice is not None and datetime.now() - current_user.last_choice >= timedelta(weeks=1):
             flash("It has been a week since your last visit, so you must select new recipes", category="info")
             # Email sending
             msg = Message("You Must Select More Meals", recipients=[current_user.email])
