@@ -102,13 +102,14 @@ def login():
         if datetime.now() - current_user.last_choice >= timedelta(weeks=1):
             flash("It has been a week since your last visit, so you must select new recipes", category="info")
             # Email sending
-            msg = Message("Your MFA Code", recipients=[current_user.email])
-            msg.body = f"It has been a week since your last meal choice, so you must make new choices"
+            msg = Message("You Must Select More Meals", recipients=[current_user.email])
+            msg.body = "It has been a week since your last meal choice, so you must make new choices"
             mail.send(msg)
 
             # removing things from DB
-            current_user.past_meals = current_user.current_meals
-            current_user.current_meals = None
+            for meal in current_user.current_meals:
+                current_user.past_meals.append(meal)
+            current_user.current_meals = []
             db.session.commit()
 
         # redirects user to different page depending on role
