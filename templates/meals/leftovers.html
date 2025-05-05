@@ -1,0 +1,58 @@
+{% extends "base.html" %} {% block content %}
+
+<style>
+    .ingredient {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #f2f2f2;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      margin-bottom: 0.5rem;
+      max-width: 300px;
+    }
+
+    .ingredient-name {
+      flex-grow: 1;
+      font-size: 14px;
+    }
+
+    .leftover-remove {
+      background: none;
+      border: none;
+      color: red;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      }
+
+</style>
+
+<h1>Leftovers</h1>
+
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <a href="{{url_for('meals.add_leftover', leftover = it}}" class="add-button">Add</a>
+</div>
+
+{% if form %}
+    <form method="POST">
+        <div class="form-group">
+              {{ form.item.label}} {{ form.item(class="form-control",
+              placeholder="Enter an ingredient you have at home") }}
+        </div>
+
+        <div>{{ form.submit(class="btn btn-success") }}</div>
+
+    </form>
+{% endif %}
+<div>
+    {% for item in leftover_list %}
+        <div class="ingredient">
+            <span class="ingredient-name">{{ item }}</span>
+            <a href = "{{url_for('meals.remove_leftover', leftover = item }}" class="leftover-remove"> Remove</a>
+        </div>
+    {% end for %}
+
+</div>
+
+{% endblock %}

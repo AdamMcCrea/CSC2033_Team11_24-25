@@ -1,8 +1,10 @@
-from flask import Blueprint, flash
+from flask import Blueprint, flash, render_template
 from config import Meal, db
 from flask_login import current_user, login_user, login_required
-from meals.forms import MealForm
+from meals.forms import MealForm, AddLeftoverForm
 from sqlalchemy import desc
+
+from meals.helpers import generate_leftover_list
 
 meals_bp = Blueprint('meals', __name__, template_folder='templates')
 
@@ -28,13 +30,35 @@ def shopping_list():
         flash("For the meal"+meal.name)
         flash("You will need:\n" + meal.ingredients)
 
-@meals_bp.route("/leftovers")
+@meals_bp.route("/leftovers", methods=['GET'])
 def leftover_list():
 
-    leftover_list = []
-    for meal in current_user.past_meals:
-        ingredient_list = meal.ingredients.split(", ")
+    leftover_list = generate_leftover_list()
 
-        for i in ingredient_list():
-            if i not in leftover_list:
-                leftover_list.append(i)
+    return render_template("meals/leftovers.html", leftover_list=leftover_list)
+
+@meals_bp.route("/remove_leftover/<str:leftover", methods=['POST'])
+def remove_leftover(leftover):
+
+    leftover_list = current_user.leftover_list.split(", ")
+    leftover_list.remove(leftover)
+
+    current_user.leftover_list = ", ".join(leftover_list)
+    db.session.commit()
+
+    return render_template("meals/leftovers.html", leftover_list=leftover_list)
+
+
+@meals_bp.route("/add_leftover", methods=['GET', 'POST'])
+def add_leftover():
+
+    add_form = AddLeftoverForm()
+    leftover_list = current_user.leftover_list.split(", ")
+
+    if add_form.validate_on_submit():
+        leftover_list.append(add_form.item.data)
+
+    current_user.leftover_list = ", ".join(leftover_list)
+    db.session.commit()
+
+    return render_template("meals/leftovers.html", leftover_list=leftover_list, form=add_form)

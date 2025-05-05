@@ -132,6 +132,8 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
+    leftover_list = db.Column(db.String(1000), nullable=True)
+
     past_meals = db.relationship('Meal', back_populates='user')
 
     current_meals = db.relationship('Meal', back_populates='user')
@@ -154,6 +156,9 @@ class User(db.Model, UserMixin):
 
     def get_id(self):
         return str(self.id)
+
+    def get_leftover_list(self):
+        return self.leftover_list
 
 def role_required(*roles):
     def decorator(func):
