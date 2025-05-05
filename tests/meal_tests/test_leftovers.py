@@ -11,7 +11,7 @@ from meals.helpers import generate_leftover_list
 from meals.views import leftover_list
 from bs4 import BeautifulSoup
 
-valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
+
 
 @pytest.fixture
 def app():
@@ -55,12 +55,10 @@ def init_database(app):
         db.create_all()
 
         # creating test users, uri not needed but must not be null
+        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
 
         valid_user.mfa_enabled = True
         valid_user.uri = "not_null"
-
-#def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
-                 #carbohydrates, protein):
 
         # creating 3 test meals with no video
         meal_one = Meal(valid_user.id, "meal one", "tasty meal", "shallots, salad, cheese"
@@ -81,12 +79,14 @@ def init_database(app):
         db.session.add(meal_three)
         db.session.commit()
 
-        yield db
+        yield db, valid_user
         db.drop_all()
+        db.create_all()
 
 def test_leftover_list_generation(app, init_database, client):
     """tests that a leftover list is successfully generated for user"""
 
+    db, valid_user = init_database
     with app.app_context():
         with app.test_request_context():
             login_user(valid_user)
@@ -100,6 +100,8 @@ def test_leftover_list_generation(app, init_database, client):
 
 def test_leftover_list_render(app, init_database, client):
     """tests that the leftover list for the user is correctly rendered"""
+
+    db, valid_user = init_database
 
     with app.app_context():
         with app.test_request_context():
@@ -131,6 +133,9 @@ def test_leftover_list_render(app, init_database, client):
 
 def test_remove_leftover(app, init_database, client):
     """tests that the leftover is removed when the link is clicked"""
+
+    db, valid_user = init_database
+
     with app.app_context():
         with app.test_request_context():
             login_user(valid_user)
@@ -155,6 +160,8 @@ def test_add_form(app):
 
 def test_add_leftover(app, init_database, client):
     """tests that a leftover is successfully added when the add form is completed"""
+
+    db, valid_user = init_database
     with app.app_context():
         with app.test_request_context():
             login_user(valid_user)
