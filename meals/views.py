@@ -27,3 +27,14 @@ def shopping_list():
     for meal in all_meals:
         flash("For the meal"+meal.name)
         flash("You will need:\n" + meal.ingredients)
+
+@meals_bp.route("/leftovers")
+def leftover_list():
+
+    leftover_list = []
+    for meal in current_user.past_meals:
+        ingredient_list = meal.ingredients.split(", ")
+
+        for i in ingredient_list():
+            if i not in leftover_list:
+                leftover_list.append(i)

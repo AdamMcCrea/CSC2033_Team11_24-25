@@ -132,7 +132,9 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    meals = db.relationship('Meal', back_populates='user')
+    past_meals = db.relationship('Meal', back_populates='user')
+
+    current_meals = db.relationship('Meal', back_populates='user')
 
     def __init__(self, email, phone, role, password):
         self.email = email
