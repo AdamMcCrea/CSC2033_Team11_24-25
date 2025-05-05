@@ -14,7 +14,19 @@ To view report use
             Start-Process <path/to/report>
 
 
-to use code standards tooling:
-    
+to use code standards tooling we use:
+
+- black
+- flake8
+- mypy
+- prettier
+- htmlhint
+- html-validate
+
+each are ran using:
+
             black .
+            flake8 .
+            mypy .
+    
             

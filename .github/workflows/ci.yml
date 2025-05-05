@@ -25,10 +25,9 @@ jobs:
           pip install -r requirements.txt
           echo "PYTHONPATH=$PYTHONPATH:." >> $GITHUB_ENV
 
+      - name: Code Style Checks
+        run: pre-commit run --all-files
+
       - name: Run tests
         run: |
               pytest
-              black --check
-              flake8 .
-              mypy .
-              pre-commit run --all-files

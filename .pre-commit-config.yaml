@@ -1,0 +1,42 @@
+repos:
+  # Black for Python formatting
+  - repo: https://github.com/psf/black
+    rev: 24.3.0
+    hooks:
+      - id: black
+        language_version: python3
+
+  # Flake8 for Python linting
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8
+
+  # Mypy for Python type checking
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        additional_dependencies: []
+
+  # Prettier for HTML and JS formatting
+  - repo: https://github.com/prettier/mirrors-prettier
+    rev: v2.7.1
+    hooks:
+      - id: prettier
+        files: \.(html|css|js|json)$
+
+  # HTMLHINT for HTML linting
+  - repo: https://github.com/marketplace/actions/htmlhint
+    rev: v0.1.0
+    hooks:
+      - id: htmlhint
+        files: \.(html|htm)$
+
+  # HTML-Validate for HTML validation
+  - repo: https://github.com/html-validate/html-validate
+    rev:
+    hooks:
+      - id: html-validate
+        files: \.(html|htm)$
+
