@@ -1,204 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Welcome Login</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background: #F0FFF0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .login-container {
-      background: #fff;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-      width: 320px;
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 1.5rem;
-      color: #27AE60;
-    }
-    label {
-      display: block;
-      margin-top: 1rem;
-      font-weight: bold;
-      color: #555;
-    }
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      padding: 8px;
-      margin-top: 0.5rem;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-    .terms-container {
-      display: flex;
-      align-items: center;
-      margin-top: 1rem;
-    }
-    .terms-container input {
-      margin-right: 10px;
-    }
-    .btn {
-      width: 100%;
-      padding: 10px;
-      margin-top: 1.5rem;
-      border: none;
-      border-radius: 4px;
-      background: #27AE60;
-      color: #fff;
-      cursor: pointer;
-      font-size: 1rem;
-      opacity: 0.5;
-      pointer-events: none;
-    }
-    .btn.enabled {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .btn:hover {
-      background: #2ECC71;
-    }
-    .links {
-      text-align: center;
-      margin-top: 1rem;
-    }
-    .links a {
-      color: #27AE60;
-      text-decoration: none;
-    }
-    .links a:hover {
-      text-decoration: underline;
-    }
-    .form-check {
-      display: flex;
-      align-items: center;
-      margin-top: 1rem;
-    }
-    .form-check input[type="checkbox"] {
-      margin-right: 10px;
-    }
-    .alert {
-      margin-top: 1rem;
-      padding: 0.75rem 1rem;
-      border-radius: 4px;
-    }
-    .alert-success {
-      background: #d4edda;
-      color: #155724;
-    }
-    .alert-danger {
-      background: #f8d7da;
-      color: #721c24;
-    }
-    .alert-info {
-      background: #cce5ff;
-      color: #0c5460;
-    }
-    .btn-close {
-      background: transparent;
-      border: none;
-      font-size: 1rem;
-      float: right;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Welcome Login</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f0fff0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .login-container {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        width: 320px;
+      }
+      h1 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #27ae60;
+      }
+      label {
+        display: block;
+        margin-top: 1rem;
+        font-weight: bold;
+        color: #555;
+      }
+      input[type='text'],
+      input[type='password'] {
+        width: 100%;
+        padding: 8px;
+        margin-top: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      .terms-container {
+        display: flex;
+        align-items: center;
+        margin-top: 1rem;
+      }
+      .terms-container input {
+        margin-right: 10px;
+      }
+      .btn {
+        width: 100%;
+        padding: 10px;
+        margin-top: 1.5rem;
+        border: none;
+        border-radius: 4px;
+        background: #27ae60;
+        color: #fff;
+        cursor: pointer;
+        font-size: 1rem;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .btn.enabled {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .btn:hover {
+        background: #2ecc71;
+      }
+      .links {
+        text-align: center;
+        margin-top: 1rem;
+      }
+      .links a {
+        color: #27ae60;
+        text-decoration: none;
+      }
+      .links a:hover {
+        text-decoration: underline;
+      }
+      .form-check {
+        display: flex;
+        align-items: center;
+        margin-top: 1rem;
+      }
+      .form-check input[type='checkbox'] {
+        margin-right: 10px;
+      }
+      .alert {
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: 4px;
+      }
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+      }
+      .alert-danger {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .alert-info {
+        background: #cce5ff;
+        color: #0c5460;
+      }
+      .btn-close {
+        background: transparent;
+        border: none;
+        font-size: 1rem;
+        float: right;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <form method="POST">
+        <div>
+          {% with messages = get_flashed_messages(with_categories=true) %} {%
+          for category, message in messages %}
 
-  <div class="login-container">
+          <div
+            style="text-align: left"
+            class="alert alert-{{ category }} mt-3 alert-dismissible"
+            role="alert"
+          >
+            {{ message }}
+            <button
+              type="button"
+              class="btn-close"
+              onclick="this.parentElement.remove()"
+            >
+              &times;
+            </button>
+          </div>
 
-    <form method="POST">
+          {% endfor %} {% endwith %}
+        </div>
 
-      <div>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
+        {% if form %}
+        <div class="form-group">
+          {{ form.email.label }} {{ form.email(class="form-control",
+          placeholder="Please enter your email") }}
+        </div>
 
-                <div style="text-align: left" class="alert alert-{{ category }} mt-3 alert-dismissible" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
-                </div>
+        <div class="form-group">
+          {{ form.password.label }} {{ form.password(class="form-control",
+          placeholder="Please enter your password") }}
+        </div>
 
-            {% endfor %}
-        {% endwith %}
-      </div>
+        <div class="form-group">
+          {{ form.pin.label }} {{ form.pin(class="form-control",
+          placeholder="Please enter your PIN code") }}
+        </div>
 
-      {% if form %}
-      <div class="form-group">
-        {{ form.email.label }}
-        {{ form.email(class="form-control", placeholder="Please enter your email") }}
-      </div>
+        <div class="form-check mt-3">
+          <input type="checkbox" class="form-check-input" id="agreeTerms" />
+          <label for="agreeTerms" class="form-check-label">
+            I agree to the
+            <a href="{{ url_for('accounts.terms') }}">User Agreement</a>
+          </label>
+        </div>
 
-      <div class="form-group">
-        {{ form.password.label }}
-        {{ form.password(class="form-control", placeholder="Please enter your password") }}
-      </div>
+        <div class="form-group">{{ form.recaptcha }}</div>
 
-      <div class="form-group">
-        {{ form.pin.label }}
-        {{ form.pin(class="form-control", placeholder="Please enter your PIN code") }}
-      </div>
-
-      <div class="form-check mt-3">
-        <input type="checkbox" class="form-check-input" id="agreeTerms">
-        <label for="agreeTerms" class="form-check-label">
-          I agree to the <a href="{{ url_for('accounts.terms') }}">User Agreement</a>
-        </label>
-
-      </div>
-
-      <div class="form-group">
-        {{ form.recaptcha }}
-      </div>
-
-      <div>
-        {{ form.submit(class="btn btn-success mt-4", id="loginBtn") }}
-      </div>
+        <div>
+          {{ form.submit(class="btn btn-success mt-4", id="loginBtn") }}
+        </div>
         {% else %}
-            <h1>Authentication Attempts Exceeded</h1>
+        <h1>Authentication Attempts Exceeded</h1>
 
         {% endif %}
-        </form>
+      </form>
 
-    <div class="links">
-      <p>Don't have an account? Click <a href="{{ url_for('accounts.registration') }}">HERE</a> to register</p>
+      <div class="links">
+        <p>
+          Don't have an account? Click
+          <a href="{{ url_for('accounts.registration') }}">HERE</a>
+          to register
+        </p>
+      </div>
     </div>
-  </div>
 
-  <script>
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const pinInput = document.getElementById("pin");
-    const agreeCheckbox = document.getElementById("agreeTerms");
-    const loginBtn = document.getElementById("loginBtn");
-    loginBtn.disabled = true;
+    <script>
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const pinInput = document.getElementById('pin');
+      const agreeCheckbox = document.getElementById('agreeTerms');
+      const loginBtn = document.getElementById('loginBtn');
+      loginBtn.disabled = true;
 
-    emailInput.addEventListener("input", validateForm);
-    passwordInput.addEventListener("input", validateForm);
-    pinInput.addEventListener("input", validateForm);
-    agreeCheckbox.addEventListener("change", validateForm);
+      emailInput.addEventListener('input', validateForm);
+      passwordInput.addEventListener('input', validateForm);
+      pinInput.addEventListener('input', validateForm);
+      agreeCheckbox.addEventListener('change', validateForm);
 
-    function validateForm() {
-      const email = emailInput.value.trim();
-      const password = passwordInput.value.trim();
-      const pin = pinInput.value.trim();
-      const agreed = agreeCheckbox.checked;
+      function validateForm() {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        const pin = pinInput.value.trim();
+        const agreed = agreeCheckbox.checked;
 
-      if (email !== "" && password !== "" && pin !== "" && agreed) {
-        loginBtn.disabled = false;
-        loginBtn.classList.add("enabled");
-      } else {
-        loginBtn.disabled = true;
-        loginBtn.classList.remove("enabled");
+        if (email !== '' && password !== '' && pin !== '' && agreed) {
+          loginBtn.disabled = false;
+          loginBtn.classList.add('enabled');
+        } else {
+          loginBtn.disabled = true;
+          loginBtn.classList.remove('enabled');
+        }
       }
-    }
-  </script>
-</body>
+    </script>
+  </body>
 </html>

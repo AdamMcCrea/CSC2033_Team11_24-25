@@ -1,22 +1,21 @@
-{% extends "base.html" %}
-
-{% block content %}
+{% extends "base.html" %} {% block content %}
 
 <!-- To Display Flashed Messages -->
-{% with messages = get_flashed_messages() %}
-  {% if messages %}
-    <ul>
-      {% for message in messages %}
-        <li>{{ message }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-{% endwith %}
+{% with messages = get_flashed_messages() %} {% if messages %}
+<ul>
+  {% for message in messages %}
+  <li>{{ message }}</li>
+  {% endfor %}
+</ul>
+{% endif %} {% endwith %}
 
 <!-- For Home Page -->
 
 <div class="hero-banner">
-  <img src="{{ url_for('static', filename='images/title_background.png') }}" alt="Hero Banner">
+  <img
+    src="{{ url_for('static', filename='images/title_background.png') }}"
+    alt="Hero Banner"
+  />
   <div class="hero-text">
     <h1>We help you eat healthier</h1>
     <h2>Get start with us</h2>
@@ -28,7 +27,11 @@
 <div class="trending-container">
   <div class="tm-left">
     <div class="big-card">
-      <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Big Meal" class="big-img">
+      <img
+        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+        alt="Big Meal"
+        class="big-img"
+      />
       <div class="big-info">
         <span class="badge exclusive">EXCLUSIVE</span>
         <h3>trending meal 1</h3>
@@ -39,7 +42,11 @@
   </div>
   <div class="tm-right">
     <div class="small-card">
-      <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Meal 1" class="small-img">
+      <img
+        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+        alt="Meal 1"
+        class="small-img"
+      />
       <div class="info">
         <span class="badge best-recipe">BEST RECIPE</span>
         <h4>trending meal 2</h4>
@@ -48,7 +55,11 @@
       </div>
     </div>
     <div class="small-card">
-      <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Meal 2" class="small-img">
+      <img
+        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+        alt="Meal 2"
+        class="small-img"
+      />
       <div class="info">
         <span class="badge bestseller">BESTSELLER</span>
         <h4>trending meal 3</h4>
@@ -57,7 +68,11 @@
       </div>
     </div>
     <div class="small-card">
-      <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Meal 3" class="small-img">
+      <img
+        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+        alt="Meal 3"
+        class="small-img"
+      />
       <div class="info">
         <span class="badge popular">POPULAR</span>
         <h4>trending meal 4</h4>
@@ -66,7 +81,11 @@
       </div>
     </div>
     <div class="small-card">
-      <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Meal 4" class="small-img">
+      <img
+        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+        alt="Meal 4"
+        class="small-img"
+      />
       <div class="info">
         <span class="badge premium">PREMIUM</span>
         <h4>trending meal 5</h4>
@@ -83,16 +102,66 @@
       <i class="fa-solid fa-chevron-left"></i>
     </button>
     <div class="slides" id="slides">
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 1"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 2"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 3"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 4"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 5"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 6"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 7"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 8"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 9"></div>
-      <div class="slide"><img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Recipe 10"></div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 1"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 2"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 3"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 4"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 5"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 6"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 7"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 8"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 9"
+        />
+      </div>
+      <div class="slide">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Recipe 10"
+        />
+      </div>
     </div>
     <button class="arrow right-arrow" id="nextBtn">
       <i class="fa-solid fa-chevron-right"></i>
@@ -104,36 +173,38 @@
   <p>No History Found</p>
 </div>
 <script>
-    const slidesContainer = document.getElementById('slides');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const slideElements = slidesContainer ? slidesContainer.querySelectorAll('.slide') : [];
-    const totalSlides = slideElements.length;
-    const slidesToShow = 5;
-    const setsCount = Math.ceil(totalSlides / slidesToShow);
-    let currentSet = 0;
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        currentSet++;
-        if (currentSet >= setsCount) {
-          currentSet = 0;
-        }
-        updateSlidePosition();
-      });
-    }
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        currentSet--;
-        if (currentSet < 0) {
-          currentSet = setsCount - 1;
-        }
-        updateSlidePosition();
-      });
-    }
-    function updateSlidePosition() {
-      const singleSlideWidth = 190;
-      const offset = currentSet * slidesToShow * singleSlideWidth;
-      slidesContainer.style.transform = `translateX(${-offset}px)`;
-    }
-  </script>
+  const slidesContainer = document.getElementById('slides');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const slideElements = slidesContainer
+    ? slidesContainer.querySelectorAll('.slide')
+    : [];
+  const totalSlides = slideElements.length;
+  const slidesToShow = 5;
+  const setsCount = Math.ceil(totalSlides / slidesToShow);
+  let currentSet = 0;
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      currentSet++;
+      if (currentSet >= setsCount) {
+        currentSet = 0;
+      }
+      updateSlidePosition();
+    });
+  }
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      currentSet--;
+      if (currentSet < 0) {
+        currentSet = setsCount - 1;
+      }
+      updateSlidePosition();
+    });
+  }
+  function updateSlidePosition() {
+    const singleSlideWidth = 190;
+    const offset = currentSet * slidesToShow * singleSlideWidth;
+    slidesContainer.style.transform = `translateX(${-offset}px)`;
+  }
+</script>
 {% endblock %}

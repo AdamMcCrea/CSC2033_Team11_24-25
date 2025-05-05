@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "html-validate": "^9.5.3",
+    "htmlhint": "^1.1.4",
+    "prettier": "^3.5.3"
+  }
+}

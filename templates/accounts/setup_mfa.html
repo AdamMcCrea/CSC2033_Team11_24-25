@@ -1,137 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Multi-Factor Authentication Setup</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background: #F0FFF0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .mfa-container {
-      background: #fff;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-      width: 380px;
-      max-width: 90%;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <title>Multi-Factor Authentication Setup</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f0fff0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .mfa-container {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        width: 380px;
+        max-width: 90%;
+      }
 
+      .alert-bar {
+        background: #eaf5ea;
+        border: 1px solid #d4ecd4;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        margin-bottom: 1rem;
+        color: #27ae60;
+        text-align: center;
+      }
+      .instructions {
+        margin-bottom: 1rem;
+        color: #555;
+        line-height: 1.5;
+      }
+      .code-box {
+        border: 1px solid #ccc;
+        background: #f9f9f9;
+        border-radius: 4px;
+        padding: 1rem;
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      .code-box h2 {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+      .code-box .secret {
+        font-weight: bold;
+        color: #000;
+        word-break: break-all;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+      .qr-image {
+        margin-bottom: 1rem;
+      }
+      .btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        background: #27ae60;
+        color: #fff;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .btn:hover {
+        background: #2ecc71;
+      }
+      .links {
+        margin-top: 1rem;
+        text-align: center;
+      }
+      .links a {
+        color: #27ae60;
+        text-decoration: none;
+      }
+      .links a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mfa-container">
+      <div>
+        {% with messages = get_flashed_messages(with_categories=true) %} {% for
+        category, message in messages %}
 
-    .alert-bar {
-      background: #eaf5ea;
-      border: 1px solid #d4ecd4;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      color: #333;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      margin-bottom: 1rem;
-      color: #27AE60;
-      text-align: center;
-    }
-    .instructions {
-      margin-bottom: 1rem;
-      color: #555;
-      line-height: 1.5;
-    }
-    .code-box {
-      border: 1px solid #ccc;
-      background: #f9f9f9;
-      border-radius: 4px;
-      padding: 1rem;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-    .code-box h2 {
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-      color: #333;
-    }
-    .code-box .secret {
-      font-weight: bold;
-      color: #000;
-      word-break: break-all;
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-      display: inline-block;
-    }
-    .qr-image {
-      margin-bottom: 1rem;
-    }
-    .btn {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 4px;
-      background: #27AE60;
-      color: #fff;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-    .btn:hover {
-      background: #2ECC71;
-    }
-    .links {
-      margin-top: 1rem;
-      text-align: center;
-    }
-    .links a {
-      color: #27AE60;
-      text-decoration: none;
-    }
-    .links a:hover {
-      text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-  <div class="mfa-container">
-    <div>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
+        <div
+          style="text-align: left"
+          class="alert alert-{{ category }} mt-3 alert-dismissible"
+          role="alert"
+        >
+          {{ message }}
+          <button
+            type="button"
+            class="btn-close"
+            onclick="this.parentElement.remove()"
+          >
+            &times;
+          </button>
+        </div>
 
-                <div style="text-align: left" class="alert alert-{{ category }} mt-3 alert-dismissible" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
-                </div>
-
-            {% endfor %}
-        {% endwith %}
+        {% endfor %} {% endwith %}
       </div>
-    <h1>Multi-Factor Authentication Setup</h1>
+      <h1>Multi-Factor Authentication Setup</h1>
 
-    <div class="instructions">
-      <p>
-        Open <strong>Microsoft Authenticator</strong> on your mobile.
-        Alternatively, download <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank">Google Authenticator</a> on your mobile.
-      </p>
-      <p>Select <em>Add new account</em> and manually enter the code below.</p>
+      <div class="instructions">
+        <p>
+          Open
+          <strong>Microsoft Authenticator</strong>
+          on your mobile. Alternatively, download
+          <a
+            href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2"
+            target="_blank"
+          >
+            Google Authenticator
+          </a>
+          on your mobile.
+        </p>
+        <p>
+          Select
+          <em>Add new account</em>
+          and manually enter the code below.
+        </p>
+      </div>
+
+      <div class="code-box">
+        <h2>Code:</h2>
+        <p class="lead font-weight-bold">{{ secret }}</p>
+        <h2>QR Code:</h2>
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?data={{ uri }}&amp;size=200x200, box_size=5, border=5"
+          alt="QR Code"
+        />
+      </div>
+
+      <button class="btn" type="button" onclick="mfaSuccess()">Finish</button>
     </div>
 
-
-    <div class="code-box">
-      <h2>Code:</h2>
-      <p class="lead font-weight-bold">{{ secret }}</p>
-      <h2>QR Code:</h2>
-      <img src="https://api.qrserver.com/v1/create-qr-code/?data={{ uri }}&amp;size=200x200, box_size=5, border=5" alt="QR Code" />
-    </div>
-
-    <button class="btn" type="button" onclick="mfaSuccess()">
-      Finish
-    </button>
-  </div>
-
-  <script>
-    function mfaSuccess() {
-      alert("MFA setup is completed! You can now login with Multi-Factor Authentication.");
-      window.location.href = "{{ url_for('accounts.login') }}";
-    }
-  </script>
-</body>
+    <script>
+      function mfaSuccess() {
+        alert(
+          'MFA setup is completed! You can now login with Multi-Factor Authentication.',
+        );
+        window.location.href = "{{ url_for('accounts.login') }}";
+      }
+    </script>
+  </body>
 </html>

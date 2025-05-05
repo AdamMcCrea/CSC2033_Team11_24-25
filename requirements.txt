@@ -26,6 +26,9 @@ pytest
 pytest-mock
 pytest-html
 
-# external messaging packages
-pywhatkit
+# Code Standards Enforcing
+black
+flake8
+mypy
+pre-commit
 
