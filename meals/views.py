@@ -30,14 +30,14 @@ def shopping_list():
         flash("For the meal"+meal.name)
         flash("You will need:\n" + meal.ingredients)
 
-@meals_bp.route("/leftovers", methods=['GET'])
+@meals_bp.route("/leftovers", methods=['GET', 'POST'])
 def leftover_list():
 
     leftover_list = generate_leftover_list()
 
     return render_template("meals/leftovers.html", leftover_list=leftover_list)
 
-@meals_bp.route("/remove_leftover/<str:leftover", methods=['POST'])
+@meals_bp.route("/remove_leftover/<string:leftover>", methods=['POST'])
 def remove_leftover(leftover):
 
     leftover_list = current_user.leftover_list.split(", ")

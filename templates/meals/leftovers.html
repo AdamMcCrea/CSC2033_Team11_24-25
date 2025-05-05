@@ -31,7 +31,7 @@
 <h1>Leftovers</h1>
 
 <div style="display: flex; justify-content: space-between; align-items: center;">
-  <a href="{{url_for('meals.add_leftover', leftover = it}}" class="add-button">Add</a>
+  <a href="{{url_for('meals.add_leftover', leftover = it)}}" class="add-button">Add</a>
 </div>
 
 {% if form %}
@@ -49,9 +49,9 @@
     {% for item in leftover_list %}
         <div class="ingredient">
             <span class="ingredient-name">{{ item }}</span>
-            <a href = "{{url_for('meals.remove_leftover', leftover = item }}" class="leftover-remove"> Remove</a>
+            <a href = "{{url_for('meals.remove_leftover', leftover = item)}}" class="leftover-remove"> Remove</a>
         </div>
-    {% end for %}
+    {% endfor %}
 
 </div>
 
