@@ -12,3 +12,9 @@ To run tests and save report
 To view report use
 
             Start-Process <path/to/report>
+
+
+to use code standards tooling:
+    
+            black .
+            

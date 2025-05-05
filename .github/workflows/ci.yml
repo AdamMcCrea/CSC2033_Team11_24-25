@@ -28,3 +28,7 @@ jobs:
       - name: Run tests
         run: |
               pytest
+              black --check
+              flake8 .
+              mypy .
+              pre-commit run --all-files
