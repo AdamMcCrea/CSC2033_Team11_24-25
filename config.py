@@ -132,7 +132,11 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    meals = db.relationship('Meal', back_populates='user')
+    last_choice = db.Column(db.DateTime, nullable=True)
+
+    past_meals = db.relationship('Meal', overlaps="current_meals")
+
+    current_meals = db.relationship('Meal', back_populates='user', overlaps="past_meals")
 
     def __init__(self, email, phone, role, password):
         self.email = email
@@ -182,7 +186,7 @@ class MealView(ModelView):
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'meals')
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals')
 
     def is_accessible(self):
         if not current_user.is_authenticated or current_user.role != 'db_admin':

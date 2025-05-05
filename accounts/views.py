@@ -1,7 +1,7 @@
 
 import random
 import pyotp
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pyotp
 from flask import request, session, flash, Blueprint, render_template, jsonify, url_for, redirect
@@ -97,6 +97,19 @@ def login():
             db.session.commit()
 
         flash("Login Successful", category="success")
+
+        # checks if a week has occurred since last login, if it has, remove current meals and send email alert
+        if datetime.now() - current_user.last_choice >= timedelta(weeks=1):
+            flash("It has been a week since your last visit, so you must select new recipes", category="info")
+            # Email sending
+            msg = Message("Your MFA Code", recipients=[current_user.email])
+            msg.body = f"It has been a week since your last meal choice, so you must make new choices"
+            mail.send(msg)
+
+            # removing things from DB
+            current_user.past_meals = current_user.current_meals
+            current_user.current_meals = None
+            db.session.commit()
 
         # redirects user to different page depending on role
         if current_user.role == "db_admin":
