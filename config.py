@@ -78,7 +78,8 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
-class meal_types(enum.Enum):
+# ENUMS for DB:
+class meal_preferences(enum.Enum):
     """represents user preferences for meals, selected upon registration"""
 
     LOWCOST = "Low Cost"
@@ -87,6 +88,12 @@ class meal_types(enum.Enum):
     FAST = "Fast"
     LOWCAL = "Low Cal"
     HIGHPROTEIN = "High Protein"
+
+class meal_types(enum.Enum):
+    """represents the type of meal"""
+    BREAKFAST = "Breakfast"
+    LUNCH = "Lunch"
+    DINNER = "Dinner"
 
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
@@ -107,11 +114,12 @@ class Meal(db.Model, UserMixin):
     carbohydrates = db.Column(db.Float, nullable=False)
     protein = db.Column(db.Float, nullable=False)
 
+    preference = db.Column(db.Enum(meal_preferences), nullable=False)
     type = db.Column(db.Enum(meal_types), nullable=False)
     user = db.relationship('User', back_populates='meals')
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
-                 carbohydrates, protein):
+                 carbohydrates, protein, preferences, type):
         self.userid = userid
         self.name = name
         self.description = description
@@ -122,6 +130,8 @@ class Meal(db.Model, UserMixin):
         self.fat = fat
         self.carbohydrates = carbohydrates
         self.protein = protein
+        self.preference = preferences
+        self.type = type
 
 
 
@@ -144,7 +154,7 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    preference = db.Column(db.Enum(meal_types), nullable = False)
+    preference = db.Column(db.Enum(meal_preferences), nullable = False)
 
     meals = db.relationship('Meal', back_populates='user')
 
