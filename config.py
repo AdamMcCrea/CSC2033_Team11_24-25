@@ -144,14 +144,15 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    preferences = db.Column(db.Enum(meal_types), nullable = False)
+    preference = db.Column(db.Enum(meal_types), nullable = False)
 
     meals = db.relationship('Meal', back_populates='user')
 
-    def __init__(self, email, phone, role, password):
+    def __init__(self, email, phone, role, preference, password):
         self.email = email
         self.phone = phone
         self.role = role
+        self.preference = preference
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):

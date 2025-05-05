@@ -137,6 +137,7 @@ def registration():
         new_user = User(email=form.email.data,
                         phone=form.phone.data,
                         role='end_user',
+                        preference=form.preference.data,
                         password=form.password.data
                         )
 
