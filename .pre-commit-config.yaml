@@ -19,24 +19,31 @@ repos:
       - id: mypy
         additional_dependencies: []
 
-  # Prettier for HTML and JS formatting
-  - repo: https://github.com/prettier/mirrors-prettier
-    rev: v2.7.1
+
+  # Prettier for formatting HTML, CSS, JS, JSON
+  - repo: local
     hooks:
       - id: prettier
+        name: Prettier
+        entry: npx prettier --write
+        language: system
         files: \.(html|css|js|json)$
 
-  # HTMLHINT for HTML linting
-  - repo: https://github.com/marketplace/actions/htmlhint
-    rev: v0.1.0
+  # HTMLHint for linting HTML files
+  - repo: local
     hooks:
       - id: htmlhint
-        files: \.(html|htm)$
+        name: HTMLHint
+        entry: npx htmlhint
+        language: system
+        files: \.(html)$
 
-  # HTML-Validate for HTML validation
-  - repo: https://github.com/html-validate/html-validate
-    rev:
+  # HTML-Validate for validating HTML files
+  - repo: local
     hooks:
       - id: html-validate
-        files: \.(html|htm)$
+        name: HTML-Validate
+        entry: npx html-validate
+        language: system
+        files: \.(html)$
 

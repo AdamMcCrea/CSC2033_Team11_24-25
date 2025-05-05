@@ -23,6 +23,11 @@ to use code standards tooling we use:
 - htmlhint
 - html-validate
 
+to install prettier, htmlhint and html-validate, ensure you have node.js installed from https://nodejs.org/en, then use
+
+        npm install --save-dev prettier htmlhint html-validate
+
+
 each are ran using:
 
             black .
