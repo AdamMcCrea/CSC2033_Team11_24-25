@@ -4,8 +4,9 @@ from unittest import mock
 import pyotp
 import pytest
 from flask import Flask, url_for
-from flask_login import current_user, LoginManager
+from flask_login import current_user, LoginManager, login_user
 
+from accounts.helpers import get_end_time
 from config import User, db, Meal, mail
 
 """ creates test instance of app """
@@ -221,6 +222,20 @@ def test_login_time(app, client, init_database):
             assert msg.subject == "You Must Select More Meals"
             assert msg.recipients == [valid_user.email]
             assert msg.body == "It has been a week since your last meal choice, so you must make new choices"
+
+def test_get_end_time(app, client, init_database):
+    with app.app_context():
+        with app.test_request_context():
+            valid_user = User.query.filter_by(email="valid@email.com").first()
+            valid_user.last_choice = datetime.now()
+
+            login_user(valid_user)
+
+            expected_time = get_end_time()
+
+            assert expected_time == valid_user.last_choice + timedelta(weeks=1)
+
+
 
 
 

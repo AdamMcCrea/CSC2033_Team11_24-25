@@ -17,6 +17,6 @@ def verify_mfa(otp_entered):
 
 def get_end_time():
     """returns the time when user's must make new meal choices"""
-    stored_date = current_user.last_choice()
+    stored_date = current_user.last_choice
     end_time = stored_date + timedelta(weeks=1)
     return end_time
