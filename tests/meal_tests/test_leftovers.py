@@ -6,8 +6,10 @@ from flask import Flask
 from flask_login import LoginManager, login_user, current_user
 
 from config import User, db, Meal
+from meals.forms import AddLeftoverForm
 from meals.helpers import generate_leftover_list
 from meals.views import leftover_list
+from bs4 import BeautifulSoup
 
 valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
 
@@ -112,6 +114,61 @@ def test_leftover_list_render(app, init_database, client):
             assert b"beans" in response.data
             assert b"grass" in response.data
             assert b"mince" in response.data
+
+            soup = BeautifulSoup(response.data, "html.parser")
+
+            leftovers = soup.find_all("div", class_="ingredient")
+
+            expected_leftovers = ["shallots", "salad", "cheese", "beans", "grass", "mince"]
+
+            assert len(leftovers) == 6
+
+            for l, i in zip(leftovers, range(5)):
+                text = l.find("span", class_="ingredient-name")
+                assert text is not None
+                assert text.text == expected_leftovers[i]
+
+
+def test_remove_leftover(app, init_database, client):
+    """tests that the leftover is removed when the link is clicked"""
+    with app.app_context():
+        with app.test_request_context():
+            login_user(valid_user)
+            generate_leftover_list()
+
+            response = client.post(f"/remove_leftover/shallots", follow_redirects=True)
+
+            assert response.status_code == 200
+
+            soup = BeautifulSoup(response.data, "html.parser")
+
+            assert "shallots" not in soup.get_text()
+
+            assert "shallots" not in current_user.get_leftover_list()
+
+def test_add_form(app):
+    """tests that the add leftover form validates"""
+    with app.app_context():
+        with app.test_request_context():
+            form = AddLeftoverForm(data={'item': 'tomato'})
+            assert form.validate() == True
+
+def test_add_leftover(app, init_database, client):
+    """tests that a leftover is successfully added when the add form is completed"""
+    with app.app_context():
+        with app.test_request_context():
+            login_user(valid_user)
+            generate_leftover_list()
+
+            response = client.post('/add_leftover', data={'item': 'carrots'}, follow_redirects=True)
+
+            assert response.status_code == 200
+            soup = BeautifulSoup(response.data, "html.parser")
+
+            assert "carrots" in soup.get_text()
+
+            assert "carrots" in current_user.get_leftover_list()
+
 
 
 

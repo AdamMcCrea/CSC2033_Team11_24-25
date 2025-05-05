@@ -1,5 +1,5 @@
-from flask import Blueprint, flash, render_template
-from config import Meal, db
+from flask import Blueprint, flash, render_template, url_for
+from config import Meal, db, User
 from flask_login import current_user, login_user, login_required
 from meals.forms import MealForm, AddLeftoverForm
 from sqlalchemy import desc
@@ -33,7 +33,11 @@ def shopping_list():
 @meals_bp.route("/leftovers", methods=['GET', 'POST'])
 def leftover_list():
 
-    leftover_list = generate_leftover_list()
+    if not current_user.leftover_list:
+        leftover_list = generate_leftover_list()
+
+    else:
+        leftover_list = current_user.leftover_list
 
     return render_template("meals/leftovers.html", leftover_list=leftover_list)
 
@@ -46,7 +50,7 @@ def remove_leftover(leftover):
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
 
-    return render_template("meals/leftovers.html", leftover_list=leftover_list)
+    return url_for("meals.leftover_list")
 
 
 @meals_bp.route("/add_leftover", methods=['GET', 'POST'])
