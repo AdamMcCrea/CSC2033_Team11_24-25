@@ -1,17 +1,45 @@
 import pytest
 from flask import Flask
+from flask_login import LoginManager
 
-from config import app, db, User, Meal
+from config import db, User, Meal, meal_preferences
 from meals.helpers import meals_by_preference
 
 
 @pytest.fixture
-def client():
-    """setting up test client and test mail / SMS mode"""
+def app():
     app = Flask(__name__, template_folder="../../../templates")
     app.config["TESTING"] = True
+    app.config["SECRET_KEY"] = "Test"
+    app.config["WTF_CSRF_ENABLED"] = False  # Disable CSRF for testing
+    app.config["RECAPTCHA_PUBLIC_KEY"] = "test"  # enable CAPTCHA for test
+    app.config["RECAPTCHA_PRIVATE_KEY"] = "test"
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+    app.config["SERVER_NAME"] = "localhost"
+
+    # registering blueprints
+    from accounts.views import accounts_bp
+    app.register_blueprint(accounts_bp, name="test")
+
+    # Initializing LoginManager
+    login_manager = LoginManager()
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return User.query.get(int(user_id))
+
+
+    with app.app_context():
+        db.init_app(app)
+        yield app
+
+"""Create a test client from the Flask app"""
+@pytest.fixture
+def client(app):
     with app.app_context():
         with app.test_client() as client:
+
             yield client
 
 @pytest.fixture
@@ -49,13 +77,15 @@ def init_database():
     db.drop_all()
     db.create_all()
 
-def test_preference_ordering(client, init_database):
+def test_preference_ordering(app, client, init_database):
     """tests that meals are correctly ordered by preference"""
-    with client.app_context():
-        ordered_meals = meals_by_preference("HIGHPROTEIN")
+    with app.app_context():
+        ordered_meals = meals_by_preference(meal_preferences.HIGHPROTEIN)
+
+        print(ordered_meals)
 
         assert len(ordered_meals) == 4
-        assert ordered_meals[0].preference == "HIGHPROTEIN"
-        assert ordered_meals[1].preference == "HIGHPROTEIN"
-        assert ordered_meals[2].preference == "LOWCAL"
-        assert ordered_meals[3].preference == "VEGETARIAN"
+        assert ordered_meals[0].preference.value == "High Protein"
+        assert ordered_meals[1].preference.value == "High Protein"
+        assert ordered_meals[2].preference.value == "Low Cal"
+        assert ordered_meals[3].preference.value == "Vegetarian"

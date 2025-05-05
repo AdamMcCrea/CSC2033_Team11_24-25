@@ -8,7 +8,7 @@ def meals_by_preference(preference):
 
     ordered_meals = []
     for meal in meals:
-        if meal.type == preference:
+        if meal.preference == preference:
             ordered_meals.append(meal)
 
     for meal in meals:
