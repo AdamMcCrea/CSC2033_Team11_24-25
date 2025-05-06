@@ -8,7 +8,6 @@ from flask import request, session, flash, Blueprint, render_template, jsonify, 
 from flask_login import current_user, login_user, login_required, logout_user
 
 from markupsafe import Markup
-from accounts.forms import RegistrationForm, LoginForm
 from config import limiter, User, db
 
 
@@ -16,7 +15,6 @@ from flask import request, session, flash, Blueprint, render_template, jsonify, 
 
 from flask_mail import Message
 from flask_login import current_user, login_user, login_required, logout_user
-from accounts.forms import RegistrationForm, LoginForm
 
 from flask_wtf import form
 from markupsafe import Markup
@@ -153,6 +151,7 @@ def registration():
         new_user = User(email=form.email.data,
                         phone=form.phone.data,
                         role='end_user',
+                        preference=form.preference.data,
                         password=form.password.data
                         )
 

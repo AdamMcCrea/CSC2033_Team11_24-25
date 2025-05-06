@@ -1,3 +1,5 @@
+import enum
+
 from flask import Flask, session, url_for, request
 from flask_admin import Admin
 from flask_admin.menu import MenuLink
@@ -76,7 +78,22 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+# ENUMS for DB:
+class meal_preferences(enum.Enum):
+    """represents user preferences for meals, selected upon registration"""
 
+    LOWCOST = "Low Cost"
+    VEGETARIAN = "Vegetarian"
+    EASY = "Easy"
+    FAST = "Fast"
+    LOWCAL = "Low Cal"
+    HIGHPROTEIN = "High Protein"
+
+class meal_types(enum.Enum):
+    """represents the type of meal"""
+    BREAKFAST = "Breakfast"
+    LUNCH = "Lunch"
+    DINNER = "Dinner"
 
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
@@ -96,10 +113,14 @@ class Meal(db.Model, UserMixin):
     fat = db.Column(db.Float, nullable=False)
     carbohydrates = db.Column(db.Float, nullable=False)
     protein = db.Column(db.Float, nullable=False)
+
+    preference = db.Column(db.Enum(meal_preferences), nullable=False)
+    type = db.Column(db.Enum(meal_types), nullable=False)
     user = db.relationship('User', back_populates='current_meals')
 
+
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
-                 carbohydrates, protein):
+                 carbohydrates, protein, preference, type):
         self.userid = userid
         self.name = name
         self.description = description
@@ -110,6 +131,8 @@ class Meal(db.Model, UserMixin):
         self.fat = fat
         self.carbohydrates = carbohydrates
         self.protein = protein
+        self.preference = preference
+        self.type = type
 
 
 
@@ -132,16 +155,21 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
+
+    preference = db.Column(db.Enum(meal_preferences), nullable = False)
+
     leftover_list = db.Column(db.String(1000), nullable=True)
 
     past_meals = db.relationship('Meal', overlaps="current_meals")
 
     current_meals = db.relationship('Meal', back_populates='user', overlaps="past_meals")
 
-    def __init__(self, email, phone, role, password):
+
+    def __init__(self, email, phone, role, preference, password):
         self.email = email
         self.phone = phone
         self.role = role
+        self.preference = preference
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):

@@ -23,8 +23,8 @@ def test_registration_form_valid(testapp):
             "email": "example@email.com",
             "password": "password123",
             "confirm_password": "password123",
-            "phone": "07940350985"
-
+            "phone": "07940350985",
+            "preference": "LOWCAL"
         })
         assert form.validate()
 
