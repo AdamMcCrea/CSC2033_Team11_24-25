@@ -141,12 +141,15 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
+    leftover_list = db.Column(db.String(500), nullable=True)
 
     last_choice = db.Column(db.DateTime, nullable=True)
 
     past_meals = db.relationship('Meal', secondary=past_meals_association, backref='past_users')
 
     current_meals = db.relationship('Meal', secondary=current_meals_association, backref='current_users')
+
+
 
 
     def __init__(self, email, phone, role, password):
