@@ -51,7 +51,6 @@ def login():
     if not session.get("auth"):
         session["auth"] = 0
 
-    session["auth"] = 0
 
     #initialising form and querying user from DB which has the same email as the one entered
     form = LoginForm()
@@ -66,12 +65,16 @@ def login():
             user.mfa_enabled = True
             db.session.commit()
 
-        # if users clicked the button to send email, sends the email
+        # if users clicked the button to send email, sends the email if email exists
         if form.request_pin.data:
             # generates email otp:
             otp = generate_otp()
-            # sends email
-            send_email_mfa(form.email.data, otp)
+
+            user = User.query.filter_by(email=form.email.data).first()
+            if user:
+                send_email_mfa(form.email.data, otp)
+            else:
+                flash("This email is not linked to an account, please register", category="danger")
         else:
 
             # redirecting users to MFA setup page if mfa not enabled
