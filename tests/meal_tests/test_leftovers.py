@@ -5,7 +5,7 @@ import pytest
 from flask import Flask
 from flask_login import LoginManager, login_user, current_user
 
-from config import User, db, Meal
+from config import User, db, Meal, meal_preferences, meal_types
 from meals.forms import AddLeftoverForm
 from meals.helpers import generate_leftover_list
 from meals.views import leftover_list
@@ -55,20 +55,20 @@ def init_database(app):
         db.create_all()
 
         # creating test users, uri not needed but must not be null
-        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
+        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user", preference= meal_preferences.EASY)
 
         valid_user.mfa_enabled = True
         valid_user.uri = "not_null"
 
         # creating 3 test meals with no video
         meal_one = Meal(valid_user.id, "meal one", "tasty meal", "shallots, salad, cheese"
-                        , "steps1", 2, 2, 2, 2, 2)
+                        , "steps1", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
 
         meal_two = Meal(valid_user.id, "meal two", "scrummy meal", "shallots, beans, grass"
-                        , "steps2", 2, 2, 2, 2, 2)
+                        , "steps2", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
 
         meal_three = Meal(valid_user.id, "meal three", "nice meal", "mince, salad, cheese"
-                        , "steps3", 2, 2, 2, 2, 2)
+                        , "steps3", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
 
         valid_user.past_meals = [meal_one, meal_two, meal_three]
 

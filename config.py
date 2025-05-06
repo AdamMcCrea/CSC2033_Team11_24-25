@@ -116,7 +116,7 @@ class Meal(db.Model, UserMixin):
 
     preference = db.Column(db.Enum(meal_preferences), nullable=False)
     type = db.Column(db.Enum(meal_types), nullable=False)
-    user = db.relationship('User', back_populates='meals')
+    user = db.relationship('User', back_populates='current_meals')
 
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
