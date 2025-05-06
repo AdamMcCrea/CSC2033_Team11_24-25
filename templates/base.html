@@ -15,7 +15,7 @@
     {% if current_user.is_authenticated and current_user.last_choice %}
       <script>
         // Set the starting time for the countdown (e.g., 10 seconds)
-        var countdownTime = {{ current_user.last_choice }} ;
+        var countdownTime = {{ current_user.get_end_time() }} ;
 
         // Function to start and display the countdown
         function startTimer() {
@@ -28,6 +28,8 @@
                     countdownElement.innerHTML = "Time's up!";
                 }
             }, 1000);
+        };
+        // start timer when window loads
         window.onload = function() {
             startTimer(); // Start the timer when the page loads
         };

@@ -1,4 +1,6 @@
+
 import enum
+from datetime import timedelta, datetime
 
 from flask import Flask, session, url_for, request
 from flask_admin import Admin
@@ -189,6 +191,15 @@ class User(db.Model, UserMixin):
 
     def get_leftover_list(self):
         return self.leftover_list
+
+    def get_end_time(self):
+        """returns the time when users must make new meal choices"""
+        stored_date = self.last_choice
+        end_time = stored_date + timedelta(weeks=1)
+
+        delta = end_time - datetime.now()
+        remaining_secs = max(0, int(delta.total_seconds()))
+        return remaining_secs
 
 def role_required(*roles):
     def decorator(func):
