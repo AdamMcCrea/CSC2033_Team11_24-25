@@ -25,6 +25,7 @@ email-validator
 pytest
 pytest-mock
 pytest-html
+beautifulsoup4
 
 # Code Standards Enforcing
 black

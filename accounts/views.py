@@ -35,6 +35,9 @@ accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 @accounts_bp.route("/login", methods=['GET', 'POST'])
 @limiter.limit("20 per minute", error_message="Too many requests")
 def login():
+    # checks if user referred from mfa setup
+    referer = request.headers.get('Referer')
+
     # checks if user is already authenticated, redirects if so
     if current_user.is_authenticated:
         flash("You are already logged in, you do not need to access this page", category="info")
@@ -49,6 +52,10 @@ def login():
 
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data).first()
+
+        # if user was referred from mfa setup page, doesn't make user go there again
+        if referer == "accounts/setup_mfa.html":
+            user.mfa_enabled = True
 
         # redirecting users to MFA setup page if mfa not enabled
         if (user and user.verify_password(form.password.data)
@@ -88,11 +95,6 @@ def login():
 
         #resetting authentication attempts to 0 when auth successful
         session["auth"] = 0
-
-        #setting MFA to true if successfully logged in
-        if not user.mfa_enabled:
-            user.mfa_enabled = True
-            db.session.commit()
 
         flash("Login Successful", category="success")
 

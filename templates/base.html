@@ -479,6 +479,7 @@
               <span class="text">Home Page</span>
             </a>
           </li>
+
           {% if current_user.is_authenticated %}
           <li>
             <a>
@@ -501,7 +502,7 @@
           <li>
             <a>
               <span class="icon">⚙</span>
-              <span class="text">Setting</span>
+              <span class="text">Settings</span>
             </a>
           </li>
           <li>
@@ -519,6 +520,13 @@
             <a href="{{ url_for('accounts.login') }}">
               <span class="icon">🚪</span>
               <span class="text">Login</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="{{ url_for('accounts.registration') }}">
+              <span class="icon">👋</span>
+              <span class="text">Registration</span>
             </a>
           </li>
           {% endif %}
