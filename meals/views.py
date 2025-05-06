@@ -30,6 +30,16 @@ def shopping_list():
         flash("For the meal"+meal.name)
         flash("You will need:\n" + meal.ingredients)
 
+
+
+@meals_bp.route("/previousMeals", methods=['GET', 'POST'])
+def showPreviousMeals():
+
+    previous_meals = current_user.past_meals
+
+    return render_template("meals/previousMeals.html", unexpanded_render_all = unexpanded_meal_window.acc_page_render_all(), past_meals = previous_meals)
+
+
 @meals_bp.route("/leftovers", methods=['GET', 'POST'])
 def leftover_list():
 
