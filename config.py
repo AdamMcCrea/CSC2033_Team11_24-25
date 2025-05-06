@@ -76,13 +76,22 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+# Association table for current meals
+current_meals_association = db.Table('current_meals_association', db.metadata,
+    db.Column('user_id', db.Integer, db.ForeignKey('users.id'), primary_key=True),
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
+)
 
+# Association table for past meals
+past_meals_association = db.Table('past_meals_association', db.metadata,
+    db.Column('user_id', db.Integer, db.ForeignKey('users.id'), primary_key=True),
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
+)
 
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
 
     id = db.Column(db.Integer, primary_key=True)
-    userid = db.Column(db.Integer, db.ForeignKey('users.id'))
     name = db.Column(db.String(100), nullable=False, unique=True)
     description = db.Column(db.String(100), nullable=False, unique=True)
     ingredients = db.Column(db.String(100), nullable=False)
@@ -96,7 +105,7 @@ class Meal(db.Model, UserMixin):
     fat = db.Column(db.Float, nullable=False)
     carbohydrates = db.Column(db.Float, nullable=False)
     protein = db.Column(db.Float, nullable=False)
-    user = db.relationship('User', back_populates='current_meals')
+
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
                  carbohydrates, protein):
@@ -132,11 +141,16 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
-    leftover_list = db.Column(db.String(1000), nullable=True)
+    leftover_list = db.Column(db.String(500), nullable=True)
 
-    past_meals = db.relationship('Meal', overlaps="current_meals")
+    last_choice = db.Column(db.DateTime, nullable=True)
 
-    current_meals = db.relationship('Meal', back_populates='user', overlaps="past_meals")
+    past_meals = db.relationship('Meal', secondary=past_meals_association, backref='past_users')
+
+    current_meals = db.relationship('Meal', secondary=current_meals_association, backref='current_users')
+
+
+
 
     def __init__(self, email, phone, role, password):
         self.email = email
@@ -189,7 +203,9 @@ class MealView(ModelView):
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
+
     column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals')
+
 
     def is_accessible(self):
         if not current_user.is_authenticated or current_user.role != 'db_admin':

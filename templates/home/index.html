@@ -6,6 +6,26 @@
     src="{{ url_for('static', filename='images/title_background.png') }}"
     alt="Hero Banner"
   />
+  {% with messages = get_flashed_messages(with_categories=true) %} {%
+  for category, message in messages %}
+
+  <div
+    style="text-align: left"
+    class="alert alert-{{ category }} mt-3 alert-dismissible"
+    role="alert"
+  >
+    {{ message }}
+    <button
+      type="button"
+      class="btn-close"
+      onclick="this.parentElement.remove()"
+    >
+      &times;
+    </button>
+  </div>
+
+  {% endfor %} {%endwith%}
+
   <div class="hero-text">
     <h1>We help you eat healthier</h1>
     <h2>Get start with us</h2>
