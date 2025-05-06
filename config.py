@@ -184,7 +184,11 @@ class User(db.Model, UserMixin):
         return bcrypt.check_password_hash(self.password_hash, password)
 
     def verify_mfa(self, pin):
-        return pyotp.TOTP(self.mfa_key).verify(pin)
+        verified = False
+
+        if pyotp.TOTP(self.mfa_key).verify(pin) or session.get("otp") == pin:
+            verified = True
+        return verified
 
     def get_id(self):
         return str(self.id)

@@ -19,11 +19,14 @@ class meal_preferences(enum.Enum):
 class LoginForm(FlaskForm):
     # validators to ensure value entered
     email = StringField(validators=[DataRequired(), Email()])
-    password = PasswordField(validators=[DataRequired()])
-    pin = StringField(validators=[DataRequired()])
+    password = PasswordField()
+    pin = StringField()
 
     # recaptcha field
     recaptcha = RecaptchaField()
+
+    # button to send pin via email
+    request_pin = SubmitField()
 
     # submit button
     submit = SubmitField()
