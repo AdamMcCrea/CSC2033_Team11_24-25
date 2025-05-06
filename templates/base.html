@@ -482,6 +482,14 @@
 
           {% if current_user.is_authenticated %}
           <li>
+            <a href = "{{ url_for('meals.leftover_list') }}">
+              <span class="icon">🥩</span>
+              <span class="text">Leftovers</span>
+
+            </a>
+
+          </li>
+          <li>
             <a>
               <span class="icon">📖</span>
               <span class="text">Past Selected Recipes</span>

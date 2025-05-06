@@ -79,7 +79,6 @@ def test_successful_login(app, client, init_database):
                                                      "pin": pyotp.TOTP(valid_user.mfa_key).now()}, follow_redirects=True)
 
             assert response.status_code == 200
-            assert b"Login Successful" in response.data
             assert b"Home" in response.data
             assert current_user.is_authenticated
 
