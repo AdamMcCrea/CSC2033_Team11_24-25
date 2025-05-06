@@ -38,7 +38,10 @@ def leftover_list():
 
     else:
         leftover_list = current_user.leftover_list
+        leftover_list = leftover_list.split(", ")
 
+
+    print(leftover_list)
     return render_template("meals/leftovers.html", leftover_list=leftover_list)
 
 @meals_bp.route("/remove_leftover/<string:leftover>", methods=['POST'])

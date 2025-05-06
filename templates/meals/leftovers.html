@@ -48,10 +48,12 @@
 {% endif %}
 <div>
     {% for item in leftover_list %}
-        <div class="ingredient">
-            <span class="ingredient-name">{{ item }}</span>
-            <a href = "{{url_for('meals.remove_leftover', leftover = item)}}" class="leftover-remove"> Remove</a>
-        </div>
+        {% if item %}
+            <div class="ingredient">
+                <span class="ingredient-name">{{ item }}</span>
+                <a href = "{{url_for('meals.remove_leftover', leftover = item)}}" class="leftover-remove"> Remove</a>
+            </div>
+        {% endif %}
     {% endfor %}
 
 </div>

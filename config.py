@@ -189,7 +189,7 @@ class MealView(ModelView):
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals')
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals', 'leftover_list')
 
     def is_accessible(self):
         if not current_user.is_authenticated or current_user.role != 'db_admin':

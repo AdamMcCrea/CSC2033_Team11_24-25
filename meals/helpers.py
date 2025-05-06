@@ -10,7 +10,7 @@ def generate_leftover_list():
         ingredient_list = meal.ingredients.split(", ")
 
         for i in ingredient_list:
-            if i not in leftover_list:
+            if i not in leftover_list and not "":
                 leftover_list.append(i)
 
     current_user.leftover_list = ", ".join(leftover_list)
