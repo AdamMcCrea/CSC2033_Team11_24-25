@@ -1,4 +1,6 @@
 from flask import Blueprint, flash, render_template, url_for
+from werkzeug.utils import redirect
+
 from config import Meal, db, User
 from flask_login import current_user, login_user, login_required
 from meals.forms import MealForm, AddLeftoverForm
@@ -43,7 +45,7 @@ def leftover_list():
 
     return render_template("meals/leftovers.html", leftover_list=leftover_list)
 
-@meals_bp.route("/remove_leftover/<string:leftover>", methods=['POST'])
+@meals_bp.route("/remove_leftover/<string:leftover>", methods=['GET'])
 def remove_leftover(leftover):
 
     leftover_list = current_user.leftover_list.split(", ")
@@ -52,7 +54,7 @@ def remove_leftover(leftover):
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
 
-    return url_for("meals.leftover_list")
+    return redirect(url_for("meals.leftover_list"))
 
 
 @meals_bp.route("/add_leftover", methods=['GET', 'POST'])
