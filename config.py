@@ -106,6 +106,7 @@ class Meal(db.Model, UserMixin):
     carbohydrates = db.Column(db.Float, nullable=False)
     protein = db.Column(db.Float, nullable=False)
 
+
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
                  carbohydrates, protein):
         self.userid = userid
@@ -140,11 +141,13 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
+
     last_choice = db.Column(db.DateTime, nullable=True)
 
     past_meals = db.relationship('Meal', secondary=past_meals_association, backref='past_users')
 
     current_meals = db.relationship('Meal', secondary=current_meals_association, backref='current_users')
+
 
     def __init__(self, email, phone, role, password):
         self.email = email
@@ -164,6 +167,9 @@ class User(db.Model, UserMixin):
 
     def get_id(self):
         return str(self.id)
+
+    def get_leftover_list(self):
+        return self.leftover_list
 
 def role_required(*roles):
     def decorator(func):
@@ -194,7 +200,9 @@ class MealView(ModelView):
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals')
+
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals')
+
 
     def is_accessible(self):
         if not current_user.is_authenticated or current_user.role != 'db_admin':

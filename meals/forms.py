@@ -14,3 +14,7 @@ class MealForm(FlaskForm):
     carbohydrates = StringField(validators=[DataRequired()])
     protein = StringField(validators=[DataRequired()])
     submit = SubmitField()
+
+class AddLeftoverForm(FlaskForm):
+    item = StringField(validators=[DataRequired()])
+    submit=SubmitField()

@@ -98,7 +98,12 @@
     </style>
   </head>
   <body>
-    <div>
+
+    </div>
+    <div class="register-container">
+      <h1>Registration</h1>
+
+      <div>
       {% with messages = get_flashed_messages(with_categories=True) %} {% for
       category, message in messages %}
       <div
@@ -116,11 +121,10 @@
         </button>
       </div>
       {% endfor %} {% endwith %}
-    </div>
-    <div class="register-container">
-      <h1>Registration</h1>
+
 
       <form method="POST">
+         {{ form.hidden_tag() }}
         <div class="form-group">
           {{ form.email.label}} {{ form.email(class="form-control",
           placeholder="Please enter your email") }} {% for error in
