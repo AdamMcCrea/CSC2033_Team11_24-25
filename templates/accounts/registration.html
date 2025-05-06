@@ -121,6 +121,7 @@
       <h1>Registration</h1>
 
       <form method="POST">
+         {{ form.hidden_tag() }}
         <div class="form-group">
           {{ form.email.label}} {{ form.email(class="form-control",
           placeholder="Please enter your email") }} {% for error in

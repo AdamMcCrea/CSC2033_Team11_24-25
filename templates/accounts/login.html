@@ -114,6 +114,7 @@
   <body>
     <div class="login-container">
       <form method="POST">
+        {{ form.hidden_tag() }}
         <div>
           {% with messages = get_flashed_messages(with_categories=true) %} {%
           for category, message in messages %}
