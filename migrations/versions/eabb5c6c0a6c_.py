@@ -1,8 +1,8 @@
 """empty message
 
-Revision ID: 1acb30043d86
-Revises: 690401df797c
-Create Date: 2025-05-03 20:23:15.854347
+Revision ID: eabb5c6c0a6c
+Revises: 
+Create Date: 2025-05-06 15:53:31.952759
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '1acb30043d86'
-down_revision = '690401df797c'
+revision = 'eabb5c6c0a6c'
+down_revision = None
 branch_labels = None
 depends_on = None
 
@@ -27,6 +27,8 @@ def upgrade():
     sa.Column('mfa_enabled', sa.Boolean(), nullable=False),
     sa.Column('role', sa.String(length=50), nullable=False),
     sa.Column('uri', sa.String(length=255), nullable=False),
+    sa.Column('preference', sa.Enum('LOWCOST', 'VEGETARIAN', 'EASY', 'FAST', 'LOWCAL', 'HIGHPROTEIN', name='meal_preferences'), nullable=False),
+    sa.Column('leftover_list', sa.String(length=1000), nullable=True),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_users')),
     sa.UniqueConstraint('email', name=op.f('uq_users_email'))
     )
@@ -45,6 +47,8 @@ def upgrade():
     sa.Column('fat', sa.Float(), nullable=False),
     sa.Column('carbohydrates', sa.Float(), nullable=False),
     sa.Column('protein', sa.Float(), nullable=False),
+    sa.Column('preference', sa.Enum('LOWCOST', 'VEGETARIAN', 'EASY', 'FAST', 'LOWCAL', 'HIGHPROTEIN', name='meal_preferences'), nullable=False),
+    sa.Column('type', sa.Enum('BREAKFAST', 'LUNCH', 'DINNER', name='meal_types'), nullable=False),
     sa.ForeignKeyConstraint(['userid'], ['users.id'], name=op.f('fk_meals_userid_users')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_meals')),
     sa.UniqueConstraint('cook_steps', name=op.f('uq_meals_cook_steps')),

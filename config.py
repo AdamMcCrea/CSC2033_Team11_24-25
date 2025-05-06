@@ -155,6 +155,8 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
+    last_choice = db.Column(db.DateTime(), nullable=True)
+
 
     preference = db.Column(db.Enum(meal_preferences), nullable = False)
 

@@ -1,6 +1,7 @@
 {% extends "base.html" %} {% block content %}
 <!-- For Home Page -->
 
+
 <div class="hero-banner">
   <div>
     {% with messages = get_flashed_messages(with_categories=true) %} {%
@@ -236,5 +237,6 @@
     const offset = currentSet * slidesToShow * singleSlideWidth;
     slidesContainer.style.transform = `translateX(${-offset}px)`;
   }
+
 </script>
 {% endblock %}

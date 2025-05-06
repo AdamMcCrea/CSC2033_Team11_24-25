@@ -56,12 +56,12 @@ def login():
         # if user was referred from mfa setup page, doesn't make user go there again
         if referer == "accounts/setup_mfa.html":
             user.mfa_enabled = True
+            db.session.commit()
 
         # redirecting users to MFA setup page if mfa not enabled
         if (user and user.verify_password(form.password.data)
                 and not user.verify_mfa(form.pin.data)
                 and not user.mfa_enabled):
-            flash("You have not enabled Multi-Factor Authentication. Please enable before logging in", category="success")
 
             # Updating user's uri attribute as it will be null when user is queried from db
             user.uri = str(pyotp.totp.TOTP(user.mfa_key).provisioning_uri(user.email, "Meal Planner"))
@@ -95,8 +95,6 @@ def login():
 
         #resetting authentication attempts to 0 when auth successful
         session["auth"] = 0
-
-        flash("Login Successful", category="success")
 
         # checks if a week has occurred since last login, if it has, remove current meals and send email alert
         if current_user.last_choice is not None and datetime.now() - current_user.last_choice >= timedelta(weeks=1):
