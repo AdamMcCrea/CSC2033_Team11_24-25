@@ -41,7 +41,6 @@ def leftover_list():
         leftover_list = leftover_list.split(", ")
 
 
-    print(leftover_list)
     return render_template("meals/leftovers.html", leftover_list=leftover_list)
 
 @meals_bp.route("/remove_leftover/<string:leftover>", methods=['POST'])
@@ -63,7 +62,10 @@ def add_leftover():
     leftover_list = current_user.leftover_list.split(", ")
 
     if add_form.validate_on_submit():
-        leftover_list.append(add_form.item.data)
+        if add_form.item.data in leftover_list:
+            flash("Leftover is already stored", category="danger")
+        else:
+            leftover_list.append(add_form.item.data)
 
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
