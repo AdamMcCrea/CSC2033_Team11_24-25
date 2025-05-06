@@ -33,7 +33,7 @@ def shopping_list():
 @meals_bp.route("/leftovers", methods=['GET', 'POST'])
 def leftover_list():
 
-    if not current_user.leftover_list:
+    if not current_user.get_leftover_list():
         leftover_list = generate_leftover_list()
 
     else:
