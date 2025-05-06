@@ -143,9 +143,9 @@ def login():
             else:
                 return render_template("home/index.html")
 
-    else:
+    # if form fails, user is prompted co complete captcha
+    elif request.method == 'POST':
         flash("Please complete the RECAPTCHA test", category="danger")
-        print("Form validation failed:", form.errors)
 
     return render_template("accounts/login.html", form=form)
 
