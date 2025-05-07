@@ -72,6 +72,8 @@ def add_leftover():
         else:
             leftover_list.append(add_form.item.data)
 
+    flash("Leftover Removed", category="success")
+
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
 
@@ -125,4 +127,16 @@ def add_ingredient():
     db.session.commit()
 
     return render_template("meals/shopping_list.html", shopping_list=shopping_list, form=add_form)
+
+@meals_bp.route("/remove_ingredient<string:ingredient>", methods=['GET', 'POST'])
+def remove_ingredient(ingredient):
+    shopping_list = current_user.shopping_list.split(", ")
+    shopping_list.remove(ingredient)
+
+    current_user.shopping_list = ", ".join(shopping_list)
+    db.session.commit()
+
+    flash("Ingredient Removed", category="success")
+
+    return redirect(url_for("meals.shopping_list"))
 
