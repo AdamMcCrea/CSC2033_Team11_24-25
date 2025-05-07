@@ -109,9 +109,9 @@ past_meals_association = db.Table('past_meals_association', db.metadata,
     db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
 )
 
-target_meal_association = db.Table('target_meal_association', db.metadata,
-    db.Column('review_id', db.Integer, db.ForeignKey('reviews.id'), primary_key=True),
+all_reviews_association = db.Table('all_reviews_association', db.metadata,
     db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True),
+    db.Column('review_id', db.Integer, db.ForeignKey('reviews.id'), primary_key=True),
 )
 
 class Meal(db.Model, UserMixin):
@@ -135,6 +135,8 @@ class Meal(db.Model, UserMixin):
 
     preference = db.Column(db.Enum(meal_preferences), nullable=False)
     type = db.Column(db.Enum(meal_types), nullable=False)
+
+    all_reviews = db.relationship('Review', secondary=all_reviews_association)
 
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
@@ -226,8 +228,12 @@ class Review(db.Model, UserMixin):
     __tablename__ ="reviews"
 
     id = db.Column(db.Integer, primary_key=True)
-    target_meal = db.relationship('Meal', secondary=target_meal_association)
+    target_meal = db.Column(db.String(100), nullable = False)
     body = db.Column(db.String(1000), nullable=True)
+
+    def __init__(self, target_meal, body):
+        self.target_meal = target_meal
+        self.body = body
 
 
 def role_required(*roles):
