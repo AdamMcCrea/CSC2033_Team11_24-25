@@ -5,11 +5,12 @@ import pytest
 from bs4 import BeautifulSoup
 from flask import Flask, url_for
 from flask_login import LoginManager, login_user, current_user
+from wtforms.validators import email
 
 from config import User, db, Meal, meal_preferences, meal_types
 from meals.windows_and_overlays import unexpanded_meal_window
 
-valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user", preference=meal_preferences.EASY)
+
 
 @pytest.fixture
 def app():
@@ -54,9 +55,10 @@ def init_database(app):
         db.create_all()
 
         # creating test users, uri not needed but must not be null
-
+        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user", preference=meal_preferences.EASY)
         valid_user.mfa_enabled = True
         valid_user.uri = "not_null"
+        db.session.commit()
 
         # creating 2 test meals with no video
         meal_one = Meal(valid_user.id, name="Example Meal", description="Very tasty meal", ingredients="Salt, Pickle",
@@ -72,7 +74,7 @@ def init_database(app):
 
         valid_user.current_meals = [meal_one, meal_two]
 
-        db.session.add(valid_user)
+
         db.session.add(meal_one)
         db.session.add(meal_two)
         db.session.commit()
@@ -89,6 +91,7 @@ def test_account_page_render(app, client, init_database):
         with app.test_request_context():
             # so i can get image url outside of program
             with patch('flask.helpers.url_for', return_value='/static/images/placeholder.jpg'):
+                valid_user = User.query.filter_by(email="valid@email.com").first()
                 login_user(valid_user)
 
 
