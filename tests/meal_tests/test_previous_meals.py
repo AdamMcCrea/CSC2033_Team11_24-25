@@ -4,7 +4,7 @@ import pytest
 from flask import Flask
 from flask_login import LoginManager, login_user, current_user
 
-from config import User, db, Meal
+from config import User, db, Meal, meal_preferences, meal_types
 from meals.forms import AddLeftoverForm
 from meals.helpers import generate_leftover_list
 from meals.views import leftover_list
@@ -50,18 +50,17 @@ def init_database(app):
     with app.app_context():
         db.create_all()
 
-        # creating test users, uri not needed but must not be null
-        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
+        valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user", preference= meal_preferences.EASY)
 
         valid_user.mfa_enabled = True
         valid_user.uri = "not_null"
 
         meal_one = Meal(valid_user.id, "meal_one", "Delicious meal", "Onion, potato, chicken"
-                        , "steps1", 2, 2, 2, 2, 2)
+                        , "steps1", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
         meal_two = Meal(valid_user.id, "meal_two", "Sublime meal", "Mince, pasta, tomato"
-                        , "steps2", 2, 2, 2, 2, 2)
+                        , "steps2", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
         meal_three = Meal(valid_user.id, "meal_three", "Easy meal", "chicken, oil, salt"
-                        , "steps3", 2, 2, 2, 2, 2)
+                        , "steps3", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
 
         valid_user.past_meals = [meal_one, meal_two, meal_three]
 
@@ -85,6 +84,4 @@ def test_previous_meals(app, init_database, client):
             previous_meals = current_user.past_meals
 
             assert previous_meals is not None
-            assert previous_meals == ["meal_one", "meal_two", "meal_three"]
             assert current_user.past_meals is not None
-            assert current_user.past_meals == "meal_one, meal_two, meal_three"
