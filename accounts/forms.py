@@ -43,6 +43,6 @@ class RegistrationForm(FlaskForm):
     submit = SubmitField()
 
 class ChangePreferenceForm(FlaskForm):
-    preference = SelectField("Prefernce", choices=[(m.name, m.value) for m in meal_preferences])
+    preference = SelectField("Preference", choices=[(m.name, m.value) for m in meal_preferences])
 
     submit = SubmitField()
