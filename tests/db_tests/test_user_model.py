@@ -1,19 +1,28 @@
 import unittest
-from config import db, User, meal_preferences
+from config import db, User, meal_preferences, app
 from datetime import datetime
 
 class TestUserModel(unittest.TestCase):
 
     def setUp(self):
-        self.user = User(email='testuser@gmail.com', phone='123456789', role='end_user', preference=meal_preferences.HIGHPROTEIN, password='testpass1!')
+        self.app_context = app.app_context()
+        self.app_context.push()
+        db.drop_all()
+        db.create_all()
+
+        self.user = User(email='testuser@gmail.com',
+                         phone='123456789', role='end_user',
+                         preference=meal_preferences.HIGHPROTEIN,
+                         password='testpass1!')
+        self.user.uri = 'https://example.com/testuser'
         self.user.last_choice = datetime.now()
         db.session.add(self.user)
         db.session.commit()
 
     def tearDown(self):
-        db.session.rollback()
-        db.session.add(self.user)
-        db.session.commit()
+        db.session.remove()
+        db.drop_all()
+        self.app_context.pop()
 
     def test_user_creation(self):
         user = User.query.filter_by(email='testuser@gmail.com').first()

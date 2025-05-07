@@ -1,11 +1,17 @@
 import unittest
-from config import db, Meal, User, meal_preferences, meal_types
+from config import db, Meal, User, meal_preferences, meal_types, app
 
 class TestMealModel(unittest.TestCase):
 
     def setUp(self):
+        self.app_context = app.app_context()
+        self.app_context.push()
+        db.drop_all()
+        db.create_all()
+
         self.user = User(email='testuser2@gmail.com', phone='123456789', role='end_user',
                          preference=meal_preferences.HIGHPROTEIN, password='testpass1!')
+        self.user.uri = 'https://example.com/testuser'
         db.session.add(self.user)
         db.session.commit()
 
@@ -25,18 +31,17 @@ class TestMealModel(unittest.TestCase):
         db.session.add(self.meal)
         db.session.commit()
 
-        def tearDown(self):
-            db.session.rollback()
-            db.session.query(Meal).delete()
-            db.session.query(User).delete()
-            db.session.commit()
+    def tearDown(self):
+        db.session.remove()
+        db.drop_all()
+        self.app_context.pop()
 
-        def test_meal_creation(self):
-            meal = Meal.query.filter_by(name='Protein Pancakes').first()
-            self.assertIsNotNone(meal)
-            self.assertEqual(meal.kcal, 350.0)
-            self.assertEqual(meal.type, meal_types.BREAKFAST)
+    def test_meal_creation(self):
+        meal = Meal.query.filter_by(name='Protein Pancakes').first()
+        self.assertIsNotNone(meal, "Meal should be found in the database")
+        self.assertEqual(meal.kcal, 350.0)
+        self.assertEqual(meal.type, meal_types.BREAKFAST)
 
-        def test_enum_fields_are_set(self):
-            self.assertIsInstance(self.meal.preference, meal_preferences)
-            self.assertIsInstance(self.meal.type, meal_types)
+    def test_enum_fields_are_set(self):
+        self.assertIsInstance(self.meal.preference, meal_preferences)
+        self.assertIsInstance(self.meal.type, meal_types)
