@@ -109,6 +109,11 @@ past_meals_association = db.Table('past_meals_association', db.metadata,
     db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
 )
 
+target_meal_association = db.Table('target_meal_association', db.metadata,
+    db.Column('review_id', db.Integer, db.ForeignKey('reviews.id'), primary_key=True),
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True),
+)
+
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
 
@@ -215,6 +220,15 @@ class User(db.Model, UserMixin):
         delta = end_time - datetime.now()
         remaining_secs = max(0, int(delta.total_seconds()))
         return remaining_secs
+
+
+class Review(db.Model, UserMixin):
+    __tablename__ ="reviews"
+
+    id = db.Column(db.Integer, primary_key=True)
+    target_meal = db.relationship('Meal', secondary=target_meal_association)
+    body = db.Column(db.String(1000), nullable=True)
+
 
 def role_required(*roles):
     def decorator(func):
