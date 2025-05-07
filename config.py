@@ -257,20 +257,20 @@ class MealView(ModelView):
     column_hide_backrefs = False
     column_list = ('id', 'userid', 'name', 'description', 'ingredients', 'cook_steps', 'image', 'pdf', 'video', 'kcal','kJ','fat','carbohydrates', 'protein')
 
-    def is_accessible(self):
-        if not current_user.is_authenticated or current_user.role != 'db_admin':
-            raise Forbidden("You do not have permission to access the database tables.")
-        return True
+    # def is_accessible(self):
+    #     if not current_user.is_authenticated or current_user.role != 'db_admin':
+    #         raise Forbidden("You do not have permission to access the database tables.")
+    #     return True
 
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals', 'leftover_list')
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals', 'leftover_list', 'preference')
 
-    def is_accessible(self):
-        if not current_user.is_authenticated or current_user.role != 'db_admin':
-            raise Forbidden("You do not have permission to access the database tables.")
-        return True
+    # def is_accessible(self):
+    #     if not current_user.is_authenticated or current_user.role != 'db_admin':
+    #         raise Forbidden("You do not have permission to access the database tables.")
+    #     return True
 
 
 admin = Admin(app, name='DB Admin', theme=Bootstrap4Theme(fluid=True))
