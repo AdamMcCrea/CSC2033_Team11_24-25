@@ -18,3 +18,8 @@ class MealForm(FlaskForm):
 class AddLeftoverForm(FlaskForm):
     item = StringField(validators=[DataRequired()])
     submit=SubmitField()
+
+class AddMealReviewForm(FlaskForm):
+    meal = StringField(validators=[DataRequired()])
+    body = TextAreaField(validators=[DataRequired()])
+    submit=SubmitField()
