@@ -44,7 +44,8 @@ def showPreviousMeals():
 
     window = unexpanded_meal_window()
 
-    return render_template("meals/previousMeals.html", unexpanded_render_all = window.acc_page_render_all(), meals = previous_meals)
+    return render_template("meals/previousMeals.html",
+                           unexpanded_render_all = window.acc_page_render_all())
 
 
 @meals_bp.route("/leftovers", methods=['GET', 'POST'])

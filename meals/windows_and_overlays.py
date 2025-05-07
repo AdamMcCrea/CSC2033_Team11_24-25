@@ -65,7 +65,7 @@ class unexpanded_meal_window:
         for meal in Meal.query.all():
             all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=False)
 
-        return all_windows, 200
+        return all_windows
 
 
 class meal_overlay:

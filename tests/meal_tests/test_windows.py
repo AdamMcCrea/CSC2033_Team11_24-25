@@ -70,7 +70,7 @@ def init_database(app):
         meal_one.image = "/static/images/placeholder.jpg"
         meal_two.image = "/static/images/placeholder.jpg"
 
-        valid_user.meals = [meal_one, meal_two]
+        valid_user.current_meals = [meal_one, meal_two]
 
         db.session.add(valid_user)
         db.session.add(meal_one)
@@ -93,8 +93,8 @@ def test_account_page_render(app, client, init_database):
 
 
                 window = unexpanded_meal_window()
-                html, ret_val = window.acc_page_render_all()
-                assert ret_val == 200
+                html = window.acc_page_render_all()
+                print(html)
 
                 # parse generated html
                 soup = BeautifulSoup(html, "html.parser")
@@ -152,8 +152,7 @@ def test_meal_page_render(app, client, init_database):
         with app.test_request_context():
 
             window = unexpanded_meal_window()
-            html, ret_val = window.meal_page_render_all()
-            assert ret_val == 200
+            html = window.meal_page_render_all()
 
             # parse generated html
             soup = BeautifulSoup(html, "html.parser")
