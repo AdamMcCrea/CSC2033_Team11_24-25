@@ -258,5 +258,8 @@ def change_preference():
 
         return redirect(url_for("accounts.account"))
 
+    else:
+        print(form.errors)
+
     return render_template("accounts/account.html",  unexpanded_render_all = window.acc_page_render_all(), form=form)
 
