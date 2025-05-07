@@ -1,21 +1,52 @@
 {% extends "base.html" %} {% block content %}
-
-<!-- To Display Flashed Messages -->
-{% with messages = get_flashed_messages() %} {% if messages %}
-<ul>
-  {% for message in messages %}
-  <li>{{ message }}</li>
-  {% endfor %}
-</ul>
-{% endif %} {% endwith %}
-
 <!-- For Home Page -->
 
+
 <div class="hero-banner">
+  <div>
+    {% with messages = get_flashed_messages(with_categories=true) %} {%
+    for category, message in messages %}
+
+    <div
+      style="text-align: left"
+      class="alert alert-{{ category }} mt-3 alert-dismissible"
+      role="alert"
+    >
+      {{ message }}
+      <button
+        type="button"
+        class="btn-close"
+        onclick="this.parentElement.remove()"
+      >
+        &times;
+      </button>
+    </div>
+
+    {% endfor %} {% endwith %}
   <img
     src="{{ url_for('static', filename='images/title_background.png') }}"
     alt="Hero Banner"
   />
+  {% with messages = get_flashed_messages(with_categories=true) %} {%
+  for category, message in messages %}
+
+  <div
+    style="text-align: left"
+    class="alert alert-{{ category }} mt-3 alert-dismissible"
+    role="alert"
+  >
+    {{ message }}
+    <button
+      type="button"
+      class="btn-close"
+      onclick="this.parentElement.remove()"
+    >
+      &times;
+    </button>
+  </div>
+
+  {% endfor %} {%endwith%}
+
   <div class="hero-text">
     <h1>We help you eat healthier</h1>
     <h2>Get start with us</h2>
@@ -206,5 +237,6 @@
     const offset = currentSet * slidesToShow * singleSlideWidth;
     slidesContainer.style.transform = `translateX(${-offset}px)`;
   }
+
 </script>
 {% endblock %}

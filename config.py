@@ -1,3 +1,7 @@
+
+import enum
+from datetime import timedelta, datetime
+
 from flask import Flask, session, url_for, request
 from flask_admin import Admin
 from flask_admin.menu import MenuLink
@@ -76,7 +80,34 @@ migrate = Migrate(app, db)
 
 bcrypt = Bcrypt()
 
+# ENUMS for DB:
+class meal_preferences(enum.Enum):
+    """represents user preferences for meals, selected upon registration"""
 
+    LOWCOST = "Low Cost"
+    VEGETARIAN = "Vegetarian"
+    EASY = "Easy"
+    FAST = "Fast"
+    LOWCAL = "Low Cal"
+    HIGHPROTEIN = "High Protein"
+
+class meal_types(enum.Enum):
+    """represents the type of meal"""
+    BREAKFAST = "Breakfast"
+    LUNCH = "Lunch"
+    DINNER = "Dinner"
+
+# Association table for current meals
+current_meals_association = db.Table('current_meals_association', db.metadata,
+    db.Column('user_id', db.Integer, db.ForeignKey('users.id'), primary_key=True),
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
+)
+
+# Association table for past meals
+past_meals_association = db.Table('past_meals_association', db.metadata,
+    db.Column('user_id', db.Integer, db.ForeignKey('users.id'), primary_key=True),
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
+)
 
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
@@ -96,10 +127,13 @@ class Meal(db.Model, UserMixin):
     fat = db.Column(db.Float, nullable=False)
     carbohydrates = db.Column(db.Float, nullable=False)
     protein = db.Column(db.Float, nullable=False)
-    user = db.relationship('User', back_populates='current_meals')
+
+    preference = db.Column(db.Enum(meal_preferences), nullable=False)
+    type = db.Column(db.Enum(meal_types), nullable=False)
+
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
-                 carbohydrates, protein):
+                 carbohydrates, protein, preference, type):
         self.userid = userid
         self.name = name
         self.description = description
@@ -110,6 +144,8 @@ class Meal(db.Model, UserMixin):
         self.fat = fat
         self.carbohydrates = carbohydrates
         self.protein = protein
+        self.preference = preference
+        self.type = type
 
 
 
@@ -132,16 +168,23 @@ class User(db.Model, UserMixin):
     role = db.Column(db.String(50), nullable=False)
     uri = db.Column(db.String(255), nullable=False)
 
+    last_choice = db.Column(db.DateTime(), nullable=True)
+
+
+    preference = db.Column(db.Enum(meal_preferences), nullable = False)
+
     leftover_list = db.Column(db.String(1000), nullable=True)
 
-    past_meals = db.relationship('Meal', overlaps="current_meals")
+    past_meals = db.relationship('Meal', secondary=past_meals_association, backref='past_users')
 
-    current_meals = db.relationship('Meal', back_populates='user', overlaps="past_meals")
+    current_meals = db.relationship('Meal', secondary=current_meals_association, backref='current_users')
 
-    def __init__(self, email, phone, role, password):
+
+    def __init__(self, email, phone, role, preference, password):
         self.email = email
         self.phone = phone
         self.role = role
+        self.preference = preference
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
 
     def set_password(self, password):
@@ -152,13 +195,26 @@ class User(db.Model, UserMixin):
         return bcrypt.check_password_hash(self.password_hash, password)
 
     def verify_mfa(self, pin):
-        return pyotp.TOTP(self.mfa_key).verify(pin)
+        verified = False
+
+        if pyotp.TOTP(self.mfa_key).verify(pin) or session.get("otp") == pin:
+            verified = True
+        return verified
 
     def get_id(self):
         return str(self.id)
 
     def get_leftover_list(self):
         return self.leftover_list
+
+    def get_end_time(self):
+        """returns the time when users must make new meal choices"""
+        stored_date = self.last_choice
+        end_time = stored_date + timedelta(weeks=1)
+
+        delta = end_time - datetime.now()
+        remaining_secs = max(0, int(delta.total_seconds()))
+        return remaining_secs
 
 def role_required(*roles):
     def decorator(func):
@@ -189,7 +245,7 @@ class MealView(ModelView):
 class UserView(ModelView):
     column_display_pk = True
     column_hide_backrefs = False
-    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals')
+    column_list = ('id', 'email', 'password_hash', 'phone', 'role', 'mfa_key', 'mfa_enabled', 'uri', 'current_meals', 'past_meals', 'leftover_list')
 
     def is_accessible(self):
         if not current_user.is_authenticated or current_user.role != 'db_admin':

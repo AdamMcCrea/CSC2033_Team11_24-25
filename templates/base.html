@@ -11,6 +11,42 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% if current_user.is_authenticated and current_user.last_choice %}
+      <script>
+        // Set the starting time for the countdown (e.g., 10 seconds)
+        var countdownTime = {{ current_user.get_end_time() }} ;
+
+        // Function to start and display the countdown
+        function startTimer() {
+            var countdownElement = document.getElementById("timer");
+
+            // formats the remaining time
+            function formatTime(seconds) {
+              const days = Math.floor(seconds / (24 * 60 * 60));
+              seconds %= (24 * 60 * 60);
+              const hours = Math.floor(seconds / 3600);
+              seconds %= 3600;
+              const minutes = Math.floor(seconds / 60);
+              seconds %= 60;
+              return `${days} days, ${hours} hours, ${minutes} mins, ${seconds} seconds`;
+            }
+
+            var timer = setInterval(function() {
+                countdownElement.innerHTML = formatTime(countdownTime);
+                countdownTime--; // Decrease time by 1 second
+                if (countdownTime < 0) {
+                    clearInterval(timer); // Stop the timer when it reaches 0
+                    countdownElement.innerHTML = "Time's up!";
+                }
+            }, 1000);
+        };
+        // start timer when window loads
+        window.onload = function() {
+            startTimer(); // Start the timer when the page loads
+        };
+      </script>
+    {% endif %}
     <style>
       * {
         margin: 0;
@@ -449,6 +485,18 @@
         font-size: 0.9rem;
         color: #666;
       }
+      .alert-danger {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .alert-info {
+        background: #cce5ff;
+        color: #0c5460;
+      }
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+      }
     </style>
   </head>
   <body>
@@ -474,12 +522,21 @@
       <nav class="sidebar">
         <ul>
           <li>
-            <a href="home/index.html">
+            <a href="/">
               <span class="icon">🏠</span>
               <span class="text">Home Page</span>
             </a>
           </li>
+
           {% if current_user.is_authenticated %}
+          <li>
+            <a href = "{{ url_for('meals.leftover_list') }}">
+              <span class="icon">🥩</span>
+              <span class="text">Leftovers</span>
+
+            </a>
+
+          </li>
           <li>
             <a>
               <span class="icon">📖</span>
@@ -501,7 +558,7 @@
           <li>
             <a>
               <span class="icon">⚙</span>
-              <span class="text">Setting</span>
+              <span class="text">Settings</span>
             </a>
           </li>
           <li>
@@ -509,7 +566,6 @@
               class="nav-item nav-link"
               href="{{ url_for('accounts.logout') }}"
             >
-              Logout
               <span class="icon">🚪</span>
               <span class="text">Logout</span>
             </a>
@@ -521,12 +577,19 @@
               <span class="text">Login</span>
             </a>
           </li>
+
+          <li>
+            <a href="{{ url_for('accounts.registration') }}">
+              <span class="icon">👋</span>
+              <span class="text">Registration</span>
+            </a>
+          </li>
           {% endif %}
         </ul>
-        {% if current_user.is_authenticated %}
+        {% if current_user.is_authenticated and current_user.last_choice %}
         <div class="sidebar-footer">
           <p>Time until next meal:</p>
-          <p>6 days 23 hours left</p>
+          <p id="timer">Loading...</p>
         </div>
         {% endif %}
       </nav>

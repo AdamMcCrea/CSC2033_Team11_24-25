@@ -114,6 +114,9 @@
   <body>
     <div class="login-container">
       <form method="POST">
+        {% if form %}
+          {{ form.hidden_tag() }}
+        {% endif %}
         <div>
           {% with messages = get_flashed_messages(with_categories=true) %} {%
           for category, message in messages %}
@@ -152,6 +155,11 @@
           placeholder="Please enter your PIN code") }}
         </div>
 
+        <div class="form-group">
+          {{ form.request_pin(class="btn btn-info btn-block mt-2", id='sendEmailBtn') }}
+
+        </div>
+
         <div class="form-check mt-3">
           <input type="checkbox" class="form-check-input" id="agreeTerms" />
           <label for="agreeTerms" class="form-check-label">
@@ -180,24 +188,36 @@
       </div>
     </div>
 
+
+
     <script>
       const emailInput = document.getElementById('email');
       const passwordInput = document.getElementById('password');
       const pinInput = document.getElementById('pin');
       const agreeCheckbox = document.getElementById('agreeTerms');
       const loginBtn = document.getElementById('loginBtn');
+      const sendEmailBtn = document.getElementById('sendEmailBtn')
       loginBtn.disabled = true;
+      sendEmailBtn.disabled = true;
 
       emailInput.addEventListener('input', validateForm);
       passwordInput.addEventListener('input', validateForm);
       pinInput.addEventListener('input', validateForm);
       agreeCheckbox.addEventListener('change', validateForm);
 
-      function validateForm() {
+      function validateForm(){
         const email = emailInput.value.trim();
         const password = passwordInput.value.trim();
         const pin = pinInput.value.trim();
         const agreed = agreeCheckbox.checked;
+
+        if (email !== '') {
+          sendEmailBtn.disabled = false;
+          sendEmailBtn.classList.add('enabled');
+        } else {
+          sendEmailBtn.disabled = true;
+          sendEmailBtn.classList.remove('enabled');
+        }
 
         if (email !== '' && password !== '' && pin !== '' && agreed) {
           loginBtn.disabled = false;
@@ -207,6 +227,7 @@
           loginBtn.classList.remove('enabled');
         }
       }
+
     </script>
   </body>
 </html>

@@ -27,7 +27,25 @@
       }
 
 </style>
+{% with messages = get_flashed_messages(with_categories=true) %} {%
+          for category, message in messages %}
 
+          <div
+            style="text-align: left"
+            class="alert alert-{{ category }} mt-3 alert-dismissible"
+            role="alert"
+          >
+            {{ message }}
+            <button
+              type="button"
+              class="btn-close"
+              onclick="this.parentElement.remove()"
+            >
+              &times;
+            </button>
+          </div>
+
+{% endfor %} {% endwith %}
 <h1>Leftovers</h1>
 
 <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -36,6 +54,7 @@
 
 {% if form %}
     <form method="POST">
+        {{ form.hidden_tag() }}
         <div class="form-group">
               {{ form.item.label}} {{ form.item(class="form-control",
               placeholder="Enter an ingredient you have at home") }}
@@ -47,10 +66,12 @@
 {% endif %}
 <div>
     {% for item in leftover_list %}
-        <div class="ingredient">
-            <span class="ingredient-name">{{ item }}</span>
-            <a href = "{{url_for('meals.remove_leftover', leftover = item)}}" class="leftover-remove"> Remove</a>
-        </div>
+        {% if item %}
+            <div class="ingredient">
+                <span class="ingredient-name">{{ item }}</span>
+                <a href = "{{url_for('meals.remove_leftover', leftover = item)}}" class="leftover-remove"> Remove</a>
+            </div>
+        {% endif %}
     {% endfor %}
 
 </div>

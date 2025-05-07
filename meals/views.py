@@ -1,4 +1,6 @@
 from flask import Blueprint, flash, render_template, url_for
+from werkzeug.utils import redirect
+
 from config import Meal, db, User
 from flask_login import current_user, login_user, login_required
 from meals.forms import MealForm, AddLeftoverForm
@@ -43,15 +45,17 @@ def showPreviousMeals():
 @meals_bp.route("/leftovers", methods=['GET', 'POST'])
 def leftover_list():
 
-    if not current_user.leftover_list:
+    if not current_user.get_leftover_list():
         leftover_list = generate_leftover_list()
 
     else:
         leftover_list = current_user.leftover_list
+        leftover_list = leftover_list.split(", ")
+
 
     return render_template("meals/leftovers.html", leftover_list=leftover_list)
 
-@meals_bp.route("/remove_leftover/<string:leftover>", methods=['POST'])
+@meals_bp.route("/remove_leftover/<string:leftover>", methods=['GET'])
 def remove_leftover(leftover):
 
     leftover_list = current_user.leftover_list.split(", ")
@@ -60,7 +64,7 @@ def remove_leftover(leftover):
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
 
-    return url_for("meals.leftover_list")
+    return redirect(url_for("meals.leftover_list"))
 
 
 @meals_bp.route("/add_leftover", methods=['GET', 'POST'])
@@ -70,7 +74,10 @@ def add_leftover():
     leftover_list = current_user.leftover_list.split(", ")
 
     if add_form.validate_on_submit():
-        leftover_list.append(add_form.item.data)
+        if add_form.item.data in leftover_list:
+            flash("Leftover is already stored", category="danger")
+        else:
+            leftover_list.append(add_form.item.data)
 
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
