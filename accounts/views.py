@@ -20,6 +20,7 @@ from flask_login import current_user, login_user, login_required, logout_user
 from flask_wtf import form
 from markupsafe import Markup
 
+from meals.windows_and_overlays import unexpanded_meal_window
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
@@ -233,5 +234,17 @@ def terms():
 @accounts_bp.route('/setup_mfa')
 def setup_mfa():
     return render_template('accounts/setup_mfa.html')
+
+@accounts_bp.route("/account", methods=['GET', 'POST'])
+def account():
+
+    previous_meals = current_user.past_meals
+    for meal in previous_meals:
+        flash(meal.name)
+
+    window = unexpanded_meal_window()
+
+    return render_template("accounts/account",
+                           unexpanded_render_all = window.acc_page_render_all())
 
 
