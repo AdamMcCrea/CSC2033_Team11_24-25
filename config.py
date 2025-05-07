@@ -109,6 +109,11 @@ past_meals_association = db.Table('past_meals_association', db.metadata,
     db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
 )
 
+all_reviews_association = db.Table('all_reviews_association', db.metadata,
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True),
+    db.Column('review_id', db.Integer, db.ForeignKey('reviews.id'), primary_key=True),
+)
+
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
 
@@ -130,6 +135,8 @@ class Meal(db.Model, UserMixin):
 
     preference = db.Column(db.Enum(meal_preferences), nullable=False)
     type = db.Column(db.Enum(meal_types), nullable=False)
+
+    all_reviews = db.relationship('Review', secondary=all_reviews_association)
 
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
@@ -215,6 +222,19 @@ class User(db.Model, UserMixin):
         delta = end_time - datetime.now()
         remaining_secs = max(0, int(delta.total_seconds()))
         return remaining_secs
+
+
+class Review(db.Model, UserMixin):
+    __tablename__ ="reviews"
+
+    id = db.Column(db.Integer, primary_key=True)
+    target_meal = db.Column(db.String(100), nullable = False)
+    body = db.Column(db.String(1000), nullable=True)
+
+    def __init__(self, target_meal, body):
+        self.target_meal = target_meal
+        self.body = body
+
 
 def role_required(*roles):
     def decorator(func):
