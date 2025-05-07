@@ -73,3 +73,9 @@ def add_leftover():
     db.session.commit()
 
     return render_template("meals/leftovers.html", leftover_list=leftover_list, form=add_form)
+
+@meals_bp.route("/map", methods=["GET"])
+def map():
+
+    return render_template("meals/map.html")
+
