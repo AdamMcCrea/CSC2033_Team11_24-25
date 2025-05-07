@@ -91,10 +91,11 @@ def test_preference_change(app, client, init_database):
         with app.test_request_context():
             login_user(valid_user)
 
-            response = client.post("/account/change_preference", data={"preference": meal_preferences.HIGHPROTEIN.value}
+            response = client.post("/account/change_preference", data={"preference": meal_preferences.HIGHPROTEIN.name, "submit": "Submit"}
                                    , follow_redirects=True)
+
 
             assert b"Preference updated" in response.data
 
-            assert current_user.preference == meal_preferences.HIGHPROTEIN
+            assert current_user.preference == meal_preferences.HIGHPROTEIN.name
 
