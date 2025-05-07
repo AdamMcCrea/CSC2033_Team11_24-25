@@ -215,6 +215,9 @@ class User(db.Model, UserMixin):
     def get_leftover_list(self):
         return self.leftover_list
 
+    def get_shopping_list(self):
+        return self.shopping_list
+
     def get_end_time(self):
         """returns the time when users must make new meal choices"""
         stored_date = self.last_choice

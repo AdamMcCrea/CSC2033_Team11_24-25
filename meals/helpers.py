@@ -46,5 +46,7 @@ def generate_shopping_list():
             if i not in shopping_list and not "":
                 shopping_list.append(i)
 
+    return shopping_list
+
 
 

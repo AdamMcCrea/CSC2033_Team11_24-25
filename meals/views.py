@@ -100,7 +100,7 @@ def add_review():
 
 @meals_bp.route("/shopping_list", methods=['GET', 'POST'])
 def shopping_list():
-    if not current_user.get_leftover_list():
+    if not current_user.get_shopping_list():
         shopping_list = generate_shopping_list()
 
     else:
