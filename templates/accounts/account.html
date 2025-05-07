@@ -1,9 +1,13 @@
 {% extends "base.html" %} {% block content %}
 
-<h1>Selected Meals</h1>
+<h1>Account</h1>
 
 <div>
-    <div class ="meal">
+    <div class ="account_info">
+        <p>email: {{current_user.email}}</p>
+        <p>phone: {{current_user.phone}}</p>
+
+
     </div>
     {% if unexpanded_render_all %}
     <div>{{ unexpanded_render_all }}</div>

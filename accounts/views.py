@@ -247,4 +247,7 @@ def account():
     return render_template("accounts/account",
                            unexpanded_render_all = window.acc_page_render_all())
 
+@accounts_bp.route("/account", methods=['GET', 'POST'])
+def change_preferences():
+
 
