@@ -1,7 +1,7 @@
 from flask import Blueprint, flash, render_template, url_for
 from werkzeug.utils import redirect
 
-from config import Meal, db, User
+from config import Meal, db, User, Review
 from flask_login import current_user, login_user, login_required
 from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm
 from sqlalchemy import desc
@@ -95,5 +95,18 @@ def add_leftover():
 def add_review():
 
     add_form = AddMealReviewForm()
+    all_meals = Meal.query.order_by(desc('id')).all()
+
+    for meal in all_meals:
+        if add_form.meal.data == meal.name:
+            if add_form.validate_on_submit():
+                new_review = Review(target_meal=add_form.meal.data, body=add_form.body.data)
+
+                meal.all_reviews.add(new_review)
+
+                db.add(new_review)
+                db.commit()
+        else:
+            flash("Selected meal does not exist", category="danger")
 
     return render_template("meals/reviews.html", form=add_form)
