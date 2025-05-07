@@ -510,11 +510,13 @@
       </div>
       <div class="right-group">
         {% if current_user.is_authenticated %}
-        <p class="user-text">Hello, {{ current_user.username }}</p>
-        <button class="cart-button">
-          <i class="fa-solid fa-shopping-cart"></i>
-          Shopping List
-        </button>
+        <p class="user-text">Hello, {{ current_user.email }}</p>
+        <a href="{{url_for('meals.shopping_list')}}">
+          <button class="cart-button">
+            <i class="fa-solid fa-shopping-cart"></i>
+            Shopping List
+          </button>
+        </a>
         {% endif %}
       </div>
     </header>
