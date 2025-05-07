@@ -1,7 +1,9 @@
 from flask import Blueprint, flash, render_template, url_for
+from flask_mail import Message
+from unicodedata import category
 from werkzeug.utils import redirect
 
-from config import Meal, db, User, Review
+from config import Meal, db, User, Review, mail
 from flask_login import current_user, login_user, login_required
 from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, AddIngredientForm
 from sqlalchemy import desc
@@ -137,6 +139,24 @@ def remove_ingredient(ingredient):
     db.session.commit()
 
     flash("Ingredient Removed", category="success")
+
+    return redirect(url_for("meals.shopping_list"))
+
+@meals_bp.route("/send_email_ingredients", methods=['GET', 'POST'])
+def send_email_ingredients():
+
+    shopping_list = current_user.shopping_list.split(", ")
+    shopping_list.remove("")
+
+    if len(shopping_list) > 0:
+        msg = Message("Your Shopping List", recipients=[current_user.email])
+
+        msg.html = render_template("meals/shopping_list_email.html", shopping_list=shopping_list)
+        mail.send(msg)
+
+        flash("email sent, check your spam folder", category="info")
+    else:
+        flash("No ingredients in shopping list", category="danger")
 
     return redirect(url_for("meals.shopping_list"))
 
