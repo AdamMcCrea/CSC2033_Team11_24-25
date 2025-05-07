@@ -181,6 +181,7 @@ class User(db.Model, UserMixin):
     preference = db.Column(db.Enum(meal_preferences), nullable = False)
 
     leftover_list = db.Column(db.String(1000), nullable=True)
+    shopping_list = db.Column(db.string(1000), nullable=True)
 
     past_meals = db.relationship('Meal', secondary=past_meals_association, backref='past_users')
 
