@@ -24,7 +24,7 @@ from meals.windows_and_overlays import unexpanded_meal_window
 
 accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
-from accounts.forms import LoginForm, RegistrationForm
+from accounts.forms import LoginForm, RegistrationForm, ChangePreferenceForm
 from config import mail, User, limiter, db
 from config import mail, User, db, limiter
 from accounts.helpers import generate_otp
@@ -238,13 +238,28 @@ def setup_mfa():
 @accounts_bp.route("/account", methods=['GET', 'POST'])
 def account():
 
-    previous_meals = current_user.past_meals
-    for meal in previous_meals:
-        flash(meal.name)
+    window = unexpanded_meal_window()
+
+    return render_template("accounts/account.html",
+                           unexpanded_render_all = window.acc_page_render_all())
+
+@accounts_bp.route("/account/change_preference", methods=['GET', 'POST'])
+def change_preference():
+    form = ChangePreferenceForm()
 
     window = unexpanded_meal_window()
 
-    return render_template("accounts/account",
-                           unexpanded_render_all = window.acc_page_render_all())
+    if form.validate_on_submit():
+        new_preference = form.preference.data
 
+        current_user.preference = new_preference
+        db.session.commit()
+        flash("Preference updated", category="success")
+
+        return redirect(url_for("accounts.account"))
+
+    else:
+        print(form.errors)
+
+    return render_template("accounts/account.html",  unexpanded_render_all = window.acc_page_render_all(), form=form)
 

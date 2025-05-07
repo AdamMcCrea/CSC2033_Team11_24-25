@@ -1,4 +1,5 @@
 import enum
+from random import choices
 
 from flask_wtf import FlaskForm, RecaptchaField
 from wtforms import StringField, PasswordField, SubmitField
@@ -39,4 +40,9 @@ class RegistrationForm(FlaskForm):
     password = PasswordField(validators=[DataRequired()])
     confirm_password = PasswordField(validators=[DataRequired(),
                                                  EqualTo('password', message='Both passwords must be equal!')])
+    submit = SubmitField()
+
+class ChangePreferenceForm(FlaskForm):
+    preference = SelectField("Preference", choices=[(m.name, m.value) for m in meal_preferences])
+
     submit = SubmitField()
