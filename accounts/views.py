@@ -26,13 +26,10 @@ accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
 from accounts.forms import LoginForm, RegistrationForm
 from config import mail, User, limiter, db
-from accounts.helpers import generate_otp
 from config import mail, User, db, limiter
 from accounts.helpers import generate_otp
 from security.security_logger import log_user_login, log_user_registration, log_invalid_login_attempt, log_unauthorized_access
 
-
-accounts_bp = Blueprint('accounts', __name__, template_folder='templates')
 
 @accounts_bp.route("/login", methods=['GET', 'POST'])
 @limiter.limit("20 per minute", error_message="Too many requests")
@@ -55,9 +52,8 @@ def login():
     #initialising form and querying user from DB which has the same email as the one entered
     form = LoginForm()
 
-
     if form.validate_on_submit():
-        print("form validated")
+
         user = User.query.filter_by(email=form.email.data).first()
 
         # if user was referred from mfa setup page, doesn't make user go there again
@@ -147,6 +143,9 @@ def login():
     elif request.method == 'POST':
         flash("Please complete the RECAPTCHA test", category="danger")
 
+    else:
+        print(f"Form Errors: {form.errors}")
+
     return render_template("accounts/login.html", form=form)
 
 @accounts_bp.route("/logout")
@@ -211,10 +210,8 @@ def strong_password(password):
         return False
     return True
 
-
 def send_email_mfa(email, otp):
     """sends an email pin"""
-    print("email sending")
     try:
         if email is not None:
 
@@ -224,14 +221,11 @@ def send_email_mfa(email, otp):
             mail.send(msg)
 
             flash("email sent, check your spam folder", category="info")
-
-            return jsonify({"message": "MFA email sent successfully."}), 200
         else:
             flash("No email is entered")
 
     except Exception as e:
-        return f"Error: {e}"
-
+        print( f"Error: {e}")
 
 @accounts_bp.route("/terms")
 def terms():

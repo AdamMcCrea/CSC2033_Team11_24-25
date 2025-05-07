@@ -1,8 +1,11 @@
 import random
 from datetime import timedelta
 
-from flask import session
+from flask import session, flash, jsonify
 from flask_login import current_user
+from flask_mail import Message
+
+
 
 
 def generate_otp():
@@ -14,4 +17,6 @@ def generate_otp():
 def verify_mfa(otp_entered):
     """verifies MFA pin"""
     return otp_entered == session.get('otp')
+
+
 

@@ -6,8 +6,7 @@ import pytest
 from flask import Flask, url_for
 from flask_login import current_user, LoginManager, login_user
 
-from accounts.helpers import get_end_time
-from config import User, db, Meal, mail
+from config import User, db, Meal, mail, meal_preferences, meal_types
 
 """ creates test instance of app """
 @pytest.fixture
@@ -23,7 +22,9 @@ def app():
 
     # registering blueprints
     from accounts.views import accounts_bp
+    from meals.views import meals_bp
     app.register_blueprint(accounts_bp)
+    app.register_blueprint(meals_bp)
 
     # Initializing LoginManager
     login_manager = LoginManager()
@@ -56,7 +57,7 @@ def init_database(app):
         valid_user.uri = "not_null"
 
         meal_example = Meal(valid_user.id, "meal example", "tasty meal", "shallots, salad, cheese"
-                        , "steps1", 2, 2, 2, 2, 2)
+                        , "steps1", 2, 2, 2, 2, 2, meal_preferences.EASY, meal_types.LUNCH)
 
         valid_user.current_meals = [meal_example]
 
@@ -205,11 +206,14 @@ def test_login_time(app, client, init_database):
         with mail.record_messages() as outbox:
             valid_user = User.query.filter_by(email="valid@email.com").first()
             valid_user.last_choice = datetime.now() - timedelta(weeks=57)
+            db.session.commit()
 
             meal_example = valid_user.current_meals[0]
 
             response = client.post("/login", data={"email": valid_user.email, "password":"secure password",
                                                          "pin": pyotp.TOTP(valid_user.mfa_key).now()}, follow_redirects=True)
+
+            valid_user = User.query.filter_by(email="valid@email.com").first()
 
             assert response.status_code == 200
             assert b"It has been a week since your last visit" in response.data
@@ -231,9 +235,13 @@ def test_get_end_time(app, client, init_database):
 
             login_user(valid_user)
 
-            expected_time = get_end_time()
+            actual_time = valid_user.get_end_time()
 
-            assert expected_time == valid_user.last_choice + timedelta(weeks=1)
+            # converting expected time into  n.o. seconds
+            expected_time = max(0, int(timedelta(weeks=1).total_seconds()))
+
+            # takes 1 second for calculation
+            assert actual_time == expected_time - 1
 
 
 

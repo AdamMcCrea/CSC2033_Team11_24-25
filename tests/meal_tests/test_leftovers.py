@@ -141,7 +141,7 @@ def test_remove_leftover(app, init_database, client):
             login_user(valid_user)
             generate_leftover_list()
 
-            response = client.post(f"/remove_leftover/shallots", follow_redirects=True)
+            response = client.get(f"/remove_leftover/shallots", follow_redirects=True)
 
             assert response.status_code == 200
 

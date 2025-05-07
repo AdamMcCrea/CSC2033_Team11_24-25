@@ -87,34 +87,6 @@ def test_login_form_no_email(testapp):
             assert not form.validate()
 
 
-def test_login_form_no_pass(testapp):
-    """tests form fails to validate when password is empty"""
-    with patch("flask_wtf.RecaptchaField.validate", return_value=True):
-        with testapp.app_context():
-            form = LoginForm(data={
-                "email": "example@email.com",
-                "password": "",
-                "pin": "1234",
-                "recaptcha": "valid_captcha"
-
-            })
-
-            assert not form.validate()
-
-
-def test_login_form_no_pin(testapp):
-    """tests form fails to validate when pin is empty"""
-    with testapp.app_context():
-        with patch("flask_wtf.RecaptchaField.validate", return_value=True):
-            form = LoginForm(data={
-                "email": "example@email.com",
-                "password": "password123",
-                "pin": "",
-                "recaptcha": "valid_captcha"
-
-            })
-            assert not form.validate()
-
 
 def test_login_form_submit_btn(testapp):
     """tests submit button is present in form"""

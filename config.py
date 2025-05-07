@@ -97,6 +97,18 @@ class meal_types(enum.Enum):
     LUNCH = "Lunch"
     DINNER = "Dinner"
 
+# Association table for current meals
+current_meals_association = db.Table('current_meals_association', db.metadata,
+    db.Column('user_id', db.Integer, db.ForeignKey('users.id'), primary_key=True),
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
+)
+
+# Association table for past meals
+past_meals_association = db.Table('past_meals_association', db.metadata,
+    db.Column('user_id', db.Integer, db.ForeignKey('users.id'), primary_key=True),
+    db.Column('meal_id', db.Integer, db.ForeignKey('meals.id'), primary_key=True)
+)
+
 class Meal(db.Model, UserMixin):
     __tablename__ = 'meals'
 
@@ -118,7 +130,6 @@ class Meal(db.Model, UserMixin):
 
     preference = db.Column(db.Enum(meal_preferences), nullable=False)
     type = db.Column(db.Enum(meal_types), nullable=False)
-    user = db.relationship('User', back_populates='current_meals')
 
 
     def __init__(self, userid, name, description, ingredients, cook_steps, kcal, kJ, fat,
@@ -164,9 +175,9 @@ class User(db.Model, UserMixin):
 
     leftover_list = db.Column(db.String(1000), nullable=True)
 
-    past_meals = db.relationship('Meal', overlaps="current_meals")
+    past_meals = db.relationship('Meal', secondary=past_meals_association, backref='past_users')
 
-    current_meals = db.relationship('Meal', back_populates='user', overlaps="past_meals")
+    current_meals = db.relationship('Meal', secondary=current_meals_association, backref='current_users')
 
 
     def __init__(self, email, phone, role, preference, password):
