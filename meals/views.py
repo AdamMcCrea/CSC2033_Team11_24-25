@@ -3,7 +3,7 @@ from werkzeug.utils import redirect
 
 from config import Meal, db, User, Review
 from flask_login import current_user, login_user, login_required
-from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm
+from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, AddIngredientForm
 from sqlalchemy import desc
 
 from meals.helpers import generate_leftover_list, generate_shopping_list
@@ -109,4 +109,20 @@ def shopping_list():
 
 
     return render_template("meals/shopping_list.html", shopping_list=shopping_list)
+
+@meals_bp.route("/add_ingredient", methods=['GET', 'POST'])
+def add_ingredient():
+    add_form = AddIngredientForm()
+    shopping_list = current_user.shopping_list.split(", ")
+
+    if add_form.validate_on_submit():
+        if add_form.item.data in shopping_list:
+            flash("Ingredient is already stored", category="danger")
+        else:
+            shopping_list.append(add_form.item.data)
+
+    current_user.shopping_list = ", ".join(shopping_list)
+    db.session.commit()
+
+    return render_template("meals/shopping_list.html", shopping_list=shopping_list, form=add_form)
 
