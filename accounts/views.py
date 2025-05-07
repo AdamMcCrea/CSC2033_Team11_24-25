@@ -8,7 +8,6 @@ from flask import request, session, flash, Blueprint, render_template, jsonify, 
 from flask_login import current_user, login_user, login_required, logout_user
 
 from markupsafe import Markup
-from socks import method
 
 from config import limiter, User, db
 
