@@ -1,53 +1,159 @@
 {% extends "base.html" %} {% block content %}
+<style>
+  .page-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+  }
 
-{% with messages = get_flashed_messages(with_categories=true) %} {%
-          for category, message in messages %}
+  .add-button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+  }
 
-          <div
-            style="text-align: left"
-            class="alert alert-{{ category }} mt-3 alert-dismissible"
-            role="alert"
-          >
-            {{ message }}
-            <button
-              type="button"
-              class="btn-close"
-              onclick="this.parentElement.remove()"
-            >
-              &times;
-            </button>
-          </div>
+  .add-button:hover {
+    background-color: #0056b3;
+  }
 
-{% endfor %} {% endwith %}
+  form {
+    margin-top: 30px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: left;
+  }
 
-<h1>Shopping List</h1>
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
 
-<div style="display: flex; justify-content: space-between; align-items: center;">
-  <a href="{{url_for('meals.add_ingredient')}}" class="add-button">Add</a>
-</div>
+  .form-group input[type="text"],
+  .form-group textarea,
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    margin-bottom: 15px;
+  }
 
-{% if form %}
-    <form method="POST">
-        {{ form.hidden_tag() }}
-        <div class="form-group">
-              {{ form.item.label}} {{ form.item(class="form-control",
-              placeholder="Enter an ingredient") }}
-        </div>
+  .btn-success {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
 
-        <div>{{ form.submit(class="btn btn-success") }}</div>
+  .btn-success:hover {
+    background-color: #218838;
+  }
 
-    </form>
-{% endif %}
+  .ingredient {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f9fa;
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+  }
 
-<div>
-    {% for item in shopping_list %}
-        {% if item %}
-            <div class="ingredient">
-                <span class="ingredient-name">{{ item }}</span>
-                <a href = "{{url_for('meals.remove_leftover', leftover = item)}}" class="leftover-remove"> Remove</a>
-            </div>
-        {% endif %}
+  .ingredient-name {
+    font-weight: bold;
+  }
+
+  .leftover-remove {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .leftover-remove:hover {
+    text-decoration: underline;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+      .alert {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .alert-dismissible .btn-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: #000;
+    opacity: 0.6;
+    cursor: pointer;
+  }
+
+  .alert-dismissible .btn-close:hover {
+    opacity: 1;
+  }
+</style>
+
+<div class="page-container">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible mt-3" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
+      </div>
     {% endfor %}
+  {% endwith %}
+
+  <h1>Shopping List</h1>
+
+  <div>
+    <a href="{{ url_for('meals.add_ingredient') }}" class="add-button">Add Ingredient</a>
+  </div>
+
+  {% if form %}
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        {{ form.item.label }}<br>
+        {{ form.item(class="form-control", placeholder="Enter an ingredient") }}
+      </div>
+      <div>
+        {{ form.submit(class="btn btn-success") }}
+      </div>
+    </form>
+  {% endif %}
+
+  <div>
+    {% for item in shopping_list %}
+      {% if item %}
+        <div class="ingredient">
+          <span class="ingredient-name">{{ item }}</span>
+          <a href="{{ url_for('meals.remove_leftover', leftover=item) }}" class="leftover-remove">Remove</a>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
 
 </div>
 
