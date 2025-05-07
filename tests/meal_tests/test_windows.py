@@ -6,10 +6,10 @@ from bs4 import BeautifulSoup
 from flask import Flask, url_for
 from flask_login import LoginManager, login_user, current_user
 
-from config import User, db, Meal
+from config import User, db, Meal, meal_preferences, meal_types
 from meals.windows_and_overlays import unexpanded_meal_window
 
-valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user")
+valid_user = User(email="valid@email.com", phone="07456832759", password="secure password", role="end_user", preference=meal_preferences.EASY)
 
 @pytest.fixture
 def app():
@@ -59,31 +59,16 @@ def init_database(app):
         valid_user.uri = "not_null"
 
         # creating 2 test meals with no video
-        meal_one = Meal()
-        meal_one.name = "Example Meal"
-        meal_one.description = "Very tasty meal"
-        meal_one.image = "images/placeholder.jpg"
-        meal_one.video = None
-        meal_one.ingredients = ["Salt", "Pickle"]
-        meal_one.type = "Dinner"
-        meal_one.kJ = 55
-        meal_one.kcal = 404
-        meal_one.carbohydrates = 3
-        meal_one.fat = 43
-        meal_one.protein = 656
+        meal_one = Meal(valid_user.id, name="Example Meal", description="Very tasty meal", ingredients="Salt, Pickle",
+                        cook_steps="steps1", kcal=404, kJ=55, fat=43, carbohydrates=3, protein=656,
+                        preference=meal_preferences.EASY, type=meal_types.LUNCH)
 
-        meal_two = Meal()
-        meal_two.name = "Other Example Meal"
-        meal_two.description = "Incredibly tasty meal"
-        meal_two.image = "images/placeholder.jpg"
-        meal_two.video = None
-        meal_two.ingredients = ["Salt", "Jam"]
-        meal_two.type = "Breakfast"
-        meal_two.kJ = 41
-        meal_two.kcal = 563
-        meal_two.carbohydrates = 9
-        meal_two.fat = 434
-        meal_two.protein = 500
+        meal_two = Meal(valid_user.id, name="Other Example Meal", description="Incredibly tasty meal", ingredients="Salt, Jam",
+                        cook_steps="steps2", kcal=563, kJ=41, fat=434, carbohydrates=9, protein=500,
+                        preference=meal_preferences.EASY, type=meal_types.LUNCH)
+
+        meal_one.image = "/static/images/placeholder.jpg"
+        meal_two.image = "/static/images/placeholder.jpg"
 
         valid_user.meals = [meal_one, meal_two]
 
@@ -127,12 +112,12 @@ def test_account_page_render(app, client, init_database):
                 assert h2
                 assert h2.a.text.strip() == "Example Meal"
 
-                img = window_one.find("img")
+                img = window_two.find("img")
                 assert img["src"] == "/static/images/placeholder.jpg"
                 assert img["alt"] == "meal image"
 
                 h3 = window_one.find("h3")
-                assert h3.text == "calories: 404 | Dinner"
+                assert h3.text == "calories: 404.0 | Lunch"
 
                 p = window_one.find("p")
                 assert p.text.strip() == "Very tasty meal"
@@ -151,7 +136,7 @@ def test_account_page_render(app, client, init_database):
                 assert img["alt"] == "meal image"
 
                 h3 = window_two.find("h3")
-                assert h3.text == "calories: 563 | Breakfast"
+                assert h3.text == "calories: 563.0 | Lunch"
 
                 p = window_two.find("p")
                 assert p.text.strip() == "Incredibly tasty meal"
@@ -191,7 +176,7 @@ def test_meal_page_render(app, client, init_database):
             assert img["alt"] == "meal image"
 
             h3 = window_one.find("h3")
-            assert h3.text == "calories: 404 | Dinner"
+            assert h3.text == "calories: 404.0 | Lunch"
 
             p = window_one.find("p")
             assert p.text.strip() == "Very tasty meal"
@@ -207,7 +192,7 @@ def test_meal_page_render(app, client, init_database):
             assert img["alt"] == "meal image"
 
             h3 = window_two.find("h3")
-            assert h3.text == "calories: 563 | Breakfast"
+            assert h3.text == "calories: 563.0 | Lunch"
 
             p = window_two.find("p")
             assert p.text.strip() == "Incredibly tasty meal"
