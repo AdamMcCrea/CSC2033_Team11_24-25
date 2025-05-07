@@ -7,6 +7,7 @@ from meals.forms import MealForm, AddLeftoverForm
 from sqlalchemy import desc
 
 from meals.helpers import generate_leftover_list
+from meals.windows_and_overlays import unexpanded_meal_window
 
 meals_bp = Blueprint('meals', __name__, template_folder='templates')
 
@@ -34,14 +35,16 @@ def shopping_list():
 
 
 
-@meals_bp.route("/previousMeals", methods=['GET', 'POST'])
+@meals_bp.route("/previous_meals", methods=['GET', 'POST'])
 def showPreviousMeals():
 
     previous_meals = current_user.past_meals
     for meal in previous_meals:
         flash(meal.name)
 
-    return render_template("meals/previousMeals.html", unexpanded_render_all = unexpanded_meal_window.acc_page_render_all(), past_meals = previous_meals)
+    window = unexpanded_meal_window()
+
+    return render_template("meals/previousMeals.html", unexpanded_render_all = window.acc_page_render_all(), meals = previous_meals)
 
 
 @meals_bp.route("/leftovers", methods=['GET', 'POST'])

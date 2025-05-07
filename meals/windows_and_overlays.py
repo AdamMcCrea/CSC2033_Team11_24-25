@@ -16,6 +16,8 @@ class unexpanded_meal_window:
         where ** is either 'account' or 'meal_page' depending on where the window is needed
     """
 
+
+
     def _render(self, meal, deleteable):
         """returns the code to add the unexpanded window to the current page, if the window is deleteable,
         i.e. on a page where a user can remove it from their meal list, shows a delete link"""
@@ -52,10 +54,10 @@ class unexpanded_meal_window:
     def acc_page_render_all(self):
         """returns the HTML code to add unexpanded windows for all user selected meals to the page"""
         all_windows = ""
-        for meal in current_user.meals:
+        for meal in current_user.current_meals:
             all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=True)
 
-        return all_windows, 200
+        return all_windows
 
     def meal_page_render_all(self):
         """returns the HTML code to add unexpanded windows for all meals to the page"""

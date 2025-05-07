@@ -6,7 +6,11 @@
     <div class ="meal">
         {{ meals.showPreviousMeals }}
     </div>
-    <div>{{ unexpanded_meal_window.acc_page_render_all() }}</div>
+    {% if unexpanded_render_all %}
+    <div>{{ unexpanded_render_all }}</div>
+    {% else %}
+    <h3>No Meals Selected</h3>
+    {% endif %}
 </div>
 
 {% endblock %}
