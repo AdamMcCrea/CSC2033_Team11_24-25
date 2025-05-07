@@ -1,0 +1,48 @@
+{% extends "base.html" %} {% block content %}
+
+{% with messages = get_flashed_messages(with_categories=true) %} {%
+          for category, message in messages %}
+
+          <div
+            style="text-align: left"
+            class="alert alert-{{ category }} mt-3 alert-dismissible"
+            role="alert"
+          >
+            {{ message }}
+            <button
+              type="button"
+              class="btn-close"
+              onclick="this.parentElement.remove()"
+            >
+              &times;
+            </button>
+          </div>
+
+{% endfor %} {% endwith %}
+
+<h1>Leave a review</h1>
+<h2>Review a meal we provide</h2>
+
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <a href="{{url_for('meals.add_review)}}" class="add-button">Leave Review</a>
+</div>
+
+{% if form %}
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.meal.label}} {{ form.meal(class="form-control",
+            placeholder="Enter the meal name") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.body.label}} {{ form.body(class="form-control",
+            placeholder="Enter your review of the meal}}
+        </div>
+
+        <div>{{ form.submit(class="btn btn-success") }}</div>
+
+    </form>
+{% endif %)
+
+{% endblock %}
