@@ -3,7 +3,7 @@ from werkzeug.utils import redirect
 
 from config import Meal, db, User
 from flask_login import current_user, login_user, login_required
-from meals.forms import MealForm, AddLeftoverForm
+from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm
 from sqlalchemy import desc
 
 from meals.helpers import generate_leftover_list
@@ -89,3 +89,11 @@ def add_leftover():
     db.session.commit()
 
     return render_template("meals/leftovers.html", leftover_list=leftover_list, form=add_form)
+
+
+@meals_bp.route("/add_review", methods=['GET', 'POST'])
+def add_review():
+
+    add_form = AddMealReviewForm()
+
+    return render_template("meals/reviews.html", form=add_form)
