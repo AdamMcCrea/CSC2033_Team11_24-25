@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+
+  /* List container styling */
+  ul {
+    list-style-type: none;  /* Remove default bullet points */
+    padding: 0;  /* Remove padding */
+    margin: 0;  /* Remove margin */
+    max-width: 500px;  /* Limit width */
+    margin: 20px auto;  /* Center the list horizontally */
+    background-color: #f9f9f9;  /* Light background color */
+    border-radius: 8px;  /* Rounded corners */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);  /* Subtle shadow */
+  }
+
+  /* List item styling */
+  li {
+    padding: 10px 15px;  /* Add padding for each list item */
+    border-bottom: 1px solid #ddd;  /* Add subtle separator between items */
+    font-size: 16px;  /* Slightly larger font size */
+    color: #333;  /* Dark text color */
+    display: flex;  /* Flexbox for aligning content */
+    justify-content: space-between;  /* Space between item and action */
+    align-items: center;  /* Center content vertically */
+  }
+
+</style>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+  <ul>
+    {% for item in shopping_list %}
+      <li> {{item}} </li>
+    {% endfor %}
+  </ul>
+
+
+</body>
+</html>

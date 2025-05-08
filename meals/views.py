@@ -1,15 +1,20 @@
 from datetime import datetime
 
 from flask import Blueprint, flash, render_template, url_for
+
+from flask_mail import Message
+
 from unicodedata import category
 from werkzeug.utils import redirect
 
-from config import Meal, db, User, Review
+from config import Meal, db, User, Review, mail
 from flask_login import current_user, login_user, login_required
-from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, SearchMealsForm
+
+from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, AddIngredientForm, SearchMealsForm
+
 from sqlalchemy import desc
 
-from meals.helpers import generate_leftover_list
+from meals.helpers import generate_leftover_list, generate_shopping_list
 from meals.windows_and_overlays import unexpanded_meal_window
 
 meals_bp = Blueprint('meals', __name__, template_folder='templates')
@@ -75,6 +80,8 @@ def add_leftover():
         else:
             leftover_list.append(add_form.item.data)
 
+    flash("Leftover Removed", category="success")
+
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
 
@@ -100,6 +107,7 @@ def add_review():
             flash("Selected meal does not exist", category="danger")
 
     return render_template("meals/reviews.html", form=add_form)
+
 
 @meals_bp.route("/meal_selection", methods=['GET', 'POST'])
 def meal_selection():
@@ -159,5 +167,65 @@ def search_meals():
         return render_template("meals/meal_selection.html", meals=window.meal_page_render_all(), form=form)
 
 
+
+
+@meals_bp.route("/shopping_list", methods=['GET', 'POST'])
+def shopping_list():
+    if not current_user.get_shopping_list():
+        shopping_list = generate_shopping_list()
+
+    else:
+        shopping_list = current_user.shopping_list
+        shopping_list = shopping_list.split(", ")
+
+
+    return render_template("meals/shopping_list.html", shopping_list=shopping_list)
+
+@meals_bp.route("/add_ingredient", methods=['GET', 'POST'])
+def add_ingredient():
+    add_form = AddIngredientForm()
+    shopping_list = current_user.shopping_list.split(", ")
+
+    if add_form.validate_on_submit():
+        if add_form.item.data in shopping_list:
+            flash("Ingredient is already stored", category="danger")
+        else:
+            shopping_list.append(add_form.item.data)
+
+    current_user.shopping_list = ", ".join(shopping_list)
+    db.session.commit()
+
+    return render_template("meals/shopping_list.html", shopping_list=shopping_list, form=add_form)
+
+@meals_bp.route("/remove_ingredient/<string:ingredient>", methods=['GET', 'POST'])
+def remove_ingredient(ingredient):
+    shopping_list = current_user.shopping_list.split(", ")
+    shopping_list.remove(ingredient)
+
+    current_user.shopping_list = ", ".join(shopping_list)
+    db.session.commit()
+
+    flash("Ingredient Removed", category="success")
+
+    return redirect(url_for("meals.shopping_list"))
+
+@meals_bp.route("/send_email_ingredients", methods=['GET', 'POST'])
+def send_email_ingredients():
+
+    shopping_list = current_user.shopping_list.split(", ")
+    print(shopping_list)
+    #shopping_list.remove("")
+
+    if len(shopping_list) > 0:
+        msg = Message("Your Shopping List", recipients=[current_user.email])
+
+        msg.html = render_template("meals/shopping_list_email.html", shopping_list=shopping_list)
+        mail.send(msg)
+
+        flash("email sent, check your spam folder", category="info")
+    else:
+        flash("No ingredients in shopping list", category="danger")
+
+    return redirect(url_for("meals.shopping_list"))
 
 

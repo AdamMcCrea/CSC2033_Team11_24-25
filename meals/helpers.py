@@ -37,4 +37,19 @@ def generate_leftover_list():
 
     return leftover_list
 
+def generate_shopping_list():
+
+    shopping_list = []
+    for meal in current_user.current_meals:
+        ingredients_list = meal.ingredients.split(", ")
+        for i in ingredients_list:
+            if i not in shopping_list and not "":
+                shopping_list.append(i)
+
+    current_user.shopping_list = ", ".join(shopping_list)
+    db.session.commit()
+
+    return shopping_list
+
+
 
