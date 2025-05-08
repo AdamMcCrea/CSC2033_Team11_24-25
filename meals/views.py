@@ -134,7 +134,8 @@ def add_meal(meal_id):
         current_user.last_choice = datetime.now()
         db.session.commit()
         flash("Meal Added", category="success")
-        add_shopping_list()
+        if current_user.shopping_list:
+            add_shopping_list()
 
     return redirect(url_for("meals.meal_selection"))
 
@@ -149,7 +150,8 @@ def remove_meal(meal_id):
             current_user.last_choice = None
 
         db.session.commit()
-        remove_shopping_list(selected)
+        if current_user.shopping_list:
+            remove_shopping_list(selected)
         flash("Meal Removed", category="success")
 
     return redirect(url_for("accounts.account"))
