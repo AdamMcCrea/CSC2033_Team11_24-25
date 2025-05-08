@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Agreement</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f9f9f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .terms-container {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        text-align: center;
+      }
+      h1 {
+        color: #27ae60;
+      }
+      .content {
+        text-align: left;
+        max-height: 300px;
+        overflow-y: auto;
+        margin: 1rem 0;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      .btn-container {
+        margin-top: 1rem;
+      }
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .btn.accept {
+        background: #27ae60;
+        color: white;
+      }
+      .btn.reject {
+        background: #d9534f;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="terms-container">
+      <h1>Privacy Policy</h1>
+      <div class="content">
+        <p>Privacy Policy</p>
+
+        <p>
+          Welcome to RecipeShare, a platform dedicated to sharing creative and
+          diverse recipes. By accessing or using our website ("Service"), you
+          agree to comply with and be bound by this Privacy Policy.
+          Please review the following terms carefully before
+          using our Service.
+        </p>
+
+        <p>
+          1. RecipeShare collects the following personal information when you register or use our services:
+          email address, Password (securely hashed), phone number, selected meals
+        </p>
+
+        <p>
+          2. We use your personal information to create and manage your account, deliver personalized meal
+          recommendations, send notifications or reminders via email or SMS (only if you opt in), and to improve our
+          services based on how you interact with the platform.
+        </p>
+
+        <p>
+          3. All user data is stored on secure servers with encryption and industry-standard security protocols.
+          Passwords are hashed using strong cryptographic methods and are never stored in plain text to ensure your
+          security.
+        </p>
+
+        <p>
+          4. RecipeShare does not sell or rent your personal data to third parties. However, we may share information
+          with trusted service providers such as hosting platforms and analytics services strictly for operational
+          purposes. These providers are required to maintain the confidentiality and security of your data.
+        </p>
+
+        <p>
+          5. You may access, update at any time through your account settings. If you wish to
+          delete your account and all associated data, you can request this by contacting our support team.
+        </p>
+
+        <p>
+          6. We use cookies and similar technologies to remember your preferences and analyze user behavior on the app.
+          You have the option to control cookie settings through your browser at any time.
+        </p>
+
+        <p>
+          7. From time to time, we may update this privacy policy to reflect changes in our practices or for legal
+          reasons. We will notify you of any significant updates through email or within the app. Continued use of
+          RecipeShare after such changes constitutes your acceptance of the updated policy.
+        </p>
+
+        <p>
+          By using RecipeShare, you confirm your acceptance of this Privacy Policy
+        </p>
+      </div>
+      <div class="btn-container">
+        <button class="btn accept" onclick="acceptTerms()">Agree</button>
+      </div>
+    </div>
+
+    <script>
+      function acceptTerms() {
+        window.location.href = "{{ previous_page }}"
+      }
+    </script>
+  </body>
+</html>

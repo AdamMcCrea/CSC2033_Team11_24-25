@@ -229,10 +229,6 @@ def send_email_mfa(email, otp):
     except Exception as e:
         print( f"Error: {e}")
 
-@accounts_bp.route("/terms")
-def terms():
-    return render_template("accounts/terms.html")
-
 @accounts_bp.route('/setup_mfa')
 def setup_mfa():
     return render_template('accounts/setup_mfa.html')
@@ -264,4 +260,16 @@ def change_preference():
         print(form.errors)
 
     return render_template("accounts/account.html",  unexpanded_render_all = window.acc_page_render_all(), form=form)
+
+@accounts_bp.route("/terms_and_conditions", methods=['GET'])
+def terms():
+    previous_page = request.referrer
+
+    return render_template("accounts/terms.html", previous_page=previous_page)
+
+@accounts_bp.route("/privacy_policy", methods=['GET'])
+def privacy_policy():
+    previous_page = request.referrer
+
+    return render_template("accounts/privacy_policy.html", previous_page=previous_page)
 

@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>User Agreement</title>
+    <title>Terms and Conditions</title>
     <style>
       body {
         font-family: sans-serif;
@@ -54,9 +54,9 @@
   </head>
   <body>
     <div class="terms-container">
-      <h1>User Agreement</h1>
+      <h1>Terms and Conditions</h1>
       <div class="content">
-        <p>User Agreement</p>
+        <p>Terms and Conditions</p>
 
         <p>
           Welcome to RecipeShare, a platform dedicated to sharing creative and
@@ -128,17 +128,12 @@
       </div>
       <div class="btn-container">
         <button class="btn accept" onclick="acceptTerms()">Agree</button>
-        <button class="btn reject" onclick="rejectTerms()">Reject</button>
       </div>
     </div>
 
     <script>
       function acceptTerms() {
-        window.location.href = "{{ url_for('accounts.login') }}?agreed=true";
-      }
-
-      function rejectTerms() {
-        window.location.href = "/";
+        window.location.href = "{{ previous_page }}"
       }
     </script>
   </body>
