@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Security Admin Logs</h2>
+
+  {% if log_entries %}
+    <ul>
+      {% for entry in log_entries %}
+        <li>{{ entry }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No log entries found.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -185,7 +185,7 @@ class meal_overlay:
 
         add_link = ""
         if self.addable:
-            add_link = f"<a href = {url_for("meals.add_meal", meal_id=self.id)}> Add Meal </a>"
+            add_link = f"<a href = {url_for('meals.add_meal', meal_id=self.id)}> Add Meal </a>"
 
         return f'''
                     <div id="meal-overlay" class="overlay">
