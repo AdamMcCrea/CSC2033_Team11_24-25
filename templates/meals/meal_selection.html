@@ -304,9 +304,11 @@
 
 <h1>Choose Your Meals</h1>
 
-<div id="meals">
+<div id="meals-container">
     {% if meals %}
-        {{meals | safe}}
+        <div id="meal">
+            {{meals | safe}}
+        </div>
     {% else %}
         <h2 style="text-align: center; color: #000; font-size: 1.8rem; margin-top: 3rem; font-weight: 500;">No Meals Found</h2>
     {% endif %}
