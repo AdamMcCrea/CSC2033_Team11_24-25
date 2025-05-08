@@ -574,6 +574,24 @@
               <span class="text">Logout</span>
             </a>
           </li>
+            {% if current_user.role == "db_admin" %}
+            <li>
+              <a href="http://127.0.0.1:5000/admin/">
+                <span class="icon">👨‍💻</span>
+                <span class="text">Admin</span>
+              </a>
+            </li>
+
+            {% elif current_user.role == "sec_admin" %}
+            <li>
+              <a href=" {{ url_for('security.security_dashboard') }}">
+                <span class="icon">👨‍💻</span>
+                <span class="text">Security</span>
+              </a>
+            </li>
+
+            {% endif %}
+
           {% else %}
           <li>
             <a href="{{ url_for('accounts.login') }}">

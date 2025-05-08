@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .log-card {
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 20px auto;
+  }
+
+  .log-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .log-entry {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    background-color: #f9f9f9;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+
+  .no-logs {
+    color: #888;
+    font-style: italic;
+  }
+</style>
+<div class="log-card">
+  <h2 class="log-title">Security Admin Logs</h2>
+
+  {% if log_entries %}
+    <ul style="list-style: none; padding: 0;">
+      {% for entry in log_entries %}
+        <li class="log-entry">{{ entry }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="no-logs">No log entries found.</p>
+  {% endif %}
+</div>
+{% endblock %}

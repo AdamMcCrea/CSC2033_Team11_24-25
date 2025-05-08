@@ -293,10 +293,14 @@ from accounts.views import accounts_bp
 
 from meals.views import meals_bp
 
+from security.views import security_bp
+
 
 
 # REGISTER BLUEPRINTS
 app.register_blueprint(accounts_bp)
 
 app.register_blueprint(meals_bp)
+
+app.register_blueprint(security_bp)
 

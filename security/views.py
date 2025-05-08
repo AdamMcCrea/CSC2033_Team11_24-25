@@ -15,7 +15,7 @@ def security_dashboard():
     try:
         with open(log_file_path, 'r') as f:
             lines = f.readlines()
-            log_entries = lines[-10:]  # Get the last 10 entries
+            log_entries = lines[-100:]  # Get the last 100 entries
             log_entries.reverse()  # Newest first
     except FileNotFoundError:
         pass  # If log file doesn't exist yet, just show an empty list

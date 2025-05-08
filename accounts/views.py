@@ -137,7 +137,7 @@ def login():
             if current_user.role == "db_admin":
                 return redirect("http://127.0.0.1:5000/admin")
             elif current_user.role == "sec_admin":
-                return redirect(url_for("security.security"))
+                return redirect(url_for("security.security_dashboard"))
             else:
                 return render_template("home/index.html")
 
