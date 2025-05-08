@@ -7,7 +7,6 @@ from flask_login import LoginManager, login_user, current_user
 
 
 from config import db, meal_preferences, meal_types, Meal, User
-from playwright.sync_api import sync_playwright
 
 
 @pytest.fixture
