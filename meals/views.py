@@ -1,4 +1,5 @@
 from flask import Blueprint, flash, render_template, url_for
+from unicodedata import category
 from werkzeug.utils import redirect
 
 from config import Meal, db, User, Review
@@ -103,3 +104,18 @@ def meal_selection():
     window = unexpanded_meal_window()
 
     return render_template("meals/meal_selection.html", meals = window.meal_page_render_all())
+
+@meals_bp.route("/add_meal<meal_id>", methods=['GET', 'POST'])
+def add_meal(meal_id):
+
+    selected_meal = Meal.query.filter_by(id=meal_id).first()
+
+    if current_user.current_meals >= 7:
+        flash("You have selected too many meals, remove some before adding others", category="danger")
+
+    else:
+        current_user.current_meals.append(selected_meal)
+        db.session.commit()
+        flash("Meal Added", category="success")
+
+    return redirect(url_for("meals.meal_selection"))
