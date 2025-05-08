@@ -1,8 +1,8 @@
 from flask import url_for
 from flask_login import current_user
 
-from config import Meal
-
+from config import Meal, current_meals_association
+from meals.helpers import meals_by_preference
 
 
 class unexpanded_meal_window:
@@ -62,7 +62,8 @@ class unexpanded_meal_window:
     def meal_page_render_all(self):
         """returns the HTML code to add unexpanded windows for all meals to the page"""
         all_windows = ""
-        for meal in Meal.query.all():
+        ordered_meals = meals_by_preference(current_user.preference)
+        for meal in ordered_meals:
             all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=False)
 
         return all_windows

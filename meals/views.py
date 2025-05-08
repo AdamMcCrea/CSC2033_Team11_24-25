@@ -98,3 +98,8 @@ def add_review():
 
     return render_template("meals/reviews.html", form=add_form)
 
+@meals_bp.route("/meal_selection", methods=['GET', 'POST'])
+def meal_selection():
+    window = unexpanded_meal_window()
+
+    return render_template("meals.meal_selection.html", meals = window.meal_page_render_all())
