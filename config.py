@@ -2,7 +2,7 @@
 import enum
 from datetime import timedelta, datetime
 
-from flask import Flask, session, url_for, request
+from flask import Flask, session, url_for, request, render_template
 from flask_admin import Admin
 from flask_admin.menu import MenuLink
 from flask_admin.theme import Bootstrap4Theme
@@ -47,6 +47,39 @@ login_manager.init_app(app)
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))
+
+# Error messages
+@app.errorhandler(404)
+def not_found_error():
+    return render_template('errors/404.html'), 404
+
+@app.errorhandler(400)
+def not_found_error():
+    return render_template('errors/400.html'), 400
+
+@app.errorhandler(401)
+def not_found_error():
+    return render_template('errors/401.html'), 401
+
+@app.errorhandler(403)
+def not_found_error():
+    return render_template('errors/403.html'), 403
+
+@app.errorhandler(405)
+def not_found_error():
+    return render_template('errors/405.html'), 405
+
+@app.errorhandler(408)
+def not_found_error():
+    return render_template('errors/408.html'), 408
+
+@app.errorhandler(429)
+def not_found_error():
+    return render_template('errors/404.html'), 429
+
+@app.errorhandler(500)
+def not_found_error():
+    return render_template('errors/500.html'), 500
 
 # Flask mail setup
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
