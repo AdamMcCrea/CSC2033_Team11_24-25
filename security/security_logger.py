@@ -26,7 +26,8 @@ def log_invalid_login_attempt(email, attempts, ip):
     security_logger.info(f"Invalid Login Attempt - Email: {email}, Attempts: {attempts}, IP: {ip}")
 
 def log_unauthorized_access(user, url, ip):
-    if user.is_authenticated:
-        security_logger.info(f"Unauthorized Access Attempt - Email: {user.email}, Role: {user.role}, URL: {url}, IP: {ip}")
-    else:
-        security_logger.info(f"Unauthorized Access Attempt - Anonymous User, URL: {url}, IP: {ip}")
+    email = getattr(user, "email", "Unknown")
+    role = getattr(user, "role", "Unknown")
+    security_logger.info(
+        f"Unauthorized Access Attempt - Email: {email}, Role: {role}, URL: {url}, IP: {ip}"
+    )
