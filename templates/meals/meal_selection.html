@@ -208,6 +208,59 @@
   .window a:hover {
     text-decoration: underline;
   }
+
+    .meal-form-container {
+        width: 300px;
+        padding: 1.5rem;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+        margin: 2rem 0 0 2rem;
+    }
+
+    .meal-form-container label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+
+    .meal-form-container input[type="text"],
+    .meal-form-container .form-control {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 0.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .meal-form-container input[type="submit"],
+    .meal-form-container .btn {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.75rem;
+        width: auto;
+    }
+
+    .search-link-container {
+        margin-left: 2rem;
+        margin-top: 2rem;
+    }
+
+    .search-link-container a {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        color: white;
+        background-color: #007bff;
+        border: none;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    .search-link-container a:hover{
+        background-color: #0056b3;
+    }
+
 </style>
 
 {% with messages = get_flashed_messages(with_categories=true) %} {%
@@ -230,13 +283,31 @@
 
 {% endfor %} {% endwith %}
 
+{% if form %}
+    <form method="POST" class="meal-form-container">
+        {{ form.hidden_tag() }}
+
+        <div>
+            {{ form.search.label}} {{ form.search(class="form-control",
+            placeholder="Please enter a meal") }}
+        </div>
+
+        <div>{{ form.submit(class="btn btn-success") }}</div>
+
+    </form>
+{% else %}
+    <div class="search-link-container">
+        <h3><a href = "{{url_for('meals.search_meals')}}">Search Meals</a></h3>
+    </div>
+
+{% endif %}
 <h1>Choose Your Meals</h1>
 
 <div id="meals">
     {% if meals %}
         {{meals | safe}}
     {% else %}
-        <p>No Meals Available</p>
+        <p>No Meals Found</p>
     {% endif %}
 </div>
 

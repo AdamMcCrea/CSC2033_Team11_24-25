@@ -1,10 +1,12 @@
+from datetime import datetime
+
 from flask import Blueprint, flash, render_template, url_for
 from unicodedata import category
 from werkzeug.utils import redirect
 
 from config import Meal, db, User, Review
 from flask_login import current_user, login_user, login_required
-from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm
+from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, SearchMealsForm
 from sqlalchemy import desc
 
 from meals.helpers import generate_leftover_list
@@ -118,6 +120,7 @@ def add_meal(meal_id):
 
     else:
         current_user.current_meals.append(selected_meal)
+        current_user.last_choice = datetime.now()
         db.session.commit()
         flash("Meal Added", category="success")
 
@@ -130,7 +133,31 @@ def remove_meal(meal_id):
 
     if selected in current_user.current_meals:
         current_user.current_meals.remove(selected)
+        if len(current_user.current_meals) == 0:
+            current_user.last_choice = None
+
         db.session.commit()
         flash("Meal Removed", category="success")
 
     return redirect(url_for("accounts.account"))
+
+@meals_bp.route("/search_meals", methods=['GET', 'POST'])
+def search_meals():
+
+    form = SearchMealsForm()
+    window = unexpanded_meal_window()
+
+    if form.validate_on_submit():
+
+        search_term = form.search.data
+
+        window_render = window.meal_page_render_search(search_term)
+
+        return render_template("meals/meal_selection.html", meals = window_render, form=form)
+
+    else:
+        return render_template("meals/meal_selection.html", meals=window.meal_page_render_all(), form=form)
+
+
+
+

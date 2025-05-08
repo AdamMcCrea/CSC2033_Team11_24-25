@@ -72,6 +72,26 @@ class unexpanded_meal_window:
 
         return all_windows
 
+    def meal_page_render_search(self, search):
+
+        all_windows = ""
+        all_meals = Meal.query.all()
+        ordered_meals = []
+
+        for meal in all_meals:
+            if search in meal.name:
+                ordered_meals.append(meal)
+
+        if len(ordered_meals) > 0:
+            for meal in ordered_meals:
+                all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=False)
+
+            return all_windows
+
+        else:
+            return None
+
+
 
 class meal_overlay:
     """
