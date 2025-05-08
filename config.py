@@ -169,7 +169,7 @@ class User(db.Model, UserMixin):
     phone = db.Column(db.String(100), nullable=False)
 
     # MFA
-    mfa_key = db.Column(db.String(32), nullable=False, default=pyotp.random_base32)
+    mfa_key = db.Column(db.String(32), nullable=False)
     mfa_enabled = db.Column(db.Boolean, nullable=False, default=False)
 
     role = db.Column(db.String(50), nullable=False)
@@ -194,6 +194,7 @@ class User(db.Model, UserMixin):
         self.role = role
         self.preference = preference
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
+        self.mfa_key = pyotp.random_base32()
 
     def set_password(self, password):
         self.password_hash = bcrypt.generate_password_hash(password).decode('utf-8')

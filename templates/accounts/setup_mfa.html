@@ -139,7 +139,7 @@
         <p class="lead font-weight-bold">{{ secret }}</p>
         <h2>QR Code:</h2>
         <img
-          src="https://api.qrserver.com/v1/create-qr-code/?data={{ uri }}&amp;size=200x200, box_size=5, border=5"
+          src="https://api.qrserver.com/v1/create-qr-code/?data={{ uri|urlencode }}&amp;size=200x200, box_size=5, border=5"
           alt="QR Code"
         />
       </div>
