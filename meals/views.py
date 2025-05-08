@@ -130,7 +130,7 @@ def add_ingredient():
 
     return render_template("meals/shopping_list.html", shopping_list=shopping_list, form=add_form)
 
-@meals_bp.route("/remove_ingredient<string:ingredient>", methods=['GET', 'POST'])
+@meals_bp.route("/remove_ingredient/<string:ingredient>", methods=['GET', 'POST'])
 def remove_ingredient(ingredient):
     shopping_list = current_user.shopping_list.split(", ")
     shopping_list.remove(ingredient)
@@ -146,7 +146,8 @@ def remove_ingredient(ingredient):
 def send_email_ingredients():
 
     shopping_list = current_user.shopping_list.split(", ")
-    shopping_list.remove("")
+    print(shopping_list)
+    #shopping_list.remove("")
 
     if len(shopping_list) > 0:
         msg = Message("Your Shopping List", recipients=[current_user.email])
