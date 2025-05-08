@@ -1,11 +1,17 @@
+from datetime import datetime
+
 from flask import Blueprint, flash, render_template, url_for
+
 from flask_mail import Message
+
 from unicodedata import category
 from werkzeug.utils import redirect
 
 from config import Meal, db, User, Review, mail
 from flask_login import current_user, login_user, login_required
-from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, AddIngredientForm
+
+from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, AddIngredientForm, SearchMealsForm
+
 from sqlalchemy import desc
 
 from meals.helpers import generate_leftover_list, generate_shopping_list
@@ -102,6 +108,67 @@ def add_review():
 
     return render_template("meals/reviews.html", form=add_form)
 
+
+@meals_bp.route("/meal_selection", methods=['GET', 'POST'])
+def meal_selection():
+    window = unexpanded_meal_window()
+
+    return render_template("meals/meal_selection.html", meals = window.meal_page_render_all())
+
+@meals_bp.route("/add_meal/<meal_id>", methods=['GET', 'POST'])
+def add_meal(meal_id):
+
+    selected_meal = Meal.query.filter_by(id=meal_id).first()
+
+    if len(current_user.current_meals) >= 7:
+        flash("You have selected too many meals, remove some before adding others", category="danger")
+
+    elif selected_meal in current_user.current_meals:
+        flash("You have already added this meal", category="danger")
+
+    else:
+        current_user.current_meals.append(selected_meal)
+        current_user.last_choice = datetime.now()
+        db.session.commit()
+        flash("Meal Added", category="success")
+
+    return redirect(url_for("meals.meal_selection"))
+
+@meals_bp.route("/remove_meal/<meal_id>", methods=['GET', 'POST'])
+def remove_meal(meal_id):
+
+    selected = Meal.query.filter_by(id=meal_id).first()
+
+    if selected in current_user.current_meals:
+        current_user.current_meals.remove(selected)
+        if len(current_user.current_meals) == 0:
+            current_user.last_choice = None
+
+        db.session.commit()
+        flash("Meal Removed", category="success")
+
+    return redirect(url_for("accounts.account"))
+
+@meals_bp.route("/search_meals", methods=['GET', 'POST'])
+def search_meals():
+
+    form = SearchMealsForm()
+    window = unexpanded_meal_window()
+
+    if form.validate_on_submit():
+
+        search_term = form.search.data
+
+        window_render = window.meal_page_render_search(search_term)
+
+        return render_template("meals/meal_selection.html", meals = window_render, form=form)
+
+    else:
+        return render_template("meals/meal_selection.html", meals=window.meal_page_render_all(), form=form)
+
+
+
+
 @meals_bp.route("/shopping_list", methods=['GET', 'POST'])
 def shopping_list():
     if not current_user.get_shopping_list():
@@ -160,4 +227,5 @@ def send_email_ingredients():
         flash("No ingredients in shopping list", category="danger")
 
     return redirect(url_for("meals.shopping_list"))
+
 

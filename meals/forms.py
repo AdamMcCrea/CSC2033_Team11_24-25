@@ -24,6 +24,11 @@ class AddMealReviewForm(FlaskForm):
     body = TextAreaField(validators=[DataRequired()])
     submit=SubmitField()
 
+class SearchMealsForm(FlaskForm):
+    search = StringField(validators=[DataRequired()])
+    submit = SubmitField()
+
 class AddIngredientForm(FlaskForm):
     item = StringField(validators=[DataRequired()])
     submit=SubmitField()
+

@@ -1,8 +1,8 @@
 from flask import url_for
 from flask_login import current_user
 
-from config import Meal
-
+from config import Meal, current_meals_association
+from meals.helpers import meals_by_preference
 
 
 class unexpanded_meal_window:
@@ -24,7 +24,11 @@ class unexpanded_meal_window:
         meal_name = meal.name
         meal_image = meal.image
         meal_cals = meal.kcal
-        meal_type = meal.type
+        meal_joules = meal.kJ
+        meal_fat = meal.fat
+        meal_carbs = meal.carbohydrates
+        meal_protein = meal.protein
+        meal_type = meal.type.value
         meal_desc = meal.description
         meal_ingredients = meal.ingredients
         meal_pdf = meal.pdf
@@ -34,19 +38,19 @@ class unexpanded_meal_window:
         if deleteable:
             return f'''
                 <div class="window" name="meal {meal.id}">
-                    <h2><a href="javascript:void(0)" onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_cals}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{meal_pdf}', '{meal_video}')">{meal_name} </a></h2>
-                    <img src="{meal_image}" alt="meal image">
-                    <h3>calories: {meal_cals} | {meal_type.value}</h3>
+                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{meal_pdf}', '{meal_video}')">{meal_name} </a></h2>
+                    <img src="{meal_image}" class='meal-image' alt="meal image">
+                    <h3>calories: {meal_cals} | {meal_type} | {meal.preference.value} </h3>
                     <p>{meal_desc}</p>
-                    <a href = "{{{{ url_for(meals.remove_meal(self.id)) }}}}">DELETE</a>
+                    <a href = "{url_for('meals.remove_meal', meal_id = meal.id)}">DELETE</a>
                 </div>
             '''
         else:
             return f'''
                 <div class="window" name="meal {meal.id}">
-                    <h2><a href="javascript:void(0)" onclick=onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_cals}', '{meal_type}', '{meal_desc}', '{meal_ingredients}')">{meal_name} </a></h2>
-                    <img src="{meal_image}" alt="meal image">
-                    <h3>calories: {meal_cals} | {meal_type.value}</h3>
+                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{meal_pdf}', '{meal_video}')">{meal_name} </a></h2>
+                    <img src="{meal_image}" class="meal-image" alt="meal image">
+                    <h3>Calories: {meal_cals} | {meal_type} | {meal.preference.value}</h3>
                     <p>{meal_desc}</p>
                 </div>
             '''
@@ -62,10 +66,31 @@ class unexpanded_meal_window:
     def meal_page_render_all(self):
         """returns the HTML code to add unexpanded windows for all meals to the page"""
         all_windows = ""
-        for meal in Meal.query.all():
+        ordered_meals = meals_by_preference(current_user.preference)
+        for meal in ordered_meals:
             all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=False)
 
         return all_windows
+
+    def meal_page_render_search(self, search):
+
+        all_windows = ""
+        all_meals = Meal.query.all()
+        ordered_meals = []
+
+        for meal in all_meals:
+            if search in meal.name:
+                ordered_meals.append(meal)
+
+        if len(ordered_meals) > 0:
+            for meal in ordered_meals:
+                all_windows = all_windows + "\n\n" + unexpanded_meal_window._render(self, meal, deleteable=False)
+
+            return all_windows
+
+        else:
+            return None
+
 
 
 class meal_overlay:
@@ -88,45 +113,6 @@ class meal_overlay:
 
         # represents if a meal can be added to a meal list
         self.addable = addable
-
-    def render_css(self):
-        """Generates the css for the overlay"""
-        return '''
-        <style>
-            /* Overlay Styles */
-            .overlay {
-                position: fixed; /* Stay in place */
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
-                display: none; /* Hidden by default */
-                justify-content: center; /* Center horizontally */
-                align-items: center; /* Center vertically */
-                z-index: 1; /* Place on top of other content */
-            }
-
-            /* Overlay Content Styles */
-            .overlay-content {
-                background-color: white;
-                padding: 20px;
-                border-radius: 5px;
-                width: 80%; /* Adjust as needed */
-                max-width: 600px; /* Maximum width */
-                position: relative; /* For close button positioning */
-            }
-
-            /* Close Button Styles */
-            .close-button {
-                position: absolute;
-                top: 10px;
-                right: 10px;
-                cursor: pointer;
-                font-size: 20px;
-            }
-        </style>
-        '''
 
     def overlay_func(self):
         """returns JS function for dynamically rendering overlay"""

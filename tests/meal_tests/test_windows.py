@@ -25,7 +25,10 @@ def app():
 
     # registering blueprints
     from accounts.views import accounts_bp
-    app.register_blueprint(accounts_bp, name="test")
+    from meals.views import meals_bp
+
+    app.register_blueprint(accounts_bp)
+    app.register_blueprint(meals_bp)
 
     # Initializing LoginManager
     login_manager = LoginManager()
@@ -79,7 +82,7 @@ def init_database(app):
         db.session.add(meal_two)
         db.session.commit()
 
-        yield db
+        yield db, valid_user
         db.drop_all()
         db.create_all()
 
@@ -120,7 +123,7 @@ def test_account_page_render(app, client, init_database):
                 assert img["alt"] == "meal image"
 
                 h3 = window_one.find("h3")
-                assert h3.text == "calories: 404.0 | Lunch"
+                assert h3.text == "calories: 404.0 | Lunch | Easy "
 
                 p = window_one.find("p")
                 assert p.text.strip() == "Very tasty meal"
@@ -139,7 +142,7 @@ def test_account_page_render(app, client, init_database):
                 assert img["alt"] == "meal image"
 
                 h3 = window_two.find("h3")
-                assert h3.text == "calories: 563.0 | Lunch"
+                assert h3.text == "calories: 563.0 | Lunch | Easy "
 
                 p = window_two.find("p")
                 assert p.text.strip() == "Incredibly tasty meal"
@@ -151,8 +154,12 @@ def test_meal_page_render(app, client, init_database):
     """tests that html code is generated to represent all meals correctly on meal page, ensuring it renders and has
     correct values"""
 
+    db, valid_user = init_database
+
     with app.app_context():
         with app.test_request_context():
+
+            login_user(valid_user)
 
             window = unexpanded_meal_window()
             html = window.meal_page_render_all()
@@ -178,7 +185,7 @@ def test_meal_page_render(app, client, init_database):
             assert img["alt"] == "meal image"
 
             h3 = window_one.find("h3")
-            assert h3.text == "calories: 404.0 | Lunch"
+            assert h3.text == "Calories: 404.0 | Lunch | Easy"
 
             p = window_one.find("p")
             assert p.text.strip() == "Very tasty meal"
@@ -194,7 +201,7 @@ def test_meal_page_render(app, client, init_database):
             assert img["alt"] == "meal image"
 
             h3 = window_two.find("h3")
-            assert h3.text == "calories: 563.0 | Lunch"
+            assert h3.text == "Calories: 563.0 | Lunch | Easy"
 
             p = window_two.find("p")
             assert p.text.strip() == "Incredibly tasty meal"
