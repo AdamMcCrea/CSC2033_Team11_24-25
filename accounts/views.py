@@ -129,6 +129,8 @@ def login():
                 for meal in current_user.current_meals:
                     current_user.past_meals.append(meal)
                 current_user.current_meals = []
+                current_user.leftover_list = ""
+                current_user.shopping_list = ""
                 db.session.commit()
 
             # redirects user to different page depending on role

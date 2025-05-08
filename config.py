@@ -181,6 +181,7 @@ class User(db.Model, UserMixin):
     preference = db.Column(db.Enum(meal_preferences), nullable = False)
 
     leftover_list = db.Column(db.String(1000), nullable=True)
+    shopping_list = db.Column(db.String(1000), nullable=True)
 
     past_meals = db.relationship('Meal', secondary=past_meals_association, backref='past_users')
 
@@ -213,6 +214,9 @@ class User(db.Model, UserMixin):
 
     def get_leftover_list(self):
         return self.leftover_list
+
+    def get_shopping_list(self):
+        return self.shopping_list
 
     def get_end_time(self):
         """returns the time when users must make new meal choices"""
