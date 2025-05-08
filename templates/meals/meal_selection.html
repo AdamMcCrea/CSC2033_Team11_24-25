@@ -210,6 +210,26 @@
   }
 </style>
 
+{% with messages = get_flashed_messages(with_categories=true) %} {%
+          for category, message in messages %}
+
+  <div
+    style="text-align: left"
+    class="alert alert-{{ category }} mt-3 alert-dismissible"
+    role="alert"
+  >
+    {{ message }}
+    <button
+      type="button"
+      class="btn-close"
+      onclick="this.parentElement.remove()"
+    >
+      &times;
+    </button>
+  </div>
+
+{% endfor %} {% endwith %}
+
 <h1>Choose Your Meals</h1>
 
 <div id="meals">
@@ -259,7 +279,7 @@
             <tr><td>Protein (g)</td><td>${mealProtein}</td></tr>
         `;
         document.querySelector('#meal-overlay .ingredients').innerText = mealIngredients;
-        document.getElementById("add-meal").href = "{{ url_for("meals.add_meal", meal_id=self.id) }}"
+        document.getElementById("add-meal").href = "/add_meal/" +mealId;
 
             // Set cooking steps button behavior
             const pdfButton = document.getElementById("view-pdf");

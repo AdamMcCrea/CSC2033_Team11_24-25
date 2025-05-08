@@ -105,13 +105,16 @@ def meal_selection():
 
     return render_template("meals/meal_selection.html", meals = window.meal_page_render_all())
 
-@meals_bp.route("/add_meal<meal_id>", methods=['GET', 'POST'])
+@meals_bp.route("/add_meal/<meal_id>", methods=['GET', 'POST'])
 def add_meal(meal_id):
 
     selected_meal = Meal.query.filter_by(id=meal_id).first()
 
-    if current_user.current_meals >= 7:
+    if len(current_user.current_meals) >= 7:
         flash("You have selected too many meals, remove some before adding others", category="danger")
+
+    elif selected_meal in current_user.current_meals:
+        flash("You have already added this meal", category="danger")
 
     else:
         current_user.current_meals.append(selected_meal)
