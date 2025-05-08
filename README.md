@@ -9,6 +9,8 @@ To run tests and save report
 
             $env:PYTHONPATH="."; pytest --html="tests/reports/report_$(Get-Date -Format 'yyyymmdd_hhmm').html"
 
+            $env:PYTHONPATH="."; pytest --html="tests/reports/<file_name>.html"
+
 To view report use
 
             Start-Process <path/to/report>

@@ -75,7 +75,7 @@ def not_found_error():
 
 @app.errorhandler(429)
 def not_found_error():
-    return render_template('errors/404.html'), 429
+    return render_template('errors/429.html'), 429
 
 @app.errorhandler(500)
 def not_found_error():
