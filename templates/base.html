@@ -565,6 +565,23 @@
               <span class="text">Account</span>
             </a>
           </li>
+            {% if current_user.role == 'db_admin' %}
+            <li>
+              <a href="{{ url_for('admin.index') }}">
+                <span class="icon">🗄️</span>
+                <span class="text">DB Admin</span>
+              </a>
+            </li>
+            {% endif %}
+
+            {% if current_user.role == 'sec_admin' %}
+            <li>
+              <a href="{{ url_for('security.security_dashboard') }}">
+                <span class="icon">🔐</span>
+                <span class="text">Security Page</span>
+              </a>
+            </li>
+            {% endif %}
           <li>
             <a
               class="nav-item nav-link"
