@@ -14,7 +14,7 @@ from meals.forms import MealForm, AddLeftoverForm, AddMealReviewForm, AddIngredi
 
 from sqlalchemy import desc
 
-from meals.helpers import generate_leftover_list, generate_shopping_list
+from meals.helpers import generate_leftover_list, generate_shopping_list, add_shopping_list, remove_shopping_list
 from meals.windows_and_overlays import unexpanded_meal_window
 
 meals_bp = Blueprint('meals', __name__, template_folder='templates')
@@ -62,6 +62,8 @@ def remove_leftover(leftover):
     leftover_list = current_user.leftover_list.split(", ")
     leftover_list.remove(leftover)
 
+    flash("Leftover Removed", category="success")
+
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
 
@@ -78,9 +80,10 @@ def add_leftover():
         if add_form.item.data in leftover_list:
             flash("Leftover is already stored", category="danger")
         else:
+            flash("Leftover Added", category="success")
             leftover_list.append(add_form.item.data)
 
-    flash("Leftover Removed", category="success")
+
 
     current_user.leftover_list = ", ".join(leftover_list)
     db.session.commit()
@@ -131,6 +134,7 @@ def add_meal(meal_id):
         current_user.last_choice = datetime.now()
         db.session.commit()
         flash("Meal Added", category="success")
+        add_shopping_list()
 
     return redirect(url_for("meals.meal_selection"))
 
@@ -145,6 +149,7 @@ def remove_meal(meal_id):
             current_user.last_choice = None
 
         db.session.commit()
+        remove_shopping_list(selected)
         flash("Meal Removed", category="success")
 
     return redirect(url_for("accounts.account"))

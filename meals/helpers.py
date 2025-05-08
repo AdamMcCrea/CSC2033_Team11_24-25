@@ -1,8 +1,8 @@
 
 from flask_login import current_user
 
-from config import db
 from config import db, Meal
+
 
 def meals_by_preference(preference):
     """queries all meals, orders meals by preference, and returns list of ordered meals"""
@@ -50,6 +50,51 @@ def generate_shopping_list():
     db.session.commit()
 
     return shopping_list
+
+def add_leftover_list():
+
+    leftover_list = current_user.leftover_list.split(", ")
+    for meal in current_user.past_meals:
+        ingredients_list = meal.ingredients.split(", ")
+        for i in ingredients_list:
+            if i not in leftover_list and not "":
+                leftover_list.append(i)
+
+    current_user.leftover_list = ", ".join(leftover_list)
+    db.session.commit()
+
+
+def add_shopping_list():
+    shopping_list = current_user.shopping_list.split(", ")
+    for meal in current_user.current_meals:
+        ingredients_list = meal.ingredients.split(", ")
+        for i in ingredients_list:
+            if i not in shopping_list and not "":
+                shopping_list.append(i)
+
+    current_user.shopping_list = ", ".join(shopping_list)
+    db.session.commit()
+
+def remove_shopping_list(meal):
+    shopping_list = current_user.shopping_list.split(", ")
+    ingredients_list = meal.ingredients.split(", ")
+
+    for i in ingredients_list:
+        if i in shopping_list:
+            shopping_list.remove(i)
+
+
+    for meal in current_user.current_meals:
+        ingredients_list = meal.ingredients.split(", ")
+        for i in ingredients_list:
+            if i not in shopping_list and not "":
+                shopping_list.append(i)
+
+    current_user.shopping_list = ", ".join(shopping_list)
+    db.session.commit()
+
+
+
 
 
 
