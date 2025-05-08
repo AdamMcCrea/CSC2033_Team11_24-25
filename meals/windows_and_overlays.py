@@ -90,45 +90,6 @@ class meal_overlay:
         # represents if a meal can be added to a meal list
         self.addable = addable
 
-    def render_css(self):
-        """Generates the css for the overlay"""
-        return '''
-        <style>
-            /* Overlay Styles */
-            .overlay {
-                position: fixed; /* Stay in place */
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
-                display: none; /* Hidden by default */
-                justify-content: center; /* Center horizontally */
-                align-items: center; /* Center vertically */
-                z-index: 1; /* Place on top of other content */
-            }
-
-            /* Overlay Content Styles */
-            .overlay-content {
-                background-color: white;
-                padding: 20px;
-                border-radius: 5px;
-                width: 80%; /* Adjust as needed */
-                max-width: 600px; /* Maximum width */
-                position: relative; /* For close button positioning */
-            }
-
-            /* Close Button Styles */
-            .close-button {
-                position: absolute;
-                top: 10px;
-                right: 10px;
-                cursor: pointer;
-                font-size: 20px;
-            }
-        </style>
-        '''
-
     def overlay_func(self):
         """returns JS function for dynamically rendering overlay"""
         return '''

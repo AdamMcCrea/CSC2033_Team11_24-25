@@ -38,12 +38,12 @@
 <h1>Choose Your Meals</h1>
 
 <div id="meals">
-{% if meals %}
+    {% if meals %}
 
-    {{meals}}
-
-    <p>No Meals Available</p>
-{% else %}
+        {{meals}}
+    {% else %}
+        <p>No Meals Available</p>
+    {% endif %}
 </div>
 
 {% endblock %}

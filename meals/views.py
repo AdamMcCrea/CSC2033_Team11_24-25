@@ -102,4 +102,4 @@ def add_review():
 def meal_selection():
     window = unexpanded_meal_window()
 
-    return render_template("meals.meal_selection.html", meals = window.meal_page_render_all())
+    return render_template("meals/meal_selection.html", meals = window.meal_page_render_all())
