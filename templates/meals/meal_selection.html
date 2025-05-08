@@ -84,7 +84,7 @@
     color: #555;  /* Darker gray for the text */
     line-height: 1.6;  /* Adds spacing between lines */
     margin-bottom: 20px;  /* Adds space below the description */
-    text-align: justify;  /* Justify text for a cleaner look */
+    text-align: center;  /* Justify text for a cleaner look */
     }
 
     /* Table styling */
@@ -110,6 +110,60 @@
     .overlay-content table td {
         font-size: 16px;  /* Smaller font for table content */
         color: #555;  /* Dark gray for content */
+    }
+
+    #ingredients-heading,
+    #overlay-type {
+        font-size: 20px;
+        color: #388e3c;  /* Dark green to match theme */
+        margin-top: 20px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .ingredients {
+        font-size: 16px;
+        color: #555;
+        line-height: 1.5;
+        background-color: #f5f5f5;
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        white-space: pre-wrap; /* Preserves line breaks if any */
+    }
+
+    #add-meal {
+        display: inline-block;
+        background-color: #4caf50;
+        color: white;
+        font-weight: bold;
+        padding: 10px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin-right: 10px;
+    }
+
+    #add-meal:hover {
+        background-color: #45a049;
+        text-decoration: none;
+    }
+
+    /* Buttons */
+    #view-pdf,
+    #view-video {
+        background-color: #2196f3;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px 5px 0 0;
+        font-weight: bold;
+    }
+
+    #view-pdf:hover,
+    #view-video:hover {
+        background-color: #1976d2;
     }
 
     .window {
@@ -172,10 +226,11 @@
         <h2></h2>
         <img src = "" alt="Meal Image" class="overlay-image">
         <p></p>
+        <h3 id="overlay-type"></h3>
 
         <table></table>
 
-        <h3>Ingredients</h3>
+        <h3 id="ingredients-heading">Ingredients</h3>
         <div class="ingredients"></div>
 
         <a id="add-meal" href="#">Add Meal</a>
@@ -187,20 +242,21 @@
 </div>
 
 <script>
-    function showOverlay(mealId, mealName, mealImage, mealCals, mealJoules, mealType, mealDesc, mealIngredients, mealPdf, mealVideo) {
+    function showOverlay(mealId, mealName, mealImage, mealCals, mealJoules, mealFat, mealCarbs, mealProtein, mealType, mealDesc, mealIngredients, mealPdf, mealVideo) {
         // Set the content dynamically
         document.querySelector('#meal-overlay .overlay-content h2').innerText = mealName;
         document.querySelector('#meal-overlay img').src = mealImage;
         document.querySelector('#meal-overlay p').innerText = mealDesc;
+        document.getElementById('overlay-type').innerText = mealType
 
         // Nutritional information
         const nutritionTable = document.querySelector('#meal-overlay table');
         nutritionTable.innerHTML = `
             <tr><td>Energy (kcal)</td><td>${mealCals}</td></tr>
             <tr><td>Energy (kJ)</td><td>${mealJoules}</td></tr>
-            <tr><td>Fat (g)</td><td>${mealType}</td></tr>
-            <tr><td>Carbohydrates (g)</td><td>${mealCals}</td></tr>
-            <tr><td>Protein (g)</td><td>${mealType}</td></tr>
+            <tr><td>Fat (g)</td><td>${mealFat}</td></tr>
+            <tr><td>Carbohydrates (g)</td><td>${mealCarbs}</td></tr>
+            <tr><td>Protein (g)</td><td>${mealProtein}</td></tr>
         `;
         document.querySelector('#meal-overlay .ingredients').innerText = mealIngredients;
         document.getElementById("add-meal").href = "{{ url_for("meals.add_meal", meal_id=self.id) }}"
@@ -212,13 +268,13 @@
             };
 
             // Set cooking video button behaviour, hides if there is no video
-                const videoButton = document.getElementById("view-video");
-                if (mealVideo) {
-                    videoButton.style.display = 'inline-block';
-                    videoButton.onclick = () => window.open(mealVideo, '_blank');
-                } else {
-                    videoButton.style.display = 'none';
-                }
+            const videoButton = document.getElementById("view-video");
+            if (mealVideo && mealVideo !== 'None') {
+                videoButton.style.display = 'inline-block';
+                videoButton.onclick = () => window.open(mealVideo, '_blank');
+            } else {
+                videoButton.style.display = 'none';
+            }
 
 
 

@@ -25,6 +25,9 @@ class unexpanded_meal_window:
         meal_image = meal.image
         meal_cals = meal.kcal
         meal_joules = meal.kJ
+        meal_fat = meal.fat
+        meal_carbs = meal.carbohydrates
+        meal_protein = meal.protein
         meal_type = meal.type.value
         meal_desc = meal.description
         meal_ingredients = meal.ingredients
@@ -35,7 +38,7 @@ class unexpanded_meal_window:
         if deleteable:
             return f'''
                 <div class="window" name="meal {meal.id}">
-                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_cals}', '{meal_joules}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{meal_pdf}', '{meal_video}')">{meal_name} </a></h2>
+                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{meal_pdf}', '{meal_video}')">{meal_name} </a></h2>
                     <img src="{meal_image}" class='meal-image' alt="meal image">
                     <h3>calories: {meal_cals} | {meal_type} | {meal.preference.value} </h3>
                     <p>{meal_desc}</p>
@@ -45,7 +48,7 @@ class unexpanded_meal_window:
         else:
             return f'''
                 <div class="window" name="meal {meal.id}">
-                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_joules}', '{meal_cals}', '{meal_type}', '{meal_desc}', '{meal_ingredients}')">{meal_name} </a></h2>
+                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{meal_image}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{meal_pdf}', '{meal_video}')">{meal_name} </a></h2>
                     <img src="{meal_image}" class="meal-image" alt="meal image">
                     <h3>Calories: {meal_cals} | {meal_type} | {meal.preference.value}</h3>
                     <p>{meal_desc}</p>
