@@ -42,7 +42,7 @@ class unexpanded_meal_window:
                     <img src="{meal_image}" class='meal-image' alt="meal image">
                     <h3>calories: {meal_cals} | {meal_type} | {meal.preference.value} </h3>
                     <p>{meal_desc}</p>
-                    <a href = "{{{{ url_for(meals.remove_meal(self.id)) }}}}">DELETE</a>
+                    <a href = "{url_for('meals.remove_meal', meal_id = meal.id)}">DELETE</a>
                 </div>
             '''
         else:

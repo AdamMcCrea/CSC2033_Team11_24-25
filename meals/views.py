@@ -122,3 +122,15 @@ def add_meal(meal_id):
         flash("Meal Added", category="success")
 
     return redirect(url_for("meals.meal_selection"))
+
+@meals_bp.route("/remove_meal/<meal_id>", methods=['GET', 'POST'])
+def remove_meal(meal_id):
+
+    selected = Meal.query.filter_by(id=meal_id).first()
+
+    if selected in current_user.current_meals:
+        current_user.current_meals.remove(selected)
+        db.session.commit()
+        flash("Meal Removed", category="success")
+
+    return redirect(url_for("accounts.account"))
