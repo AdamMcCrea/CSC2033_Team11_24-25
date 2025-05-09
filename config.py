@@ -1,6 +1,7 @@
 
 import enum
 from datetime import timedelta, datetime
+from fileinput import filename
 
 import click
 from flask import Flask, session, url_for, request, render_template
@@ -30,6 +31,7 @@ load_dotenv("config.env")
 app = Flask(__name__)
 
 app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
+app.config['SERVER_NAME'] = os.getenv("SERVER_NAME")
 # enables CAPTCHA
 app.config["RECAPTCHA_PUBLIC_KEY"] = os.getenv("RECAPTCHA_PUBLIC_KEY")
 app.config["RECAPTCHA_PRIVATE_KEY"] = os.getenv("RECAPTCHA_PRIVATE_KEY")
@@ -372,7 +374,7 @@ def seed():
         "Breakfast Burritos",
         "Fluffy eggs, cheese, and your choice of bacon or sausage wrapped in a warm tortilla.",
         "tortilla bread, eggs, milk, tomatoes, spring onions, bell pepper, cheese",
-        "media/instructions/breakfast_burrito_instructions.PNG",
+        "instructions/breakfast_burrito_instructions.PNG",
         507,
         2055,
         15,
@@ -381,14 +383,14 @@ def seed():
         meal_preferences.HIGHPROTEIN,
         meal_types.BREAKFAST
     )
-    breakfast_burrito.image = "media/images/breakfast_burrtios.jpg"
+    breakfast_burrito.image = "meal_images/breakfast_burrtios.jpg"
 
     carbonara = Meal(
         None,
         "Pasta Carbonara",
         "A classic Roman pasta made with eggs, Pecorino Romano, crispy pancetta, and black pepper — creamy, rich, and satisfying.",
         "dried pasta, bacon, spring onions, soft cheese, egg, milk, hard cheese, parsley",
-        "media/instructions/carbonara_instructions.PNG",
+        "instructions/carbonara_instructions.PNG",
         409,
         1711,
         9,
@@ -397,14 +399,15 @@ def seed():
         meal_preferences.FAST,
         meal_types.DINNER
     )
-    carbonara.image = "media/images/pasta_carbonara.jpg"
+    carbonara.image = "meal_images/pasta_carbonara.jpg"
+    carbonara.video = "videos/carbonara_video2.mp4"
 
     chilli_con_carne = Meal(
         None,
         "Chilli Con-Carne",
         "A hearty stew of spiced ground beef, beans, tomatoes, and chili peppers — bold, smoky, and full of flavor.",
         "beef mince, onion, garlic, tomatoes, tomato puree, bell pepper, mushrooms, beef stock, dried rice",
-        "media/instructions/chilli_con_carne_instrusctions.PNG",
+        "instructions/chilli_con_carne_instrusctions.PNG",
         700,
         2355,
         39,
@@ -413,14 +416,14 @@ def seed():
         meal_preferences.HIGHPROTEIN,
         meal_types.DINNER
     )
-    chilli_con_carne.image = "media/images/chilli_con_carne.jpg"
+    chilli_con_carne.image = "meal_images/chilli_con_carne.jpg"
 
     jacket_potato = Meal(
         None,
         "Jacket Potato",
         "Crispy on the outside, fluffy on the inside — a baked potato.",
         "potatoes, olive oil, chicken breasts, oregano, tomatoes, spring onions, yogurt, pesto",
-        "media/instructions/jacket_potato_instructions.PNG",
+        "instructions/jacket_potato_instructions.PNG",
         579,
         1365,
         23,
@@ -430,14 +433,14 @@ def seed():
         meal_types.LUNCH
     )
 
-    jacket_potato.image = "media/images/jacket_potato.png"
+    jacket_potato.image = "meal_images/jacket_potato.png"
 
     kedgree = Meal(
         None,
         "Kedgree",
         "A fragrant mix of flaked smoked fish, spiced rice, and boiled eggs — a comforting Anglo-Indian classic.",
         "dried rice, eggs, fish, curry powder, peas, parsley",
-        "media/instructions/kedgree_instructions.PNG",
+        "instructions/kedgree_instructions.PNG",
         659,
         1587,
         45.5,
@@ -446,14 +449,14 @@ def seed():
         meal_preferences.FAST,
         meal_types.DINNER
     )
-    kedgree.image = "media/images/kedgree.jpg"
+    kedgree.image = "meal_images/kedgree.jpg"
 
     meatball_sauce = Meal(
         None,
         "Pasta and Meatballs",
         "Tender meatballs served over a bed of pasta, topped with rich tomato sauce and a sprinkle of Parmesan.",
         "onion, garlic, beef mince, tomatoes, tomato puree, mushrooms, bell pepper",
-        "media/instructions/meatball_sauce_instructions.PNG",
+        "instructions/meatball_sauce_instructions.PNG",
         896,
         2467,
         43.2,
@@ -463,14 +466,14 @@ def seed():
         meal_types.DINNER
     )
 
-    meatball_sauce.image = "media/images/meatball_sauce.jpg"
+    meatball_sauce.image = "meal_images/meatball_sauce.jpg"
 
     potato_tray = Meal(
         None,
         "Potato Tray Bake",
         "Roasted potatoes, seasoned with herbs and olive oil, baked to golden perfection — a simple, flavorful dish.",
         "potatoes, onion, bell pepper, pine nuts, pesto",
-        "media/instructions/potato_tray_instructions.PNG",
+        "instructions/potato_tray_instructions.PNG",
         896,
         2467,
         43.2,
@@ -479,14 +482,14 @@ def seed():
         meal_preferences.VEGETARIAN,
         meal_types.LUNCH
     )
-    potato_tray.image = "media/images/potato_tray.jpg"
+    potato_tray.image = "meal_images/potato_tray.jpg"
 
     salmon_pasta = Meal(
         None,
         "Salmon Pasta",
         "Delicate chunks of salmon tossed with pasta in a creamy, zesty sauce — a rich and satisfying dish.",
         "salmon, dried pasta, spring onions, broccoli, peas, cheese, lemon, parsley",
-        "media/instructions/salmon_pasta_instructions.PNG",
+        "instructions/salmon_pasta_instructions.PNG",
         642,
         1232,
         64.2,
@@ -495,7 +498,7 @@ def seed():
         meal_preferences.HIGHPROTEIN,
         meal_types.DINNER
     )
-    salmon_pasta.image = "media/images/salmon_pasta.png"
+    salmon_pasta.image = "meal_images/salmon_pasta.png"
 
     db.session.add_all([db_admin, sec_admin, breakfast_burrito, chilli_con_carne, jacket_potato, kedgree,
                         meatball_sauce, carbonara, potato_tray, salmon_pasta])
