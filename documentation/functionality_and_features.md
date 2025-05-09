@@ -37,3 +37,5 @@ cooking video (if available) (templates/meals/meal_selection script tags, templa
 - **User Preferences** - Users are prompted to select a preference upon account registration (accounts/views.registration, and can update it in the account page (accounts/views.change_preference)
 meals shown on the meal selection page are ordered by the user's preference, and such meals are displayed first (meals/windows_and_overlays.meal_page_render_all)
 - **Meal Page Searching** - Users can search through the meals on the meal selection screen using the search button (meals/views.search_meals)
+- **Expandable Slider** - Users access the various pages they have access to by using a slider containing links, the slider
+expands when a user's mouse hovers over it, showing the name of the page being linked to (see base.html script tags)

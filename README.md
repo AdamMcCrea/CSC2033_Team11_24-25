@@ -5,10 +5,10 @@
 
 Requirements to run:
 
-- python 3.8+
-- dependancies included in requirements.txt
+- python 3.8+, although the project is designed to work with python 3.11
+- dependencies included in requirements.txt
 
-### To install dependancies:
+### To install dependencies:
 
 simply run the following:
 
@@ -41,7 +41,7 @@ a report run the following:
             Start-Process <path/to/report>
 
 
-To adhere to PEP 8 code standards, and to ensure valid and reabable code, we used the following code standards tools:
+To adhere to PEP 8 code standards, and to ensure valid and readable code, we used the following code standards tools:
 
 - black
 - flake8
@@ -69,15 +69,15 @@ individual tests are run using the following respectively:
         npx htmlhint
 
 ### Mapping Criteria
-| **Criteria** | **Where to Find It (File Paths, Links, or Explanations)**                                                                                                                                                                                                     |
-|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Criteria**                                 | **Where to Find It (File Paths, Links, or Explanations)**                                                                                                                                                                                                     |
+|----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Team Standards: Cohesion**                 | details can be found [here](documentation/team_standards.md)                                                                                                                                                                                                  |
 | **Team Standards: Documentation**            | project documentation can be found in README.md, and in comments throughout the repository                                                                                                                                                                    |
 | **Team Standards: Version Control Workflow** | details can be found [here](documentation/team_standards.md), please also see the repository below for further information                                                                                                                                    |
 | **Design & Structure**                       | details can be found [here](documentation/design_and_structure.md)                                                                                                                                                                                            |
-| **GUI: Clever and Interesting Design**       | see GUI screenshots in zip folder                                                                                                                                                                                                                             |
+| **GUI: Clever and Interesting Design**       | details can be found at [gui_screenshots](gui_screenshots)                                                                                                                                                                                                    |
 | **Testing Documentation**                    | see tests/reports/unit_test_reports for unit test test reports, see tests/reports for more general reports on styling. See commits to main at https://github.com/newcastleuniversity-computing/CSC2033_Team11_24-25 for automated unit and formatting testing |
-| **Functionality and Features**               | (details can be found [here](documentation/functionality_and_features.md)                                                                                                                                                                                                                                |
-
+| **Functionality and Features**               | details can be found [here](documentation/functionality_and_features.md)                                                                                                                                                                                      |
+| **Contribution Matrix**                      | details can be found [here](documentation/Contribution Matrix.pdf)                                                                                                                                                                                            |
 ### Repository URL:
 https://github.com/newcastleuniversity-computing/CSC2033_Team11_24-25

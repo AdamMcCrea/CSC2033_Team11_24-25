@@ -19,7 +19,7 @@ While we did not agree on particular coding standards for HTML, CSS, and Javascr
 the following to format our code:
 
 - Prettier - to ensure that code is consistently formatted and readable for all team members
-- htmlhint - to ensure our code is high quality and readble for all team members
+- htmlhint - to ensure our code is high quality and readable for all team members
 
 details on using these tools can be found in README.md
 
@@ -50,7 +50,7 @@ in each sprint, each team member would be assigned a feature to implement, they 
             <team-member-name>_<feature-being-implemented>
 
 Team members would then complete their feature, including tests, in their branch before creating a pull request to merge
-into main, a seperate team member would review this pull request and either merge the pull request or leave a comment 
+into main, a separate team member would review this pull request and either merge the pull request or leave a comment 
 informing the team member what they must do to have their branch merged, referencing whether the CI checks passed and 
 whether any conflicts were present
 

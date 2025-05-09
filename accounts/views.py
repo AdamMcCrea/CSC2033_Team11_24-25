@@ -174,7 +174,7 @@ def login() -> str | tuple | Response:
 
             # redirects user to different page depending on role
             if current_user.role == "db_admin":
-                return redirect("home/index.html")
+                return redirect("/")
             elif current_user.role == "sec_admin":
                 return redirect(url_for("security.security_dashboard"))
             else:
