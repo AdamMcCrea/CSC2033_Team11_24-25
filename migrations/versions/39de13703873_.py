@@ -1,8 +1,8 @@
 """empty message
 
-Revision ID: 22590b0a9c57
-Revises: 4c97e95406c3
-Create Date: 2025-05-08 23:14:05.554451
+Revision ID: 39de13703873
+Revises: 
+Create Date: 2025-05-09 04:06:48.517451
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '22590b0a9c57'
-down_revision = '4c97e95406c3'
+revision = '39de13703873'
+down_revision = None
 branch_labels = None
 depends_on = None
 
@@ -48,7 +48,6 @@ def upgrade():
     sa.Column('ingredients', sa.String(length=100), nullable=False),
     sa.Column('cook_steps', sa.String(length=100), nullable=False),
     sa.Column('image', sa.String(length=255), nullable=True),
-    sa.Column('pdf', sa.String(length=255), nullable=True),
     sa.Column('video', sa.String(length=255), nullable=True),
     sa.Column('kcal', sa.Float(), nullable=False),
     sa.Column('kJ', sa.Float(), nullable=False),
@@ -59,7 +58,6 @@ def upgrade():
     sa.Column('type', sa.Enum('BREAKFAST', 'LUNCH', 'DINNER', name='meal_types'), nullable=False),
     sa.ForeignKeyConstraint(['userid'], ['users.id'], name=op.f('fk_meals_userid_users')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_meals')),
-    sa.UniqueConstraint('cook_steps', name=op.f('uq_meals_cook_steps')),
     sa.UniqueConstraint('description', name=op.f('uq_meals_description')),
     sa.UniqueConstraint('name', name=op.f('uq_meals_name'))
     )
