@@ -47,7 +47,7 @@ login_manager.init_app(app)
 
 # Sets up user loader to load users into memory
 @login_manager.user_loader
-def load_user(user_id: int): # type: ignore
+def load_user(user_id: int):  # type: ignore
 
     return User.query.get(int(user_id))
 
@@ -177,7 +177,7 @@ all_reviews_association = db.Table(
 )
 
 
-class Meal(db.Model, UserMixin): # type: ignore
+class Meal(db.Model, UserMixin):  # type: ignore
     __tablename__ = "meals"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -230,7 +230,7 @@ class Meal(db.Model, UserMixin): # type: ignore
 
 
 # Database tables
-class User(db.Model, UserMixin): #type: ignore
+class User(db.Model, UserMixin):  # type: ignore
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -263,7 +263,14 @@ class User(db.Model, UserMixin): #type: ignore
         "Meal", secondary=current_meals_association, backref="current_users"
     )
 
-    def __init__(self, email: str, phone: str, role: str, preference: meal_preferences, password: str):
+    def __init__(
+        self,
+        email: str,
+        phone: str,
+        role: str,
+        preference: meal_preferences,
+        password: str,
+    ):
         self.email = email
         self.phone = phone
         self.role = role
@@ -309,7 +316,7 @@ class User(db.Model, UserMixin): #type: ignore
         return remaining_secs
 
 
-class Review(db.Model, UserMixin): #type: ignore
+class Review(db.Model, UserMixin):  # type: ignore
     __tablename__ = "reviews"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -321,12 +328,12 @@ class Review(db.Model, UserMixin): #type: ignore
         self.body = body
 
 
-def role_required(*roles): #type: ignore
-    def decorator(func): #type: ignore
+def role_required(*roles):  # type: ignore
+    def decorator(func):  # type: ignore
         @wraps(func)
-        def wrapper(*args, **kwargs): #type: ignore
+        def wrapper(*args, **kwargs):  # type: ignore
             if not current_user.is_authenticated or current_user.role not in roles:
-                log_unauthorized_access(current_user, request.url, request.remote_addr) #type: ignore
+                log_unauthorized_access(current_user, request.url, request.remote_addr)  # type: ignore
                 raise Forbidden("You do not have permission to access this page")
             return func(*args, **kwargs)
 
@@ -401,19 +408,19 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["500 per minute"]
 limiter.init_app(app)
 
 # IMPORT BLUEPRINTS
-from accounts.views import accounts_bp # noqa
+from accounts.views import accounts_bp  # noqa
 
-from meals.views import meals_bp # noqa
+from meals.views import meals_bp  # noqa
 
-from security.views import security_bp # noqa
+from security.views import security_bp  # noqa
 
 
 # REGISTER BLUEPRINTS
-app.register_blueprint(accounts_bp) # type: ignore
+app.register_blueprint(accounts_bp)  # type: ignore
 
-app.register_blueprint(meals_bp) # type: ignore
+app.register_blueprint(meals_bp)  # type: ignore
 
-app.register_blueprint(security_bp) # type: ignore
+app.register_blueprint(security_bp)  # type: ignore
 
 
 # to seed db
@@ -461,8 +468,10 @@ def seed() -> None:
     carbonara = Meal(
         None,
         "Pasta Carbonara",
-        ("A classic Roman pasta made with eggs, Pecorino Romano, crispy pancetta, and black pepper — creamy, "
-            "rich, and satisfying."),
+        (
+            "A classic Roman pasta made with eggs, Pecorino Romano, crispy pancetta, and black pepper — creamy, "
+            "rich, and satisfying."
+        ),
         "dried pasta, bacon, spring onions, soft cheese, egg, milk, hard cheese, parsley",
         "instructions/carbonara_instructions.PNG",
         409,

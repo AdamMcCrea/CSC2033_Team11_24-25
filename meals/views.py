@@ -4,7 +4,8 @@ from flask import Blueprint, flash, render_template, url_for
 from flask_login import current_user
 from flask_mail import Message
 from sqlalchemy import desc
-from werkzeug.utils import redirect, Response
+from werkzeug.utils import redirect
+from werkzeug.wrappers import Response
 
 from config import Meal, db, Review, mail
 from meals.forms import (
@@ -32,7 +33,7 @@ def leftover_list() -> str:
 
     else:
         leftover_list = current_user.leftover_list
-        leftover_list = leftover_list.split(", ") # type: ignore
+        leftover_list = leftover_list.split(", ")  # type: ignore
 
     return render_template("meals/leftovers.html", leftover_list=leftover_list)
 
@@ -176,7 +177,7 @@ def shopping_list() -> str:
 
     else:
         shopping_list = current_user.shopping_list
-        shopping_list = shopping_list.split(", ") # type: ignore
+        shopping_list = shopping_list.split(", ")  # type: ignore
 
     return render_template("meals/shopping_list.html", shopping_list=shopping_list)
 

@@ -113,7 +113,8 @@ def login() -> str | tuple | Response:
                 session["auth"] += 1
 
                 # log failure
-                log_invalid_login_attempt(form.email.data, session["auth"], request.remote_addr
+                log_invalid_login_attempt(
+                    form.email.data, session["auth"], request.remote_addr
                 )
                 if session["auth"] >= 3:
                     flash(
