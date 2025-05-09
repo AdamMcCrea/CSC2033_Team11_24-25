@@ -17,3 +17,4 @@ similar parts of the program together
 - app.py - script to run the flask app based on configurations in config.py
 - config.py - script to define instances used throughout the program (e.g. mail), app configuration information, User and Meal
 classes, and the structure of the database, with a function to seed the database with existing meals and admin accounts
+- formatting tool config files

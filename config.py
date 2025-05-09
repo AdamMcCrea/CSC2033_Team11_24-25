@@ -444,7 +444,7 @@ def seed() -> None:
         phone="1234567890",
         role="sec_admin",
         preference=meal_preferences.EASY,
-        password="password#123",
+        password="Password#123",
     )
     sec_admin.uri = "not null"
 
@@ -453,7 +453,7 @@ def seed() -> None:
         phone="1234567890",
         role="db_admin",
         preference=meal_preferences.EASY,
-        password="password#123",
+        password="Password#123",
     )
     db_admin.uri = "not null"
 
