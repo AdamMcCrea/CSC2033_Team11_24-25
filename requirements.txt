@@ -33,3 +33,6 @@ flake8
 mypy
 pre-commit
 
+# Additional Packages
+python-dotenv
+

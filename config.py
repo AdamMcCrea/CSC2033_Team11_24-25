@@ -19,21 +19,24 @@ import pyotp
 from functools import wraps
 from werkzeug.exceptions import Forbidden
 from security.security_logger import log_unauthorized_access
+from dotenv import load_dotenv
+
 import secrets
 import os
 
+load_dotenv("config.env")
+
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = "Very secret key that needs to be hardcoded later in development"
-
+app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
 # enables CAPTCHA
-app.config["RECAPTCHA_PUBLIC_KEY"] = "6LdGMS0rAAAAAL7yECssywWj9mvRCOJY8AGT3TES"
-app.config["RECAPTCHA_PRIVATE_KEY"] = "6LdGMS0rAAAAAHxxlRpDt40nwIY6E11zOUTO-IBd"
+app.config["RECAPTCHA_PUBLIC_KEY"] = os.getenv("RECAPTCHA_PUBLIC_KEY")
+app.config["RECAPTCHA_PRIVATE_KEY"] = os.getenv("RECAPTCHA_PRIVATE_KEY")
 
 
 
 # Database setup
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///csc2033.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("SQLALCHEMY_DATABASE_URI")
 app.config['SQLALCHEMY_ECHO'] = True
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -82,13 +85,13 @@ def not_found_error(error):
     return render_template('errors/500.html'), 500
 
 # Flask mail setup
-app.config['MAIL_SERVER'] = 'smtp.gmail.com'
-app.config['MAIL_PORT'] = 587
+app.config['MAIL_SERVER'] = os.getenv("MAIL_SERVER")
+app.config['MAIL_PORT'] = os.getenv("MAIL_PORT")
 app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USE_SSL'] = False
-app.config['MAIL_USERNAME'] = 'mealplanner.eatwellproject@gmail.com'
-app.config['MAIL_PASSWORD'] = 'nsrj haim vneb onqs'
-app.config['MAIL_DEFAULT_SENDER'] = 'mealplanner.eatwellproject@gmail.com'
+app.config['MAIL_USERNAME'] = os.getenv("MAIL_USERNAME")
+app.config['MAIL_PASSWORD'] = os.getenv("MAIL_PASSWORD")
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv("MAIL_DEFAULT_SENDER")
 app.config['MAIL_MAX_EMAILS'] = None
 
 
