@@ -35,25 +35,47 @@ class unexpanded_meal_window:
         meal_video = meal.video
 
         # returns code to display window, if deleteable, include a delete link
-        if deleteable:
-            return f'''
-                <div class="window" name="meal {meal.id}">
-                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{ url_for('static', filename=meal_image)}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{url_for('static', filename=meal_pdf)}', '{meal_video}')">{meal_name} </a></h2>
-                    <img src="{ url_for('static', filename=meal_image)}" class='meal-image' alt="meal image">
-                    <h3>calories: {meal_cals} | {meal_type} | {meal.preference.value} </h3>
-                    <p>{meal_desc}</p>
-                    <a href = "{url_for('meals.remove_meal', meal_id = meal.id)}">DELETE</a>
-                </div>
-            '''
+        if meal_video:
+            if deleteable:
+                return f'''
+                    <div class="window" name="meal {meal.id}">
+                        <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{ url_for('static', filename=meal_image)}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{url_for('static', filename=meal_pdf)}', '{url_for('static', filename=meal_video)}')">{meal_name} </a></h2>
+                        <img src="{ url_for('static', filename=meal_image)}" class='meal-image' alt="meal image">
+                        <h3>calories: {meal_cals} | {meal_type} | {meal.preference.value} </h3>
+                        <p>{meal_desc}</p>
+                        <a href = "{url_for('meals.remove_meal', meal_id = meal.id)}">DELETE</a>
+                    </div>
+                '''
+            else:
+                return f'''
+                    <div class="window" name="meal {meal.id}">
+                        <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{ url_for('static', filename=meal_image)}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{ url_for('static', filename=meal_pdf)}', '{url_for('static', filename=meal_video)}')">{meal_name} </a></h2>
+                        <img src="{ url_for('static', filename=meal_image)}" class='meal-image' alt="meal image">
+                        <h3>Calories: {meal_cals} | {meal_type} | {meal.preference.value}</h3>
+                        <p>{meal_desc}</p>
+                    </div>
+                '''
+
         else:
-            return f'''
-                <div class="window" name="meal {meal.id}">
-                    <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{ url_for('static', filename=meal_image)}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{ url_for('static', filename=meal_pdf)}', '{meal_video}')">{meal_name} </a></h2>
-                    <img src="{ url_for('static', filename=meal_image)}" class='meal-image' alt="meal image">
-                    <h3>Calories: {meal_cals} | {meal_type} | {meal.preference.value}</h3>
-                    <p>{meal_desc}</p>
-                </div>
-            '''
+            if deleteable:
+                return f'''
+                    <div class="window" name="meal {meal.id}">
+                        <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{url_for('static', filename=meal_image)}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{url_for('static', filename=meal_pdf)}', '')">{meal_name} </a></h2>
+                        <img src="{url_for('static', filename=meal_image)}" class='meal-image' alt="meal image">
+                        <h3>calories: {meal_cals} | {meal_type} | {meal.preference.value} </h3>
+                        <p>{meal_desc}</p>
+                        <a href = "{url_for('meals.remove_meal', meal_id=meal.id)}">DELETE</a>
+                    </div>
+                '''
+            else:
+                return f'''
+                    <div class="window" name="meal {meal.id}">
+                        <h2><a href="javascript:void(0)" style="color: blue;" onclick="showOverlay('{meal.id}', '{meal_name}', '{ url_for('static', filename=meal_image)}', '{meal_cals}', '{meal_joules}', '{meal_fat}', '{meal_carbs}', '{meal_protein}', '{meal_type}', '{meal_desc}', '{meal_ingredients}', '{ url_for('static', filename=meal_pdf)}', '')">{meal_name} </a></h2>
+                        <img src="{ url_for('static', filename=meal_image)}" class='meal-image' alt="meal image">
+                        <h3>Calories: {meal_cals} | {meal_type} | {meal.preference.value}</h3>
+                        <p>{meal_desc}</p>
+                    </div>
+                '''
 
     def acc_page_render_all(self):
         """returns the HTML code to add unexpanded windows for all user selected meals to the page"""

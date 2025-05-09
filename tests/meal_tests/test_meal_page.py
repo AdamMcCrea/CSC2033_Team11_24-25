@@ -30,13 +30,15 @@ def app():
     login_manager = LoginManager()
     login_manager.init_app(app)
 
+    db.init_app(app)
+
     @login_manager.user_loader
     def load_user(user_id):
         return User.query.get(int(user_id))
 
 
     with app.app_context():
-        db.init_app(app)
+
         yield app
 
 """Create a test client from the Flask app"""
@@ -58,13 +60,16 @@ def init_database(app):
 
         # creating 3 test meals with no video
         meal_one = Meal(None, "meal one", "tasty meal", "shallots, salad, cheese"
-                        , "steps1", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
+                        , "images/placeholder.jpg", 2, 2, 2, 2, 2, meal_preferences.HIGHPROTEIN, meal_types.LUNCH)
+        meal_one.image = "images/placeholder.jpg"
 
         meal_two = Meal(None, "meal two", "scrummy meal", "shallots, beans, grass"
-                        , "steps2", 8, 2, 2, 2, 2, meal_preferences.FAST, meal_types.BREAKFAST)
+                        , "images/placeholder.jpg", 8, 2, 2, 2, 2, meal_preferences.FAST, meal_types.BREAKFAST)
+        meal_two.image = "images/placeholder.jpg"
 
         meal_three = Meal(None, "meal three", "nice meal", "mince, salad, cheese"
-                        , "steps3", 70, 2, 2, 2, 2, meal_preferences.EASY, meal_types.DINNER)
+                        , "images/placeholder.jpg", 70, 2, 2, 2, 2, meal_preferences.EASY, meal_types.DINNER)
+        meal_three.image = "images/placeholder.jpg"
 
 
 

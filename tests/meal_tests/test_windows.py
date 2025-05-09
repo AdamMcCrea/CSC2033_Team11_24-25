@@ -72,8 +72,8 @@ def init_database(app):
                         cook_steps="steps2", kcal=563, kJ=41, fat=434, carbohydrates=9, protein=500,
                         preference=meal_preferences.EASY, type=meal_types.LUNCH)
 
-        meal_one.image = "/static/images/placeholder.jpg"
-        meal_two.image = "/static/images/placeholder.jpg"
+        meal_one.image = "images/placeholder.jpg"
+        meal_two.image = "images/placeholder.jpg"
 
         valid_user.current_meals = [meal_one, meal_two]
 
@@ -181,7 +181,7 @@ def test_meal_page_render(app, client, init_database):
             assert h2.a.text.strip() == "Example Meal"
 
             img = window_one.find("img")
-            assert img["src"] == "/static/images/placeholder.jpg"
+            assert img["src"] == '/static/images/placeholder.jpg'
             assert img["alt"] == "meal image"
 
             h3 = window_one.find("h3")

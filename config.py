@@ -39,7 +39,7 @@ app.config["RECAPTCHA_PRIVATE_KEY"] = os.getenv("RECAPTCHA_PRIVATE_KEY")
 
 
 # Database setup
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("SQLALCHEMY_DATABASE_URI")
+app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///:memory:"
 app.config['SQLALCHEMY_ECHO'] = True
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -161,7 +161,7 @@ class Meal(db.Model, UserMixin):
     name = db.Column(db.String(100), nullable=False, unique=True)
     description = db.Column(db.String(100), nullable=False, unique=True)
     ingredients = db.Column(db.String(100), nullable=False)
-    cook_steps = db.Column(db.String(100), nullable=False, unique=True)
+    cook_steps = db.Column(db.String(100), nullable=False)
     image = db.Column(db.String(255), nullable=True)
     video = db.Column(db.String(255), nullable=True)
 
