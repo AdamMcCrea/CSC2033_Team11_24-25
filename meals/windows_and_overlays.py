@@ -31,7 +31,7 @@ class unexpanded_meal_window:
         meal_type = meal.type.value
         meal_desc = meal.description
         meal_ingredients = meal.ingredients
-        meal_pdf = meal.pdf
+        meal_pdf = meal.cook_steps
         meal_video = meal.video
 
         # returns code to display window, if deleteable, include a delete link
