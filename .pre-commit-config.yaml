@@ -25,7 +25,7 @@ repos:
     hooks:
       - id: prettier
         name: Prettier
-        entry: npx prettier --write
+        entry: npx prettier --write "**/*.html"
         language: system
         files: \.(html|css|js|json)$
 
@@ -35,15 +35,6 @@ repos:
       - id: htmlhint
         name: HTMLHint
         entry: npx htmlhint
-        language: system
-        files: \.(html)$
-
-  # HTML-Validate for validating HTML files
-  - repo: local
-    hooks:
-      - id: html-validate
-        name: HTML-Validate
-        entry: npx html-validate
         language: system
         files: \.(html)$
 

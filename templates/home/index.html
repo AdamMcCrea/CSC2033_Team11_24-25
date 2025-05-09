@@ -1,11 +1,10 @@
 {% extends "base.html" %} {% block content %}
 <!-- For Home Page -->
 
-
 <div class="hero-banner">
   <div>
-    {% with messages = get_flashed_messages(with_categories=true) %} {%
-    for category, message in messages %}
+    {% with messages = get_flashed_messages(with_categories=true) %} {% for
+    category, message in messages %}
 
     <div
       style="text-align: left"
@@ -23,214 +22,213 @@
     </div>
 
     {% endfor %} {% endwith %}
-  <img
-    src="{{ url_for('static', filename='images/title_background.png') }}"
-    alt="Hero Banner"
-  />
-  {% with messages = get_flashed_messages(with_categories=true) %} {%
-  for category, message in messages %}
+    <img
+      src="{{ url_for('static', filename='images/title_background.png') }}"
+      alt="Hero Banner"
+    />
+    {% with messages = get_flashed_messages(with_categories=true) %} {% for
+    category, message in messages %}
 
-  <div
-    style="text-align: left"
-    class="alert alert-{{ category }} mt-3 alert-dismissible"
-    role="alert"
-  >
-    {{ message }}
-    <button
-      type="button"
-      class="btn-close"
-      onclick="this.parentElement.remove()"
+    <div
+      style="text-align: left"
+      class="alert alert-{{ category }} mt-3 alert-dismissible"
+      role="alert"
     >
-      &times;
-    </button>
-  </div>
+      {{ message }}
+      <button
+        type="button"
+        class="btn-close"
+        onclick="this.parentElement.remove()"
+      >
+        &times;
+      </button>
+    </div>
 
-  {% endfor %} {%endwith%}
+    {% endfor %} {%endwith%}
 
-  <div class="hero-text">
+    <div class="hero-text"></div>
   </div>
-</div>
-<div class="card trending-slider">
-  <h2>Trending Meals</h2>
-</div>
-<div class="trending-container">
-  <div class="tm-left">
-    <div class="big-card">
-      <img
-        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-        alt="Big Meal"
-        class="big-img"
-      />
-      <div class="big-info">
-        <span class="badge exclusive">EXCLUSIVE</span>
-        <h3>trending meal 1</h3>
-        <p>description 1</p>
-        <div class="time">50 min</div>
+  <div class="card trending-slider">
+    <h2>Trending Meals</h2>
+  </div>
+  <div class="trending-container">
+    <div class="tm-left">
+      <div class="big-card">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Big Meal"
+          class="big-img"
+        />
+        <div class="big-info">
+          <span class="badge exclusive">EXCLUSIVE</span>
+          <h3>trending meal 1</h3>
+          <p>description 1</p>
+          <div class="time">50 min</div>
+        </div>
+      </div>
+    </div>
+    <div class="tm-right">
+      <div class="small-card">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Meal 1"
+          class="small-img"
+        />
+        <div class="info">
+          <span class="badge best-recipe">BEST RECIPE</span>
+          <h4>trending meal 2</h4>
+          <p>description 2</p>
+          <div class="time">30 min • Calorie Smart</div>
+        </div>
+      </div>
+      <div class="small-card">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Meal 2"
+          class="small-img"
+        />
+        <div class="info">
+          <span class="badge bestseller">BESTSELLER</span>
+          <h4>trending meal 3</h4>
+          <p>description 3</p>
+          <div class="time">40 min</div>
+        </div>
+      </div>
+      <div class="small-card">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Meal 3"
+          class="small-img"
+        />
+        <div class="info">
+          <span class="badge popular">POPULAR</span>
+          <h4>trending meal 4</h4>
+          <p>description 4</p>
+          <div class="time">40 min</div>
+        </div>
+      </div>
+      <div class="small-card">
+        <img
+          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+          alt="Meal 4"
+          class="small-img"
+        />
+        <div class="info">
+          <span class="badge premium">PREMIUM</span>
+          <h4>trending meal 5</h4>
+          <p>description 5</p>
+          <div class="time">40 min</div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="tm-right">
-    <div class="small-card">
-      <img
-        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-        alt="Meal 1"
-        class="small-img"
-      />
-      <div class="info">
-        <span class="badge best-recipe">BEST RECIPE</span>
-        <h4>trending meal 2</h4>
-        <p>description 2</p>
-        <div class="time">30 min • Calorie Smart</div>
+  <div class="card new-recipes-slider">
+    <h2>New Recipes</h2>
+    <div class="slider-container">
+      <button class="arrow left-arrow" id="prevBtn">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <div class="slides" id="slides">
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 1"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 2"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 3"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 4"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 5"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 6"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 7"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 8"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 9"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="{{ url_for('static', filename='images/placeholder.jpg') }}"
+            alt="Recipe 10"
+          />
+        </div>
       </div>
-    </div>
-    <div class="small-card">
-      <img
-        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-        alt="Meal 2"
-        class="small-img"
-      />
-      <div class="info">
-        <span class="badge bestseller">BESTSELLER</span>
-        <h4>trending meal 3</h4>
-        <p>description 3</p>
-        <div class="time">40 min</div>
-      </div>
-    </div>
-    <div class="small-card">
-      <img
-        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-        alt="Meal 3"
-        class="small-img"
-      />
-      <div class="info">
-        <span class="badge popular">POPULAR</span>
-        <h4>trending meal 4</h4>
-        <p>description 4</p>
-        <div class="time">40 min</div>
-      </div>
-    </div>
-    <div class="small-card">
-      <img
-        src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-        alt="Meal 4"
-        class="small-img"
-      />
-      <div class="info">
-        <span class="badge premium">PREMIUM</span>
-        <h4>trending meal 5</h4>
-        <p>description 5</p>
-        <div class="time">40 min</div>
-      </div>
+      <button class="arrow right-arrow" id="nextBtn">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
     </div>
   </div>
+  <script>
+    const slidesContainer = document.getElementById('slides');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideElements = slidesContainer
+      ? slidesContainer.querySelectorAll('.slide')
+      : [];
+    const totalSlides = slideElements.length;
+    const slidesToShow = 5;
+    const setsCount = Math.ceil(totalSlides / slidesToShow);
+    let currentSet = 0;
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        currentSet++;
+        if (currentSet >= setsCount) {
+          currentSet = 0;
+        }
+        updateSlidePosition();
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        currentSet--;
+        if (currentSet < 0) {
+          currentSet = setsCount - 1;
+        }
+        updateSlidePosition();
+      });
+    }
+    function updateSlidePosition() {
+      const singleSlideWidth = 190;
+      const offset = currentSet * slidesToShow * singleSlideWidth;
+      slidesContainer.style.transform = `translateX(${-offset}px)`;
+    }
+  </script>
+  {% endblock %}
 </div>
-<div class="card new-recipes-slider">
-  <h2>New Recipes</h2>
-  <div class="slider-container">
-    <button class="arrow left-arrow" id="prevBtn">
-      <i class="fa-solid fa-chevron-left"></i>
-    </button>
-    <div class="slides" id="slides">
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 1"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 2"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 3"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 4"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 5"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 6"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 7"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 8"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 9"
-        />
-      </div>
-      <div class="slide">
-        <img
-          src="{{ url_for('static', filename='images/placeholder.jpg') }}"
-          alt="Recipe 10"
-        />
-      </div>
-    </div>
-    <button class="arrow right-arrow" id="nextBtn">
-      <i class="fa-solid fa-chevron-right"></i>
-    </button>
-  </div>
-</div>
-<script>
-  const slidesContainer = document.getElementById('slides');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const slideElements = slidesContainer
-    ? slidesContainer.querySelectorAll('.slide')
-    : [];
-  const totalSlides = slideElements.length;
-  const slidesToShow = 5;
-  const setsCount = Math.ceil(totalSlides / slidesToShow);
-  let currentSet = 0;
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      currentSet++;
-      if (currentSet >= setsCount) {
-        currentSet = 0;
-      }
-      updateSlidePosition();
-    });
-  }
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      currentSet--;
-      if (currentSet < 0) {
-        currentSet = setsCount - 1;
-      }
-      updateSlidePosition();
-    });
-  }
-  function updateSlidePosition() {
-    const singleSlideWidth = 190;
-    const offset = currentSet * slidesToShow * singleSlideWidth;
-    slidesContainer.style.transform = `translateX(${-offset}px)`;
-  }
-
-</script>
-{% endblock %}

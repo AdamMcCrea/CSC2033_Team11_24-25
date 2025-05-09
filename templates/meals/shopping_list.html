@@ -35,7 +35,7 @@
     margin-bottom: 6px;
   }
 
-  .form-group input[type="text"],
+  .form-group input[type='text'],
   .form-group textarea,
   .form-control {
     width: 100%;
@@ -89,7 +89,7 @@
   h1 {
     margin-bottom: 30px;
   }
-      .alert {
+  .alert {
     padding: 15px 20px;
     margin-bottom: 20px;
     border-radius: 6px;
@@ -115,47 +115,56 @@
 </style>
 
 <div class="page-container">
-
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-      <div class="alert alert-{{ category }} alert-dismissible mt-3" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" onclick="this.parentElement.remove()">&times;</button>
-      </div>
-    {% endfor %}
-  {% endwith %}
+  {% with messages = get_flashed_messages(with_categories=true) %} {% for
+  category, message in messages %}
+  <div class="alert alert-{{ category }} alert-dismissible mt-3" role="alert">
+    {{ message }}
+    <button
+      type="button"
+      class="btn-close"
+      onclick="this.parentElement.remove()"
+    >
+      &times;
+    </button>
+  </div>
+  {% endfor %} {% endwith %}
 
   <h1>Shopping List</h1>
 
   <div>
-    <a href="{{ url_for('meals.add_ingredient') }}" class="add-button">Add Ingredient</a>
-    <a href="{{ url_for('meals.send_email_ingredients') }}" class="add-button">Send Email</a>
+    <a href="{{ url_for('meals.add_ingredient') }}" class="add-button">
+      Add Ingredient
+    </a>
+    <a href="{{ url_for('meals.send_email_ingredients') }}" class="add-button">
+      Send Email
+    </a>
   </div>
 
   {% if form %}
-    <form method="POST">
-      {{ form.hidden_tag() }}
-      <div class="form-group">
-        {{ form.item.label }}<br>
-        {{ form.item(class="form-control", placeholder="Enter an ingredient") }}
-      </div>
-      <div>
-        {{ form.submit(class="btn btn-success") }}
-      </div>
-    </form>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+      {{ form.item.label }}
+      <br />
+      {{ form.item(class="form-control", placeholder="Enter an ingredient") }}
+    </div>
+    <div>{{ form.submit(class="btn btn-success") }}</div>
+  </form>
   {% endif %}
 
   <div>
-    {% for item in shopping_list %}
-      {% if item %}
-        <div class="ingredient">
-          <span class="ingredient-name">{{ item }}</span>
-          <a href="{{ url_for('meals.remove_ingredient', ingredient=item) }}" class="leftover-remove">Remove</a>
-        </div>
-      {% endif %}
-    {% endfor %}
+    {% for item in shopping_list %} {% if item %}
+    <div class="ingredient">
+      <span class="ingredient-name">{{ item }}</span>
+      <a
+        href="{{ url_for('meals.remove_ingredient', ingredient=item) }}"
+        class="leftover-remove"
+      >
+        Remove
+      </a>
+    </div>
+    {% endif %} {% endfor %}
   </div>
-
 </div>
 
 {% endblock %}

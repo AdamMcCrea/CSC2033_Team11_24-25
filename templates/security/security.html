@@ -1,5 +1,4 @@
-{% extends "base.html" %}
-{% block content %}
+{% extends "base.html" %} {% block content %}
 
 <style>
   .log-card {
@@ -36,13 +35,13 @@
   <h2 class="log-title">Security Admin Logs</h2>
 
   {% if log_entries %}
-    <ul style="list-style: none; padding: 0;">
-      {% for entry in log_entries %}
-        <li class="log-entry">{{ entry }}</li>
-      {% endfor %}
-    </ul>
+  <ul style="list-style: none; padding: 0">
+    {% for entry in log_entries %}
+    <li class="log-entry">{{ entry }}</li>
+    {% endfor %}
+  </ul>
   {% else %}
-    <p class="no-logs">No log entries found.</p>
+  <p class="no-logs">No log entries found.</p>
   {% endif %}
 </div>
 {% endblock %}

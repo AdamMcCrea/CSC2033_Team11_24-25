@@ -77,176 +77,180 @@
   }
 
   .alert {
-      padding: 15px 20px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      font-size: 16px;
-      position: relative;
-      border: 1px solid transparent;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    position: relative;
+    border: 1px solid transparent;
   }
 
-    .alert-success {
-      background-color: #d4edda;
-      color: #155724;
-      border-color: #c3e6cb;
-    }
+  .alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+  }
 
-    /* Overlay Styles */
-    .overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background-color: rgba(0, 0, 0, 0.5);
-        display: none;
-        justify-content: center;
-        align-items: center;
-        z-index: 1;
-        padding: 20px;
-        box-sizing: border-box;
-        overflow-y: auto;
-    }
+  /* Overlay Styles */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
 
-    /* Overlay Content Styles */
-    .overlay-content {
-        background-color: white;
-        padding: 20px;
-        border-radius: 5px;
-        width: 80%;
-        max-width: 600px;
-        position: relative;
-        text-align: center;
-    }
+  /* Overlay Content Styles */
+  .overlay-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    text-align: center;
+  }
 
-    /* Close Button Styles */
-    .close-button {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        cursor: pointer;
-        font-size: 20px;
-    }
+  /* Close Button Styles */
+  .close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 20px;
+  }
 
-    .overlay-image {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      object-fit: cover;
-      display: block;
-      margin: 20px auto;
-      border-radius: 8px;
-    }
+  .overlay-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+  }
 
-    .overlay-content h2 {
-      font-size: 24px;  /* Adjust the font size for readability */
-      font-weight: bold;  /* Make the heading stand out */
-      color: #444;  /* Dark color for good contrast */
-      margin-bottom: 10px;  /* Adds some space below the heading */
-      text-align: center;  /* Center-align the heading */
-      text-transform: uppercase;  /* Optional: Makes the text uppercase */
-      letter-spacing: 1px;  /* Adds slight spacing between letters */
-      line-height: 1.4;  /* Adds line height for readability */
-      background: linear-gradient(90deg, #388e3c, #689f38);  /* Gradient background for a modern look */
-      -webkit-background-clip: text;  /* Makes the gradient apply to the text itself */
-      -webkit-text-fill-color: transparent;  /* Makes the text color transparent to show the gradient */
-      padding: 5px;  /* Optional: Adds some padding for visual balance */
-    }
+  .overlay-content h2 {
+    font-size: 24px; /* Adjust the font size for readability */
+    font-weight: bold; /* Make the heading stand out */
+    color: #444; /* Dark color for good contrast */
+    margin-bottom: 10px; /* Adds some space below the heading */
+    text-align: center; /* Center-align the heading */
+    text-transform: uppercase; /* Optional: Makes the text uppercase */
+    letter-spacing: 1px; /* Adds slight spacing between letters */
+    line-height: 1.4; /* Adds line height for readability */
+    background: linear-gradient(
+      90deg,
+      #388e3c,
+      #689f38
+    ); /* Gradient background for a modern look */
+    -webkit-background-clip: text; /* Makes the gradient apply to the text itself */
+    -webkit-text-fill-color: transparent; /* Makes the text color transparent to show the gradient */
+    padding: 5px; /* Optional: Adds some padding for visual balance */
+  }
 
-    .overlay-content p {
-      font-size: 16px;  /* Slightly larger font for readability */
-      color: #555;  /* Darker gray for the text */
-      line-height: 1.6;  /* Adds spacing between lines */
-      margin-bottom: 20px;  /* Adds space below the description */
-      text-align: center;  /* Justify text for a cleaner look */
-    }
+  .overlay-content p {
+    font-size: 16px; /* Slightly larger font for readability */
+    color: #555; /* Darker gray for the text */
+    line-height: 1.6; /* Adds spacing between lines */
+    margin-bottom: 20px; /* Adds space below the description */
+    text-align: center; /* Justify text for a cleaner look */
+  }
 
-    /* Table styling */
-    .overlay-content table {
-        width: 100%;  /* Make the table take up the full width of the container */
-        margin-bottom: 20px;  /* Adds some space below the table */
-        border-collapse: collapse;  /* Ensures table borders don't double */
-    }
+  /* Table styling */
+  .overlay-content table {
+    width: 100%; /* Make the table take up the full width of the container */
+    margin-bottom: 20px; /* Adds some space below the table */
+    border-collapse: collapse; /* Ensures table borders don't double */
+  }
 
-    .overlay-content table th,
-    .overlay-content table td {
-        padding: 10px;  /* Adds padding inside table cells for better readability */
-        text-align: left;  /* Aligns text to the left */
-        border-bottom: 1px solid #ccc;  /* Adds a subtle border between rows */
-    }
+  .overlay-content table th,
+  .overlay-content table td {
+    padding: 10px; /* Adds padding inside table cells for better readability */
+    text-align: left; /* Aligns text to the left */
+    border-bottom: 1px solid #ccc; /* Adds a subtle border between rows */
+  }
 
-    .overlay-content table th {
-        font-size: 18px;  /* Larger font for headers */
-        color: #388e3c;  /* Dark green color for headers */
-        font-weight: bold;  /* Makes the headers stand out */
-    }
+  .overlay-content table th {
+    font-size: 18px; /* Larger font for headers */
+    color: #388e3c; /* Dark green color for headers */
+    font-weight: bold; /* Makes the headers stand out */
+  }
 
-    .overlay-content table td {
-        font-size: 16px;  /* Smaller font for table content */
-        color: #555;  /* Dark gray for content */
-    }
+  .overlay-content table td {
+    font-size: 16px; /* Smaller font for table content */
+    color: #555; /* Dark gray for content */
+  }
 
-    #ingredients-heading,
-    #overlay-type {
-        font-size: 20px;
-        color: #388e3c;  /* Dark green to match theme */
-        margin-top: 20px;
-        margin-bottom: 10px;
-        text-align: center;
-    }
+  #ingredients-heading,
+  #overlay-type {
+    font-size: 20px;
+    color: #388e3c; /* Dark green to match theme */
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
 
-    .ingredients {
-        font-size: 16px;
-        color: #555;
-        line-height: 1.5;
-        background-color: #f5f5f5;
-        padding: 10px;
-        border-radius: 6px;
-        margin-bottom: 20px;
-        white-space: pre-wrap; /* Preserves line breaks if any */
-    }
+  .ingredients {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.5;
+    background-color: #f5f5f5;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    white-space: pre-wrap; /* Preserves line breaks if any */
+  }
 
-    #add-meal {
-        display: inline-block;
-        background-color: #4caf50;
-        color: white;
-        font-weight: bold;
-        padding: 10px 15px;
-        border-radius: 5px;
-        text-decoration: none;
-        margin-right: 10px;
-    }
+  #add-meal {
+    display: inline-block;
+    background-color: #4caf50;
+    color: white;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 10px;
+  }
 
-    #add-meal:hover {
-        background-color: #45a049;
-        text-decoration: none;
-    }
+  #add-meal:hover {
+    background-color: #45a049;
+    text-decoration: none;
+  }
 
-    /* Buttons */
-    #view-pdf,
-    #view-video {
-        background-color: #2196f3;
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        border-radius: 5px;
-        cursor: pointer;
-        margin: 5px 5px 0 0;
-        font-weight: bold;
-    }
+  /* Buttons */
+  #view-pdf,
+  #view-video {
+    background-color: #2196f3;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px 5px 0 0;
+    font-weight: bold;
+  }
 
-    #view-pdf:hover,
-    #view-video:hover {
-        background-color: #1976d2;
-    }
+  #view-pdf:hover,
+  #view-video:hover {
+    background-color: #1976d2;
+  }
 
-    .window {
+  .window {
     border: 1px solid #ccc;
     border-radius: 12px;
     padding: 16px;
     margin: 0 auto;
     background-color: #f9f9f9;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     width: 350px;
     display: block;
     text-align: left;
@@ -281,12 +285,11 @@
   .window a:hover {
     text-decoration: underline;
   }
-
 </style>
 
 <div>
-  {% with messages = get_flashed_messages(with_categories=true) %} {%
-  for category, message in messages %}
+  {% with messages = get_flashed_messages(with_categories=true) %} {% for
+  category, message in messages %}
 
   <div
     style="text-align: left"
@@ -312,9 +315,18 @@
   <div class="card">
     <div class="account_info">
       <h4>Account Info</h4>
-      <p><strong>Email:</strong> {{ current_user.email }}</p>
-      <p><strong>Phone:</strong> {{ current_user.phone }}</p>
-      <p><strong>Preference:</strong> {{ current_user.preference.value }}</p>
+      <p>
+        <strong>Email:</strong>
+        {{ current_user.email }}
+      </p>
+      <p>
+        <strong>Phone:</strong>
+        {{ current_user.phone }}
+      </p>
+      <p>
+        <strong>Preference:</strong>
+        {{ current_user.preference.value }}
+      </p>
       <p>
         To change preference click
         <a href="{{ url_for('accounts.change_preference') }}">here</a>
@@ -325,20 +337,19 @@
     <div class="preference-form">
       <h5>Change Preference</h5>
       <form method="POST">
-          {{ form.hidden_tag() }}
+        {{ form.hidden_tag() }}
         <div class="form-group">
           <label class="form-label">{{ form.preference.label.text }}</label>
-          {{ form.preference(class="form-control", placeholder="Choose a new Preference") }}
+          {{ form.preference(class="form-control", placeholder="Choose a new
+          Preference") }}
         </div>
-        <div>
-          {{ form.submit(class="btn") }}
-        </div>
+        <div>{{ form.submit(class="btn") }}</div>
       </form>
     </div>
     {% endif %}
 
     <div class="selected-meals">
-      <h5 style="margin-bottom: 20px;">Selected Meals</h5>
+      <h5 style="margin-bottom: 20px">Selected Meals</h5>
       {% if unexpanded_render_all %}
       <div>{{ unexpanded_render_all | safe}}</div>
       {% else %}
@@ -349,80 +360,91 @@
 </div>
 
 <div id="meal-overlay" class="overlay">
-    <div class="overlay-content">
-        <span class="close-button">&times;</span>
-        <h2></h2>
-        <img src = "" alt="Meal Image" class="overlay-image">
-        <p></p>
-        <h3 id="overlay-type"></h3>
+  <div class="overlay-content">
+    <span class="close-button">&times;</span>
+    <h2></h2>
+    <img src="" alt="Meal Image" class="overlay-image" />
+    <p></p>
+    <h3 id="overlay-type"></h3>
 
-        <table></table>
+    <table></table>
 
-        <h3 id="ingredients-heading">Ingredients</h3>
-        <div class="ingredients"></div>
+    <h3 id="ingredients-heading">Ingredients</h3>
+    <div class="ingredients"></div>
 
-        <button id="view-pdf">View Cooking Steps</button>
-        <button id="view-video">View Cooking Video</button>
-    </div>
-
-
+    <button id="view-pdf">View Cooking Steps</button>
+    <button id="view-video">View Cooking Video</button>
+  </div>
 </div>
 
 <script>
-    function showOverlay(mealId, mealName, mealImage, mealCals, mealJoules, mealFat, mealCarbs, mealProtein, mealType, mealDesc, mealIngredients, mealPdf, mealVideo) {
-        // Set the content dynamically
-        document.querySelector('#meal-overlay .overlay-content h2').innerText = mealName;
-        document.querySelector('#meal-overlay img').src = mealImage;
-        document.querySelector('#meal-overlay p').innerText = mealDesc;
-        document.getElementById('overlay-type').innerText = mealType
+  function showOverlay(
+    mealId,
+    mealName,
+    mealImage,
+    mealCals,
+    mealJoules,
+    mealFat,
+    mealCarbs,
+    mealProtein,
+    mealType,
+    mealDesc,
+    mealIngredients,
+    mealPdf,
+    mealVideo,
+  ) {
+    // Set the content dynamically
+    document.querySelector('#meal-overlay .overlay-content h2').innerText =
+      mealName;
+    document.querySelector('#meal-overlay img').src = mealImage;
+    document.querySelector('#meal-overlay p').innerText = mealDesc;
+    document.getElementById('overlay-type').innerText = mealType;
 
-        // Nutritional information
-        const nutritionTable = document.querySelector('#meal-overlay table');
-        nutritionTable.innerHTML = `
+    // Nutritional information
+    const nutritionTable = document.querySelector('#meal-overlay table');
+    nutritionTable.innerHTML = `
             <tr><td>Energy (kcal)</td><td>${mealCals}</td></tr>
             <tr><td>Energy (kJ)</td><td>${mealJoules}</td></tr>
             <tr><td>Fat (g)</td><td>${mealFat}</td></tr>
             <tr><td>Carbohydrates (g)</td><td>${mealCarbs}</td></tr>
             <tr><td>Protein (g)</td><td>${mealProtein}</td></tr>
         `;
-        document.querySelector('#meal-overlay .ingredients').innerText = mealIngredients;
+    document.querySelector('#meal-overlay .ingredients').innerText =
+      mealIngredients;
 
-            // Set cooking steps button behavior
-            const pdfButton = document.getElementById("view-pdf");
-            pdfButton.onclick = () => {
-                window.open(mealPdf, '_blank');
-            };
+    // Set cooking steps button behavior
+    const pdfButton = document.getElementById('view-pdf');
+    pdfButton.onclick = () => {
+      window.open(mealPdf, '_blank');
+    };
 
-            // Set cooking video button behaviour, hides if there is no video
-            const videoButton = document.getElementById("view-video");
-            if (mealVideo && mealVideo !== 'None') {
-                videoButton.style.display = 'inline-block';
-                videoButton.onclick = () => window.open(mealVideo, '_blank');
-            } else {
-                videoButton.style.display = 'none';
-            }
-
-
-
-
-        // Display the overlay
-        document.getElementById('meal-overlay').style.display = 'flex';
+    // Set cooking video button behaviour, hides if there is no video
+    const videoButton = document.getElementById('view-video');
+    if (mealVideo && mealVideo !== 'None') {
+      videoButton.style.display = 'inline-block';
+      videoButton.onclick = () => window.open(mealVideo, '_blank');
+    } else {
+      videoButton.style.display = 'none';
     }
 
-    // Close the overlay when clicking the close button
-    const overlay = document.getElementById('meal-overlay');
-    const closeButton = document.querySelector('.close-button');
+    // Display the overlay
+    document.getElementById('meal-overlay').style.display = 'flex';
+  }
 
-    closeButton.addEventListener('click', () => {
-        overlay.style.display = 'none';
-    });
+  // Close the overlay when clicking the close button
+  const overlay = document.getElementById('meal-overlay');
+  const closeButton = document.querySelector('.close-button');
 
-    // Close the overlay when clicking outside the content area
-    window.addEventListener('click', (event) => {
-        if (event.target === overlay) {
-            overlay.style.display = 'none';
-        }
-    });
+  closeButton.addEventListener('click', () => {
+    overlay.style.display = 'none';
+  });
+
+  // Close the overlay when clicking outside the content area
+  window.addEventListener('click', (event) => {
+    if (event.target === overlay) {
+      overlay.style.display = 'none';
+    }
+  });
 </script>
 
 {% endblock %}

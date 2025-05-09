@@ -24,6 +24,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           echo "PYTHONPATH=$PYTHONPATH:." >> $GITHUB_ENV
+          
+
+      - name: Install Node.js for Prettier and HTMLHint
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Prettier and HTMLHint
+        run: |
+          npm install --global prettier htmlhint
+          
+
+      - name: Run pre-commit hooks
+        run: |
+          pre-commit run --all-files
+          
 
       - name: Run tests
         run: |

@@ -15,20 +15,23 @@ class MealForm(FlaskForm):
     protein = StringField(validators=[DataRequired()])
     submit = SubmitField()
 
+
 class AddLeftoverForm(FlaskForm):
     item = StringField(validators=[DataRequired()])
-    submit=SubmitField()
+    submit = SubmitField()
+
 
 class AddMealReviewForm(FlaskForm):
     meal = StringField(validators=[DataRequired()])
     body = TextAreaField(validators=[DataRequired()])
-    submit=SubmitField()
+    submit = SubmitField()
+
 
 class SearchMealsForm(FlaskForm):
     search = StringField(validators=[DataRequired()])
     submit = SubmitField()
 
+
 class AddIngredientForm(FlaskForm):
     item = StringField(validators=[DataRequired()])
-    submit=SubmitField()
-
+    submit = SubmitField()

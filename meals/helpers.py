@@ -1,10 +1,11 @@
+from typing import List
 
 from flask_login import current_user
 
-from config import db, Meal
+from config import db, Meal, meal_preferences
 
 
-def meals_by_preference(preference):
+def meals_by_preference(preference: meal_preferences) -> List[Meal]:
     """queries all meals, orders meals by preference, and returns list of ordered meals"""
 
     meals = Meal.query.all()
@@ -21,8 +22,7 @@ def meals_by_preference(preference):
     return ordered_meals
 
 
-
-def generate_leftover_list():
+def generate_leftover_list() -> List[str] | str:
     """generates and stores a leftover list for the user based on their meals, then also returns this"""
     leftover_list = []
     for meal in current_user.past_meals:
@@ -37,7 +37,8 @@ def generate_leftover_list():
 
     return leftover_list
 
-def generate_shopping_list():
+
+def generate_shopping_list() -> List[str] | str:
 
     shopping_list = []
     for meal in current_user.current_meals:
@@ -51,7 +52,8 @@ def generate_shopping_list():
 
     return shopping_list
 
-def add_leftover_list():
+
+def add_leftover_list() -> None:
 
     leftover_list = current_user.leftover_list.split(", ")
     for meal in current_user.past_meals:
@@ -64,7 +66,7 @@ def add_leftover_list():
     db.session.commit()
 
 
-def add_shopping_list():
+def add_shopping_list() -> None:
     shopping_list = current_user.shopping_list.split(", ")
     for meal in current_user.current_meals:
         ingredients_list = meal.ingredients.split(", ")
@@ -75,7 +77,8 @@ def add_shopping_list():
     current_user.shopping_list = ", ".join(shopping_list)
     db.session.commit()
 
-def remove_shopping_list(meal):
+
+def remove_shopping_list(meal: Meal) -> None:
     shopping_list = current_user.shopping_list.split(", ")
     ingredients_list = meal.ingredients.split(", ")
 
@@ -83,7 +86,6 @@ def remove_shopping_list(meal):
         if i in shopping_list:
             shopping_list.remove(i)
 
-
     for meal in current_user.current_meals:
         ingredients_list = meal.ingredients.split(", ")
         for i in ingredients_list:
@@ -92,9 +94,3 @@ def remove_shopping_list(meal):
 
     current_user.shopping_list = ", ".join(shopping_list)
     db.session.commit()
-
-
-
-
-
-
