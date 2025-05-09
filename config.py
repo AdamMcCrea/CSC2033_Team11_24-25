@@ -178,6 +178,7 @@ all_reviews_association = db.Table(
 
 class Meal(db.Model, UserMixin):  # type: ignore
     """meal class to represent a meal stored in the db with all required fields"""
+
     __tablename__ = "meals"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -232,6 +233,7 @@ class Meal(db.Model, UserMixin):  # type: ignore
 # Database tables
 class User(db.Model, UserMixin):  # type: ignore
     """user class to represent a user in the db"""
+
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -323,6 +325,7 @@ class User(db.Model, UserMixin):  # type: ignore
 
 class Review(db.Model, UserMixin):  # type: ignore
     """represents a review which a user can leave for a meal"""
+
     __tablename__ = "reviews"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -336,6 +339,7 @@ class Review(db.Model, UserMixin):  # type: ignore
 
 def role_required(*roles):  # type: ignore
     """throws a forbidden exception if a user accesses a view function they do not have access to based on their role"""
+
     def decorator(func):  # type: ignore
         @wraps(func)
         def wrapper(*args, **kwargs):  # type: ignore

@@ -19,6 +19,7 @@ class meal_preferences(enum.Enum):
 
 class LoginForm(FlaskForm):
     """form used by the user to input data to login"""
+
     # validators to ensure value entered
     email = StringField(validators=[DataRequired(), Email()])
     password = PasswordField()
@@ -36,6 +37,7 @@ class LoginForm(FlaskForm):
 
 class RegistrationForm(FlaskForm):
     """form used by the user to input data while registering an account"""
+
     email = StringField(
         validators=[DataRequired(), Email(message="Email must be valid")]
     )
@@ -56,6 +58,7 @@ class RegistrationForm(FlaskForm):
 
 class ChangePreferenceForm(FlaskForm):
     """form used by user to change their preference in the account page"""
+
     preference = SelectField(
         "Preference", choices=[(m.name, m.value) for m in meal_preferences]
     )

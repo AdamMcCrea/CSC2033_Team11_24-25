@@ -69,15 +69,15 @@ individual tests are run using the following respectively:
         npx htmlhint
 
 ### Mapping Criteria
-| **Criteria** | **Where to Find It (File Paths, Links, or Explanations)**                                                    |
-|--------------|--------------------------------------------------------------------------------------------------------------|
+| **Criteria** | **Where to Find It (File Paths, Links, or Explanations)**                                                                  |
+|--------------|----------------------------------------------------------------------------------------------------------------------------|
 | **Team Standards: Cohesion**                 | details can be found [here](documentation/team_standards.md)                                                               |
-| **Team Standards: Documentation**            | project documentation can be found in README.md, and in comments throughout the repository                   |
+| **Team Standards: Documentation**            | project documentation can be found in README.md, and in comments throughout the repository                                 |
 | **Team Standards: Version Control Workflow** | details can be found [here](documentation/team_standards.md), please also see the repository below for further information |
 | **Design & Structure**                       | details can be found [here](documentation/design_and_structure.md)                                                         |
-| **GUI: Clever and Interesting Design**       | see GUI screenshots in zip folder                                                                            |
-| **Testing Documentation**                    | (your text here)                                                                                             |
-| **Functionality and Features**               | (your text here)                                                                                             |
+| **GUI: Clever and Interesting Design**       | see GUI screenshots in zip folder                                                                                          |
+| **Testing Documentation**                    | see tests/reports/unit_test_reports for unit test test reports, see tests/reports for more general reports on              |
+| **Functionality and Features**               | (your text here)                                                                                                           |
 
 ### Repository URL:
 https://github.com/newcastleuniversity-computing/CSC2033_Team11_24-25

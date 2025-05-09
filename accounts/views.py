@@ -212,9 +212,7 @@ def registration() -> str:
 
     if form.validate_on_submit():
         # If email already linked to account, do not allow account creation
-        if User.query.filter_by(
-            email=form.email.data
-        ).first():
+        if User.query.filter_by(email=form.email.data).first():
             flash("Email is already in use", category="danger")
             # return to registration page
             return render_template("accounts/registration.html", form=form)
@@ -281,7 +279,7 @@ def strong_password(password: str) -> bool:
 
 
 def send_email_mfa(email: str, otp: int) -> None:
-    """sends mfa pin via email to the given email """
+    """sends mfa pin via email to the given email"""
     try:
         if email is not None:
 

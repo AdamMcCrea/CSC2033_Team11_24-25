@@ -42,7 +42,7 @@ def leftover_list() -> str:
 
 @meals_bp.route("/remove_leftover/<string:leftover>", methods=["GET"])
 def remove_leftover(leftover: str) -> Response:
-    """removes a given leftover from the user's leftover list using the """
+    """removes a given leftover from the user's leftover list using the"""
 
     leftover_list = current_user.leftover_list.split(", ")
     leftover_list.remove(leftover)
@@ -113,7 +113,7 @@ def meal_selection() -> str:
 
 @meals_bp.route("/add_meal/<meal_id>", methods=["GET", "POST"])
 def add_meal(meal_id: int) -> Response:
-    """adds a given meal to the user's current_meals list, if it was not added before """
+    """adds a given meal to the user's current_meals list, if it was not added before"""
 
     selected_meal = Meal.query.filter_by(id=meal_id).first()
 
