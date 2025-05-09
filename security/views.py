@@ -12,6 +12,7 @@ security_bp = Blueprint("security", __name__, template_folder="templates")
 @login_required
 @role_required("sec_admin")  # Only users with 'sec_admin' role can access
 def security_dashboard() -> str:
+    """renders security page which displays previous 100 security logs to prevent malicious attacks"""
     log_file_path = os.path.join(os.getcwd(), "security.log")
     log_entries = []
 

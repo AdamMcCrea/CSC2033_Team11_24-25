@@ -11,5 +11,5 @@ def generate_otp() -> int:
 
 
 def verify_mfa(otp_entered: int) -> bool:
-    """verifies MFA pin"""
+    """verifies MFA pin against generated code"""
     return otp_entered == session.get("otp")

@@ -3,35 +3,26 @@ from wtforms import StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired
 
 
-class MealForm(FlaskForm):
-    name = StringField(validators=[DataRequired()])
-    description = TextAreaField(validators=[DataRequired()])
-    ingredients = TextAreaField(validators=[DataRequired()])
-    steps = TextAreaField(validators=[DataRequired()])
-    kcal = StringField(validators=[DataRequired()])
-    kJ = StringField(validators=[DataRequired()])
-    fat = StringField(validators=[DataRequired()])
-    carbohydrates = StringField(validators=[DataRequired()])
-    protein = StringField(validators=[DataRequired()])
-    submit = SubmitField()
-
-
 class AddLeftoverForm(FlaskForm):
+    """allows the user to add a leftover to their leftover_list"""
     item = StringField(validators=[DataRequired()])
     submit = SubmitField()
 
 
 class AddMealReviewForm(FlaskForm):
+    """allows the user to leave a review of a meal"""
     meal = StringField(validators=[DataRequired()])
     body = TextAreaField(validators=[DataRequired()])
     submit = SubmitField()
 
 
 class SearchMealsForm(FlaskForm):
+    """allows the user to search through the meals on the meal selection page"""
     search = StringField(validators=[DataRequired()])
     submit = SubmitField()
 
 
 class AddIngredientForm(FlaskForm):
+    """allows the user to add an ingredient to their shopping_list"""
     item = StringField(validators=[DataRequired()])
     submit = SubmitField()

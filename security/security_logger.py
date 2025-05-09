@@ -18,26 +18,29 @@ handler.setFormatter(formatter)
 security_logger.addHandler(handler)
 
 
-# Helper functions
 def log_user_registration(user, ip: str | None) -> None:  # type: ignore
+    """logs when a user registers an account, storing results in a log file"""
     security_logger.info(
         f"User Registration - Email: {user.email}, Role: {user.role}, IP: {ip}"
     )
 
 
 def log_user_login(user, ip: str | None) -> None:  # type: ignore
+    """logs when a user logs into their account, storing results in a log file"""
     security_logger.info(
         f"User Login - Email: {user.email}, Role: {user.role}, IP: {ip}"
     )
 
 
 def log_invalid_login_attempt(email: str, attempts: int, ip: str | None) -> None:
+    """logs when a user fails to log into their account, storing results in a log file"""
     security_logger.info(
         f"Invalid Login Attempt - Email: {email}, Attempts: {attempts}, IP: {ip}"
     )
 
 
 def log_unauthorized_access(user, url: str, ip: Response) -> None:  # type: ignore
+    """logs when a user attemps to access a page they are not allowed to access, storing results in a log file"""
     email = getattr(user, "email", "Unknown")
     role = getattr(user, "role", "Unknown")
     security_logger.info(

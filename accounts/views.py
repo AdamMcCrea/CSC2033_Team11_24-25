@@ -31,7 +31,9 @@ accounts_bp = Blueprint("accounts", __name__, template_folder="templates")
 @accounts_bp.route("/login", methods=["GET", "POST"])
 @limiter.limit("20 per minute", error_message="Too many requests")
 def login() -> str | tuple | Response:
-    # checks if user referred from mfa setup
+    """used to log the user in based on the information they provided in the LoginForm"""
+
+    # checks if user referred from mfa setup, sets mfa_enabled to active if so
     referer = request.headers.get("Referer")
 
     # checks if user is already authenticated, redirects if so
@@ -53,7 +55,7 @@ def login() -> str | tuple | Response:
 
         user = User.query.filter_by(email=form.email.data).first()
 
-        # if user was referred from mfa setup page, doesn't make user go there again
+        # if user was referred from mfa setup page, sets their mfa to enabled and doesn't make user go there again
         if referer == "accounts/setup_mfa.html":
             user.mfa_enabled = True
             db.session.commit()
@@ -64,6 +66,8 @@ def login() -> str | tuple | Response:
             otp = generate_otp()
 
             user = User.query.filter_by(email=form.email.data).first()
+
+            # send email to the user containing otp if user's email exists in the db
             if user:
                 send_email_mfa(form.email.data, otp)
             else:
@@ -88,7 +92,7 @@ def login() -> str | tuple | Response:
                     )
                 )
 
-                # user mfa enabled
+                # setting the user's mfa to be enabled
                 user.mfa_enabled = True
                 db.session.commit()
                 return (
@@ -100,7 +104,7 @@ def login() -> str | tuple | Response:
 
             # Checks if submitted email does not exist in the user DB, if it does not exist, authentication failed as
             # user does not exist
-            # If the user does exist, checks if submitted / stored passwords and MFA pins match, authentication failed
+            # If the user does exist, checks if submitted / stored passwords and MFA pins match, authentication fails
             # if not
             if (
                 user is None
@@ -108,11 +112,10 @@ def login() -> str | tuple | Response:
                 or not user.verify_mfa(form.pin.data)
             ):
                 # if authentication attempts failed, value which keeps track of n.o. attempts incremented, if n.o.
-                # possible attempts exceeded, lock out user account and redirect to login page and hide form with
-                # link to reset
+                # possible attempts exceeded, lock out user account and redirect to login page and hide form
                 session["auth"] += 1
 
-                # log failure
+                # log failure to login
                 log_invalid_login_attempt(
                     form.email.data, session["auth"], request.remote_addr
                 )
@@ -144,7 +147,8 @@ def login() -> str | tuple | Response:
             current_user.mfa_enabled = True
             db.session.commit()
 
-            # checks if a week has occurred since last login, if it has, remove current meals and send email alert
+            # checks if a week has occurred since last login, if it has, remove current meals, update past_meals and
+            # send email alert
             if (
                 current_user.last_choice is not None
                 and datetime.now() - current_user.last_choice >= timedelta(weeks=1)
@@ -160,7 +164,7 @@ def login() -> str | tuple | Response:
                 msg.body = "It has been a week since your last meal choice, so you must make new choices"
                 mail.send(msg)
 
-                # removing things from DB
+                # updating current_meals and previous_meals
                 for meal in current_user.current_meals:
                     current_user.past_meals.append(meal)
                 current_user.current_meals = []
@@ -176,7 +180,8 @@ def login() -> str | tuple | Response:
             else:
                 return render_template("home/index.html")
 
-    # if form fails, user is prompted co complete captcha
+    # if form fails, user is prompted co complete captcha as this will by the only reason it fails thanks to JS on the
+    # login page
     elif request.method == "POST":
         flash("Please complete the RECAPTCHA test", category="danger")
 
@@ -188,33 +193,39 @@ def login() -> str | tuple | Response:
 
 @accounts_bp.route("/logout")
 @login_required
-# logs out user when logout pressed and returns user to home page
 def logout() -> str:
+    """logs the user out when pressed"""
     logout_user()
     return render_template("home/index.html")
 
 
 @accounts_bp.route("/registration", methods=["GET", "POST"])
 def registration() -> str:
-    if current_user.is_authenticated:  # If user has account
+    """allows the user to create an account with data added to the RegistrationForm"""
+
+    # initial check to see if user has an account already
+    if current_user.is_authenticated:
         flash("You already have an account!")
         return render_template("home/index.html")
+
     form = RegistrationForm()
+
     if form.validate_on_submit():
+        # If email already linked to account, do not allow account creation
         if User.query.filter_by(
             email=form.email.data
-        ).first():  # If email already linked to account
+        ).first():
             flash("Email is already in use", category="danger")
             # return to registration page
             return render_template("accounts/registration.html", form=form)
 
+        # enforcing a strong password, page resets if password not strong enough
         if not strong_password(form.password.data):
             flash(
                 "Password must include: between 8 and 15 characters, at least 1 uppercase letter, at least 1 "
                 "lowercase letter, at least 1 digit and at least 1 special (non-word) character",
                 category="danger",
             )
-            print("flashed")
             return render_template("accounts/registration.html", form=form)
 
         # New user is created
@@ -235,6 +246,7 @@ def registration() -> str:
 
         db.session.add(new_user)
 
+        # log event
         log_user_registration(new_user, request.remote_addr)
         flash(
             "Account Created, but you need to set up MFA before logging in to the meal planner",
@@ -251,6 +263,8 @@ def registration() -> str:
 
 
 def strong_password(password: str) -> bool:
+    """checks if the given password is sufficiently strong (is between 8 and 15 chars, has a capital letter, lower case
+    letter, number, and special character)"""
     if len(password) < 8 or len(password) > 15:  # Length check
         return False
     if not any(x.isupper() for x in password):  # Checks for a capital letter
@@ -267,7 +281,7 @@ def strong_password(password: str) -> bool:
 
 
 def send_email_mfa(email: str, otp: int) -> None:
-    """sends an email pin"""
+    """sends mfa pin via email to the given email """
     try:
         if email is not None:
 
@@ -291,6 +305,7 @@ def setup_mfa() -> str:
 
 @accounts_bp.route("/account", methods=["GET", "POST"])
 def account() -> str:
+    """renders the account page with html generated from the unexpanded_meal_window to represent meal windows"""
 
     window = unexpanded_meal_window()
 
@@ -301,6 +316,7 @@ def account() -> str:
 
 @accounts_bp.route("/account/change_preference", methods=["GET", "POST"])
 def change_preference() -> Response | str:
+    """allows the user to change their stored preference via a PreferenceForm"""
     form = ChangePreferenceForm()
 
     window = unexpanded_meal_window()
@@ -326,6 +342,7 @@ def change_preference() -> Response | str:
 
 @accounts_bp.route("/terms_and_conditions", methods=["GET"])
 def terms() -> str:
+    """renders the terms & conditions page, passing the url of the previous page so T&C page can redirect users back"""
     previous_page = request.referrer
 
     return render_template("accounts/terms.html", previous_page=previous_page)
@@ -333,6 +350,7 @@ def terms() -> str:
 
 @accounts_bp.route("/privacy_policy", methods=["GET"])
 def privacy_policy() -> str:
+    """renders the privacy policy page, passing the url of the previous page so the page can redirect users back"""
     previous_page = request.referrer
 
     return render_template("accounts/privacy_policy.html", previous_page=previous_page)

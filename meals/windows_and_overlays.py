@@ -103,7 +103,7 @@ class unexpanded_meal_window:
         return all_windows
 
     def meal_page_render_search(self, search: str) -> str | None:
-
+        """returns the html code to add all unexpanded windows for meals that match a user's search"""
         all_windows = ""
         all_meals = Meal.query.all()
         ordered_meals = []
@@ -148,7 +148,7 @@ class meal_overlay:
         self.addable = addable
 
     def overlay_func(self) -> str:
-        """returns JS function for dynamically rendering overlay"""
+        """returns JS function for dynamically rendering the overlay code"""
         return """
         <script>
             function showOverlay(mealId, mealName, mealImage, mealCals, mealJoules, mealType, mealDesc, mealIngredients, mealPdf, mealVideo) {
@@ -214,7 +214,7 @@ class meal_overlay:
         """
 
     def render_overlay(self) -> str:
-        """returns HTML code to render overlay"""
+        """returns HTML container to render the meal overlay"""
 
         add_link = ""
         if self.addable:

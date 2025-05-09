@@ -27,11 +27,13 @@ meals_bp = Blueprint("meals", __name__, template_folder="templates")
 
 @meals_bp.route("/leftovers", methods=["GET", "POST"])
 def leftover_list() -> str:
+    """renders the leftover page, generating a leftover list based on previous meals if the user does not have one"""
 
     if not current_user.get_leftover_list():
         leftover_list = generate_leftover_list()
 
     else:
+        # converting string from db to list
         leftover_list = current_user.leftover_list
         leftover_list = leftover_list.split(", ")  # type: ignore
 
@@ -40,6 +42,7 @@ def leftover_list() -> str:
 
 @meals_bp.route("/remove_leftover/<string:leftover>", methods=["GET"])
 def remove_leftover(leftover: str) -> Response:
+    """removes a given leftover from the user's leftover list using the """
 
     leftover_list = current_user.leftover_list.split(", ")
     leftover_list.remove(leftover)
@@ -54,6 +57,7 @@ def remove_leftover(leftover: str) -> Response:
 
 @meals_bp.route("/add_leftover", methods=["GET", "POST"])
 def add_leftover() -> str:
+    """adds a leftover to the user's list, provided by the user via the leftover form"""
 
     add_form = AddLeftoverForm()
     leftover_list = current_user.leftover_list.split(", ")
@@ -75,6 +79,7 @@ def add_leftover() -> str:
 
 @meals_bp.route("/add_review", methods=["GET", "POST"])
 def add_review() -> str:
+    """adds a review (provided by user via the review form) to a meal"""
 
     add_form = AddMealReviewForm()
     all_meals = Meal.query.order_by(desc("id")).all()
@@ -98,6 +103,7 @@ def add_review() -> str:
 
 @meals_bp.route("/meal_selection", methods=["GET", "POST"])
 def meal_selection() -> str:
+    """renders the meal selection screen, using unexpanded_meal_window to render all meals as windows"""
     window = unexpanded_meal_window()
 
     return render_template(
@@ -107,6 +113,7 @@ def meal_selection() -> str:
 
 @meals_bp.route("/add_meal/<meal_id>", methods=["GET", "POST"])
 def add_meal(meal_id: int) -> Response:
+    """adds a given meal to the user's current_meals list, if it was not added before """
 
     selected_meal = Meal.query.filter_by(id=meal_id).first()
 
@@ -132,6 +139,7 @@ def add_meal(meal_id: int) -> Response:
 
 @meals_bp.route("/remove_meal/<meal_id>", methods=["GET", "POST"])
 def remove_meal(meal_id: int) -> Response:
+    """removes a given meal from the user's current_meals list"""
 
     selected = Meal.query.filter_by(id=meal_id).first()
 
@@ -150,6 +158,7 @@ def remove_meal(meal_id: int) -> Response:
 
 @meals_bp.route("/search_meals", methods=["GET", "POST"])
 def search_meals() -> str:
+    """searches through the names of meals with a user supplied search term via the search meals form"""
 
     form = SearchMealsForm()
     window = unexpanded_meal_window()
@@ -172,10 +181,12 @@ def search_meals() -> str:
 
 @meals_bp.route("/shopping_list", methods=["GET", "POST"])
 def shopping_list() -> str:
+    """renders the shopping list page, generating a shopping list for the user if they do not have one"""
     if not current_user.get_shopping_list():
         shopping_list = generate_shopping_list()
 
     else:
+        # converting shopping list from db to string
         shopping_list = current_user.shopping_list
         shopping_list = shopping_list.split(", ")  # type: ignore
 
@@ -184,6 +195,7 @@ def shopping_list() -> str:
 
 @meals_bp.route("/add_ingredient", methods=["GET", "POST"])
 def add_ingredient() -> str:
+    """adds an ingredient to the user's shopping list, ingredient provided by user via add form"""
     add_form = AddIngredientForm()
     shopping_list = current_user.shopping_list.split(", ")
 
@@ -203,6 +215,7 @@ def add_ingredient() -> str:
 
 @meals_bp.route("/remove_ingredient/<string:ingredient>", methods=["GET", "POST"])
 def remove_ingredient(ingredient: str) -> Response:
+    """removes a given ingredient from the user's shopping list"""
     shopping_list = current_user.shopping_list.split(", ")
     shopping_list.remove(ingredient)
 
@@ -216,6 +229,7 @@ def remove_ingredient(ingredient: str) -> Response:
 
 @meals_bp.route("/send_email_ingredients", methods=["GET", "POST"])
 def send_email_ingredients() -> Response:
+    """sends the user an email containing their shopping list as long as it isn't empty"""
 
     shopping_list = current_user.shopping_list.split(", ")
     print(shopping_list)

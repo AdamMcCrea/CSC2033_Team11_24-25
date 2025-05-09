@@ -1,39 +1,83 @@
 # CSC2033_Team11_24-25
 
 
-To run tests, use the following, system tries to access other directory otherwise for some reason
+### This repository contains a meal planner application programmed using python flask
+
+Requirements to run:
+
+- python 3.8+
+- dependancies included in requirements.txt
+
+### To install dependancies:
+
+simply run the following:
+
+            pip install -r requirements.txt
+
+### To run:
+
+to run this application run the following:
+
+            flask run
+
+or alternatively, run the **'app.py'** script
+
+You may want to seed the database before you run this application to add admin users and meals by running:
+
+            flask seed
+
+**Warning:** seeding the database will remove any accounts you have added, essentially resetting it to default
+
+### To run tests:
+
+To run all unit tests, use the following:
 
             $env:PYTHONPATH="."; pytest
 
-To run tests and save report
 
-            $env:PYTHONPATH="."; pytest --html="tests/reports/report_$(Get-Date -Format 'yyyymmdd_hhmm').html"
-
-            $env:PYTHONPATH="."; pytest --html="tests/reports/<file_name>.html"
-
-To view report use
+HTML test reports from the most recent unit tests and some code standards tests are available in tests/reports, to view 
+a report run the following:
 
             Start-Process <path/to/report>
 
 
-to use code standards tooling we use:
+To adhere to PEP 8 code standards, and to ensure valid and reabable code, we used the following code standards tools:
 
 - black
 - flake8
 - mypy
 - prettier
 - htmlhint
-- html-validate
 
-to install prettier, htmlhint and html-validate, ensure you have node.js installed from https://nodejs.org/en, then use
+prettier and htmlhint must be installed via node.js (https://nodejs.org/en), please run the following to install them
 
-        npm install --save-dev prettier htmlhint html-validate
+to install prettier, htmlhint, ensure you have node.js installed from https://nodejs.org/en, then use
+
+        npm install --save-dev prettier htmlhint
+
+or alternatively, run the following to test all code standards:
+        
+        pre-commit run --all-files
 
 
-each are ran using:
+individual tests are run using the following respectively:
 
-            black .
-            flake8 .
-            mypy .
-    
-            
+        black .
+        flake8 .
+        mypy.
+        npx prettier --write
+        npx htmlhint
+
+### Mapping Criteria
+| **Criteria** | **Where to Find It (File Paths, Links, or Explanations)**                                                    |
+|--------------|--------------------------------------------------------------------------------------------------------------|
+| **Team Standards: Cohesion**                 | details can be found [here](documentation/team_standards.md)                                                               |
+| **Team Standards: Documentation**            | project documentation can be found in README.md, and in comments throughout the repository                   |
+| **Team Standards: Version Control Workflow** | details can be found [here](documentation/team_standards.md), please also see the repository below for further information |
+| **Design & Structure**                       | details can be found [here](documentation/design_and_structure.md)                                                         |
+| **GUI: Clever and Interesting Design**       | see GUI screenshots in zip folder                                                                            |
+| **Testing Documentation**                    | (your text here)                                                                                             |
+| **Functionality and Features**               | (your text here)                                                                                             |
+
+### Repository URL:
+https://github.com/newcastleuniversity-computing/CSC2033_Team11_24-25
