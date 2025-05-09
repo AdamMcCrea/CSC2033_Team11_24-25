@@ -19,13 +19,13 @@ security_logger.addHandler(handler)
 
 
 # Helper functions
-def log_user_registration(user, ip: str | None) -> None: # type: ignore
+def log_user_registration(user, ip: str | None) -> None:  # type: ignore
     security_logger.info(
         f"User Registration - Email: {user.email}, Role: {user.role}, IP: {ip}"
     )
 
 
-def log_user_login(user, ip: str | None) -> None: # type: ignore
+def log_user_login(user, ip: str | None) -> None:  # type: ignore
     security_logger.info(
         f"User Login - Email: {user.email}, Role: {user.role}, IP: {ip}"
     )
@@ -37,7 +37,7 @@ def log_invalid_login_attempt(email: str, attempts: int, ip: str | None) -> None
     )
 
 
-def log_unauthorized_access(user, url: str, ip: Response) -> None: # type: ignore
+def log_unauthorized_access(user, url: str, ip: Response) -> None:  # type: ignore
     email = getattr(user, "email", "Unknown")
     role = getattr(user, "role", "Unknown")
     security_logger.info(

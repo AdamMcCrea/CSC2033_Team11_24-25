@@ -5,12 +5,15 @@ repos:
     hooks:
       - id: black
         language_version: python3
+        exclude: '(^|/)(tests|test_).*\.py$'
 
   # Flake8 for Python linting
   - repo: https://github.com/pycqa/flake8
     rev: 7.0.0
     hooks:
       - id: flake8
+        args: ["--max-line-length=120"]
+        exclude: "tests/.*"
 
   # Mypy for Python type checking
   - repo: https://github.com/pre-commit/mirrors-mypy
@@ -25,9 +28,9 @@ repos:
     hooks:
       - id: prettier
         name: Prettier
-        entry: npx prettier --write "**/*.html"
+        entry: npx prettier --write
         language: system
-        files: \.(html|css|js|json)$
+        files: ^templates/.*\.(html|css|js|json)$
 
   # HTMLHint for linting HTML files
   - repo: local
